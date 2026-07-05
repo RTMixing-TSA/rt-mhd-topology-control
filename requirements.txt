@@ -1,0 +1,9 @@
+numpy
+scipy
+matplotlib
+pandas
+h5py
+scikit-image
+optuna
+gudhi
+ripser
