@@ -216,3 +216,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =========================
+# Project-specific ignores
+# =========================
+
+# Large simulation and analysis outputs
+runs/
+analysis/
+*.h5
+*.hdf5
+*.dbl
+*.vtk
+*.vtu
+
+# General program outputs and logs
+*.out
+
+# Optuna / databases
+*.db
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
