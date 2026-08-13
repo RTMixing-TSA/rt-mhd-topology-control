@@ -19,7 +19,7 @@ t_final = st.sidebar.slider("Final Simulation Time", 0.5, 5.0, 2.0, step=0.5)
 
 st.sidebar.header("Magnetic Field Protocol")
 protocol_type = st.sidebar.selectbox("Protocol Family", ["static", "delayed", "pulse", "ramp_hold_decay"])
-b_max = st.sidebar.slider("Peak B-field Strength (b_max)", 0.0, 2.0, 0.5, step=0.1)
+b_max = st.sidebar.slider("Peak B-field Strength (b_max)", 0.0, 2.0, 0.5, step=0.05)
 
 protocol_params = {"type": protocol_type, "b_max": b_max}
 
