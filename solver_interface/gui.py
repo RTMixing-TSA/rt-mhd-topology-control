@@ -15,7 +15,7 @@ st.sidebar.header("Grid & Physical Parameters")
 nx = st.sidebar.slider("Grid Resolution (NX)", 32, 256, 64, step=32)
 ny = nx * 2
 atwood = st.sidebar.slider("Atwood Number", 0.05, 0.9, 0.25, step=0.05)
-t_final = st.sidebar.slider("Final Simulation Time", 0.5, 5.0, 2.0, step=0.5)
+t_final = st.sidebar.slider("Final Simulation Time", 0.5, 5.0, 2.0, step=0.25)
 
 st.sidebar.header("Magnetic Field Protocol")
 protocol_type = st.sidebar.selectbox("Protocol Family", ["static", "delayed", "pulse", "ramp_hold_decay"])

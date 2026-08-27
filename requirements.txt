@@ -7,4 +7,3 @@ scikit-image
 optuna
 gudhi
 ripser
-streamlit
