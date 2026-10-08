@@ -1,66 +1,79 @@
 import streamlit as st
+import plotly.graph_objects as go
 import numpy as np
-import matplotlib.pyplot as plt
-import sys
-from pathlib import Path
+from mhd_solver import MHDSolver, MHDConfig
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from solver_interface.mhd_solver import MHDSolver2D
-
-st.set_page_config(page_title="RT-MHD Solver Interface", layout="wide")
-
-st.title("Rayleigh-Taylor MHD Solver Dashboard")
-
-st.sidebar.header("Grid & Physical Parameters")
-nx = st.sidebar.slider("Grid Resolution (NX)", 32, 256, 64, step=32)
-ny = nx * 2
-atwood = st.sidebar.slider("Atwood Number", 0.05, 0.9, 0.25, step=0.05)
-t_final = st.sidebar.slider("Final Simulation Time", 0.5, 5.0, 2.0, step=0.25)
-
-st.sidebar.header("Magnetic Field Protocol")
-protocol_type = st.sidebar.selectbox("Protocol Family", ["static", "delayed", "pulse", "ramp_hold_decay"])
-b_max = st.sidebar.slider("Peak B-field Strength (b_max)", 0.0, 2.0, 0.5, step=0.05)
-
-protocol_params = {"type": protocol_type, "b_max": b_max}
-
-if protocol_type == "delayed":
-    protocol_params["t_delay"] = st.sidebar.slider("Activation Delay (t_delay)", 0.0, t_final, 0.5)
-    protocol_params["ramp_w"] = st.sidebar.slider("Ramp Width", 0.05, 0.5, 0.1)
-elif protocol_type == "pulse":
-    protocol_params["t_center"] = st.sidebar.slider("Pulse Center Time", 0.0, t_final, 1.0)
-    protocol_params["width"] = st.sidebar.slider("Pulse Duration Width", 0.05, 0.5, 0.2)
-elif protocol_type == "ramp_hold_decay":
-    protocol_params["t1"] = st.sidebar.slider("Ramp End (t1)", 0.1, t_final / 3, 0.4)
-    protocol_params["t2"] = st.sidebar.slider("Hold End (t2)", protocol_params["t1"], 2 * t_final / 3, 1.2)
-    protocol_params["t3"] = st.sidebar.slider("Decay End (t3)", protocol_params["t2"], t_final, 1.8)
-
-if st.button("Run MHD Simulation"):
-    with st.spinner("Computing MHD flow evolution..."):
-        solver = MHDSolver2D(nx=nx, ny=ny, atwood=atwood, t_final=t_final)
-        results = solver.run(protocol_params=protocol_params, save_every=5)
-        
-    st.success("Simulation Complete!")
+def configure_sidebar() -> MHDConfig:
+    st.sidebar.header("Magnetic Field Controller")
     
-    col1, col2 = st.columns(2)
+    b_field_strength = st.sidebar.slider(
+        "B-Field Strength (T)", 
+        min_value=0.0, max_value=1.0, value=0.0, step=0.05,
+        help="Higher values reduce higher frequency Kelvin roll-ups"
+    )
     
-    with col1:
-        st.subheader("Final Density Field (Mass Distribution)")
-        fig1, ax1 = plt.subplots(figsize=(4, 6))
-        im1 = ax1.imshow(results["rho"][-1], origin="lower", cmap="coolwarm", extent=[-0.5, 0.5, -1.0, 1.0])
-        plt.colorbar(im1, ax=ax1, label="Density")
-        ax1.set_title(f"t = {results['t'][-1]:.2f}s")
-        st.pyplot(fig1)
-        
-    with col2:
-        st.subheader("Magnetic Schedule & Kinetic Energy History")
-        fig2, ax2 = plt.subplots(figsize=(6, 4))
-        b_mags = [np.mean(np.sqrt(bx**2 + by**2)) for bx, by in zip(results["bx"], results["by"])]
-        e_kin = [0.5 * np.mean(results["rho"][i] * (results["vx"][i]**2 + results["vy"][i]**2)) for i in range(len(results["t"]))]
-        
-        ax2.plot(results["t"], b_mags, label="Mean |B| (Applied)", color="red", linewidth=2)
-        ax2.plot(results["t"], e_kin, label="Kinetic Energy", color="blue", linestyle="--")
-        ax2.set_xlabel("Time")
-        ax2.set_ylabel("Amplitude")
-        ax2.legend()
-        ax2.grid(True)
-        st.pyplot(fig2)
+    b_field_schedule = st.sidebar.selectbox(
+        "Magnetic Schedule",
+        options=["static", "delayed", "pulse", "ramp_hold_decay"],
+        help="Time dependent magnetic field"
+    )
+    
+    st.sidebar.markdown("---")
+    st.sidebar.header("Fluid Dynamics")
+    
+    atwood_number = st.sidebar.slider(
+        "Atwood Number", 
+        min_value=0.1, max_value=0.9, value=0.5, step=0.1,
+        help="Contrast between heavy and light fluids"
+    )
+    
+    time_t = st.sidebar.slider(
+        "Simulation Time (t)", 
+        min_value=0.1, max_value=1.0, value=0.8, step=0.05
+    )
+
+    return MHDConfig(
+        atwood_number=atwood_number,
+        b_field_strength=b_field_strength,
+        b_field_schedule=b_field_schedule
+    ), time_t
+
+def render_density_plot(density_field: np.ndarray, config: MHDConfig):
+    fig = go.Figure(data=go.Heatmap(
+        z=density_field,
+        colorscale="RdBu_r",
+        zmin=0, zmax=1,
+        showscale=True,
+        colorbar=dict(title="Fluid Density", titleside="right")
+    ))
+    
+    fig.update_layout(
+        title=f"Rayleigh-Taylor Morphology (B={config.b_field_strength}T, Schedule: {config.b_field_schedule})",
+        xaxis=dict(showgrid=False, zeroline=False, visible=False),
+        yaxis=dict(showgrid=False, zeroline=False, visible=False, scaleanchor="x", scaleratio=1),
+        plot_bgcolor='black',
+        paper_bgcolor='black',
+        font=dict(color='white'),
+        height=700,
+        margin=dict(l=0, r=0, t=50, b=0)
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+
+def main():
+    st.set_page_config(page_title="MHD Topology Control", layout="wide")
+    st.title("Topology Aware Magnetic Control for RT Mixing")
+    
+    st.markdown("""
+    Interface for determining time dependent magnetic field schedules and their 
+    effect on Rayleigh-Taylor instability
+    """)
+
+    config, current_time = configure_sidebar()
+    solver = MHDSolver(config)
+    with st.spinner("Simulating MHD interface:"):
+        density_field = solver.generate_density_field(current_time)
+        render_density_plot(density_field, config)
+
+if __name__ == "__main__":
+    main()
