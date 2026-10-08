@@ -32,7 +32,7 @@ class TopologyOptimizer:
             topology = compute_betti_numbers(mask)
             total_betti += (topology["betti_0"] + topology["betti_1"])
 
-        total_energy = np.trapz(b_schedule_nodes ** 2) 
+        total_energy = np.trapezoid(b_schedule_nodes ** 2)
         cost = total_betti + (10.0 * total_energy)
 
         self.evaluation_history.append({
