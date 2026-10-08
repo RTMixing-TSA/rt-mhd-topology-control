@@ -39,7 +39,6 @@ def configure_sidebar() -> MHDConfig:
     ), time_t
 
 def render_density_plot(density_field: np.ndarray, config: MHDConfig):
-    fig = go.Figure(data=go.Heatmap(
         z=density_field,
         colorscale="RdBu_r", 
         zmin=0, zmax=1,
