@@ -11,6 +11,8 @@ class MHDConfig:
     b_field_schedule: str = "static" #static delayed pulse ramp_hold_decay
     time_steps: int = 100
     base_perturbation_amplitude: float = 0.05
+    perturbation_mode: int = 3
+    magnetic_prandtl: float = 1.0
 
 class MHDSolver:
     def __init__(self, config: MHDConfig):
@@ -29,22 +31,23 @@ class MHDSolver:
             active_b = 0.0
         elif self.config.b_field_schedule == "pulse" and (current_time < 0.3 or current_time > 0.7):
             active_b = 0.0
-        smoothing_sigma = active_b * 5.0 
+        smoothing_sigma = active_b * 5.0 * self.config.magnetic_prandtl
         if smoothing_sigma > 0:
             return ndimage.gaussian_filter(base_noise, sigma=smoothing_sigma)
         return base_noise
 
-    def generate_density_field(self, time_t: float) -> np.ndarray:
+def generate_density_field(self, time_t: float) -> np.ndarray:
+        k = self.config.perturbation_mode
         macro_interface = (
-            np.sin(np.pi * self.grid_x) * 0.3 + 
-            np.sin(3 * np.pi * self.grid_x + 0.5) * 0.1
+            np.sin(k * np.pi * self.grid_x) * 0.3 + 
+            np.sin((k * 2.5) * np.pi * self.grid_x + 0.5) * 0.1
         ) * time_t * self.config.atwood_number
         raw_turbulence = np.random.normal(0, 0.1, size=self.config.resolution)
-        raw_turbulence = ndimage.gaussian_filter(raw_turbulence, sigma=2.0) * (time_t ** 2) * 5.0
+        raw_turbulence = ndimage.gaussian_filter(raw_turbulence, sigma=1.5) * (time_t ** 2) * 5.0
         controlled_turbulence = self._apply_magnetic_suppression(raw_turbulence, time_t)
         interface_displacement = macro_interface + controlled_turbulence
-        sharpness = 20.0  #thickness
-        density_field = 0.5 * (1 - np.tanh(sharpness * (self.grid_y - interface_displacement)))
+        sharpness = 25.0 
+        return 0.5 * (1 - np.tanh(sharpness * (self.grid_y - interface_displacement)))
         
         return density_field
 
