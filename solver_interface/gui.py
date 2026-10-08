@@ -43,7 +43,7 @@ def configure_sidebar() -> MHDConfig:
     
     time_t = st.sidebar.slider(
         "Simulation Time (t)", 
-        min_value=0.1, max_value=1.0, value=0.8, step=0.05
+        min_value=0.1, max_value=3.0, value=0.8, step=0.05
     )
     
     return MHDConfig(
