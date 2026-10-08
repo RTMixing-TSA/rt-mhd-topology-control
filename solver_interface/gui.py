@@ -49,7 +49,7 @@ def configure_sidebar() -> MHDConfig:
     return MHDConfig(
         atwood_number=atwood_number,
         b_field_strength=b_field_strength,
-        b_field_schedule=b_field_schedule
+        b_field_schedule=b_field_schedule,
         perturbation_mode=perturbation_mode,
         magnetic_prandtl=magnetic_prandtl
     ), time_t
