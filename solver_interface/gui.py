@@ -41,10 +41,10 @@ def configure_sidebar() -> MHDConfig:
 def render_density_plot(density_field: np.ndarray, config: MHDConfig):
     fig = go.Figure(data=go.Heatmap(
         z=density_field,
-        colorscale="RdBu_r",
+        colorscale="RdBu_r", 
         zmin=0, zmax=1,
         showscale=True,
-        colorbar=dict(title="Fluid Density", titleside="right")
+        colorbar=dict(title=dict(text="Fluid Density", side="right"))
     ))
     
     fig.update_layout(
