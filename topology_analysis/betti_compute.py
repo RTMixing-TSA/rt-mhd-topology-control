@@ -1,25 +1,25 @@
 import numpy as np
-import gudhi
+from scipy.ndimage import label
+from skimage.measure import euler_number
 
-def compute_betti_numbers(mask):
-    cubical_complex = gudhi.CubicalComplex(
-        dimensions=mask.shape, 
-        top_dimensional_cells=mask.flatten('F')
-    )
-    cubical_complex.compute_persistence()
-    betti = cubical_complex.persistent_betti_numbers(0, 0.5)
+def compute_betti_numbers(binary_mask: np.ndarray) -> dict:
+    #betti 0 = count of fluid structures
+    structure = np.ones((3, 3), dtype=int)
+    labeled_array, num_features = label(binary_mask, structure=structure)
+    betti_0 = num_features
+    chi = euler_number(binary_mask, connectivity=2)
+    #betti 1 = count of fluid pockets 
+    betti_1 = betti_0 - chi
+    return {
+        "betti_0": betti_0,
+        "betti_1": betti_1,
+        "euler_characteristic": chi
+    }
+
+if __name__ == "__main__":
+    from masking import create_mixing_mask
+    test_field = np.random.uniform(0, 1, (100, 100))
+    mask = create_mixing_mask(test_field)
+    topology = compute_betti_numbers(mask)
     
-    b0 = betti[0] if len(betti) > 0 else 0
-    b1 = betti[1] if len(betti) > 1 else 0
-    
-    return b0, b1
-
-def compute_wasserstein_distance(pers1, pers2):
-    return gudhi.wasserstein.wasserstein_distance(pers1, pers2, order=1, internal_p=2)
-
-def extract_persistence_diagram(mask):
-    cubical_complex = gudhi.CubicalComplex(
-        dimensions=mask.shape, 
-        top_dimensional_cells=mask.flatten('F')
-    )
-    return cubical_complex.compute_persistence()
+    print(f"Topology Results: B0 (Plumes)={topology['betti_0']}, B1 (Pockets)={topology['betti_1']}")

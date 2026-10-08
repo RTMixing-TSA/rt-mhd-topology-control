@@ -1,15 +1,10 @@
 import numpy as np
-from skimage.filters import threshold_otsu
 
-def generate_binary_mask(rho, method="otsu", threshold_val=0.5):
-    if method == "otsu":
-        thresh = threshold_otsu(rho)
-        return (rho > thresh).astype(int)
-    elif method == "fixed":
-        return (rho > threshold_val).astype(int)
-    elif method == "mixed_fraction":
-        rho_min = np.min(rho)
-        rho_max = np.max(rho)
-        c = (rho - rho_min) / (rho_max - rho_min + 1e-10)
-        return ((c > 0.1) & (c < 0.9)).astype(int)
-    return np.zeros_like(rho, dtype=int)
+def create_mixing_mask(density_field: np.ndarray, 
+                       threshold_low: float = 0.1, 
+                       threshold_high: float = 0.9) -> np.ndarray:
+    active_zone = np.logical_and(
+        density_field >= threshold_low, 
+        density_field <= threshold_high
+    )
+    return active_zone.astype(int)
