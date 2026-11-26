@@ -5,23 +5,25 @@
 
 This repository contains the simulation, topological data analysis (TDA), optimal control, and manuscript generation pipeline for studying **time-dependent magnetic control of Rayleigh–Taylor (RT) instability mixing morphology**.
 
+> **Scientific-validation branch: Phase 1 only.** The new solver is a candidate implementation, not a publication-validated model. The committed CSVs, figures and manuscript are legacy artifacts from the earlier solver; they are preserved for audit, not evidence for this version. Do not regenerate or overwrite them yet. See [the Phase 1 review](docs/phase1_physics_review.md) for equations, tests and outstanding limitations.
+
 ---
 
 ## Scientific Overview
 
-Rayleigh–Taylor instability occurs when a heavy fluid accelerates into a lighter fluid, generating mushroom plumes, secondary Kelvin–Helmholtz shear roll-ups, and detached droplets/pockets. While a strong static magnetic field suppresses mixing via Lorentz tension and inductive Hartmann damping, continuous high-field actuation requires significant electromagnetic energy $\int_0^T B(t)^2\,dt$.
+Rayleigh–Taylor instability occurs when a heavy fluid accelerates into a lighter fluid, generating mushroom plumes, secondary Kelvin–Helmholtz shear roll-ups, and detached droplets/pockets. Horizontal magnetic tension can alter instability growth and mixing morphology. Whether scheduled actuation improves a topology objective at equal squared-field cost is the hypothesis, not an established result.
 
-This project investigates how **time-dependent magnetic-field schedules** $B(t)$ (`static`, `delayed`, `pulse`, `ramp_hold_decay`, and closed-loop `custom` piecewise-linear optimal control) regulate both macroscopic mixing width and fine-scale topological complexity:
+This project investigates how **time-dependent magnetic-field schedules** $B(t)$ (`static`, `delayed`, `pulse`, `ramp_hold_decay`, and open-loop `custom` piecewise-linear optimal control) regulate both macroscopic mixing width and fine-scale topological complexity:
 
-1. **Physical 2D Incompressible Boussinesq MHD Solver (`solver_interface/mhd_solver.py`)**:
-   - Evolves fluid density $\rho(x,y,t)$, vorticity $\omega(x,y,t)$, streamfunction $\phi(x,y,t)$, and induced magnetic flux perturbation $\psi_m(x,y,t)$ over $(x,y) \in [-1,1]^2$ with periodic lateral boundary conditions and free-slip conducting walls at $y = \pm 1$.
+1. **Candidate 2D Incompressible Boussinesq MHD Solver (`solver_interface/mhd_solver.py`)**:
+   - Evolves fluid density $\rho(x,y,t)$, vorticity $\omega(x,y,t)$, streamfunction $\phi(x,y,t)$, and induced magnetic flux perturbation $\psi_m(x,y,t)$ over $(x,y) \in [-1,1]^2$ with periodic lateral boundary conditions, fixed wall scalar values, free-slip velocity boundaries and prescribed magnetic flux potential at $y = \pm 1$.
    - Integrates the governing conservation laws forward in time from deterministic multi-mode initial perturbations (`seed`), ensuring that early magnetic actuation causally shapes subsequent plume and vortex evolution.
    - Includes a modular **PLUTO 4.4 Adapter (`solver_interface/pluto_adapter.py`)** that writes `pluto.ini`, `definitions.h`, `init.c`, and `metadata.json` and reads/writes double-precision `.dbl` and `.h5` snapshots.
    - Quarantines the legacy analytic demonstration generator into `SyntheticDemoSolver` (`backend="synthetic_demo"`).
-2. **Validated Topological & Physical Mixing Pipeline (`topology_analysis/`)**:
+2. **Topological & Physical Mixing Pipeline (periodic-domain validation pending) (`topology_analysis/`)**:
    - Extracts 2D digital homology invariants from intermediate-density mixing masks ($\rho \in [\rho_{\text{low}}, \rho_{\text{high}}]$): connected mixed structures ($\beta_0$), enclosed interior cavities ($\beta_1$) via boundary-padded Alexander duality, and Euler characteristic ($\chi = \beta_0 - \beta_1$).
    - Computes level-set persistent filtration curves $\beta_k(\tau)$ across mixing intensity thresholds $m(x,y) = 4\rho(1-\rho) \ge \tau$, threshold sensitivity tables, and classical RT fluid metrics: integral mixing width $W = 6\int \bar{\rho}(1-\bar{\rho})\,dy$, Youngs' molecular mixedness $\Theta$, and normalized interface contour length $L_{\text{int}}$.
-3. **Deterministic Closed-Loop Schedule Optimization (`optimization/schedule_optimizer.py`)**:
+3. **Deterministic Open-Loop Schedule Optimization (`optimization/schedule_optimizer.py`)**:
    - Optimizes piecewise-linear magnetic control schedules $\mathbf{b} = (b_0, \dots, b_{K-1}) \in [0, 1]^K$ via Differential Evolution (and optional Optuna SQLite studies) over full time-evolving MHD trajectories from matched initial conditions.
 
 ---
@@ -52,9 +54,9 @@ rt-mhd-topology-control/
   manuscript/
     main.tex                      # LaTeX research manuscript
     massive_topology_results.csv  # 60-condition physical MHD parameter sweep dataset
-    optimization_results.csv      # Closed-loop Differential Evolution evaluation history
+    optimization_results.csv      # Legacy Differential Evolution evaluation history
     schedule_comparison.csv       # Quantitative comparison across actuation protocols
-  figures/                        # Publication-ready PDF figures
+  figures/                        # Legacy PDF figures
   tests/                          # Pytest verification suite (solver, topology, optimizer, pipeline)
 ```
 
@@ -76,7 +78,9 @@ python -m pip install -e ".[dev,gui]"
 pytest -v
 ```
 
-### 3. Regenerate Publication Datasets and Figures
+### 3. Legacy Publication Commands (do not run in Phase 1)
+
+These overwrite legacy outputs. Wait for numerical, topology and optimization validation before regenerating research datasets.
 
 ```bash
 # Generate manuscript/massive_topology_results.csv, optimization_results.csv, and schedule_comparison.csv

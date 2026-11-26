@@ -16,6 +16,8 @@
 \begin{document}
 \maketitle
 
+\noindent\textbf{LEGACY DRAFT --- NOT VALIDATED:} The equations and results below describe the pre-correction model. This draft is retained for historical comparison; it is not a manuscript for submission. See the Phase 1 scientific review in the repository.
+
 \begin{abstract}
 Rayleigh--Taylor (RT) instability at the interface of accelerated stratified fluids generates multi-scale plumes, secondary Kelvin--Helmholtz roll-ups, and detached fluid pockets. While a strong static magnetic field suppresses interfacial instability via Lorentz tension and Hartmann braking, continuous high-field actuation incurs substantial electromagnetic energy expenditure. Here we couple a two-dimensional incompressible Boussinesq magnetohydrodynamic (MHD) solver (with an external PLUTO 4.4 adapter) to a digital homology and persistent filtration pipeline that extracts the connected-component count ($\beta_0$), enclosed cavity count ($\beta_1$), Euler characteristic ($\chi = \beta_0 - \beta_1$), and classical integral mixing width ($W$). We formulate a deterministic closed-loop Differential Evolution control problem over piecewise-linear magnetic schedules $B(t)$ from matched seeded initial perturbations. Across 60 baseline parameter combinations spanning Atwood numbers $\mathcal{A} \in \{0.1, 0.25, 0.5\}$ and actuation protocols (\texttt{static}, \texttt{delayed}, \texttt{pulse}, \texttt{ramp\_hold\_decay}), we demonstrate that time-targeted magnetic schedules suppress secondary topological fragmentation while reducing integrated magnetic energy $\int_0^T B(t)^2\,dt$ relative to static fields.
 \end{abstract}

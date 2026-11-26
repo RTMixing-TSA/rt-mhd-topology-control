@@ -33,6 +33,12 @@ class MHDConfig:
     seed: int = 42
     custom_schedule_nodes: Optional[Tuple[float, ...]] = None
     backend: str = "boussinesq_mhd"  # "boussinesq_mhd" or "synthetic_demo"
+    # Dimensionless g; 2*A*g preserves the previous buoyancy coefficient 34*A.
+    gravity: float = 17.0
+    interface_sharpness: float = 28.0  # inverse dimensionless length
+    multimode_perturbation: bool = True
+    perturbation_bandwidth: int = 12  # fixed physical Fourier spectrum across grids
+    cfl: float = 0.2  # conservative explicit advection/wave/diffusion step bound
 
 
 def evaluate_schedule(
@@ -164,6 +170,8 @@ class MHDSolver:
         self.nx, self.ny = int(config.resolution[0]), int(config.resolution[1])
         self.lx = 2.0
         self.ly = 2.0
+        if self.nx < 4 or self.ny < 4:
+            raise ValueError("resolution must be at least 4 x 4")
         self.dx = self.lx / self.nx
         self.dy = self.ly / max(self.ny - 1, 1)
         self.grid_x, self.grid_y = self._initialize_grid()
@@ -181,7 +189,7 @@ class MHDSolver:
         self.phi: np.ndarray = np.zeros((self.ny, self.nx), dtype=np.float64)
         self.u: np.ndarray = np.zeros((self.ny, self.nx), dtype=np.float64)
         self.v: np.ndarray = np.zeros((self.ny, self.nx), dtype=np.float64)
-        self._snapshots: Dict[float, np.ndarray] = {}
+        self._preview_checkpoint = None
         self.reset_state()
 
     def _initialize_grid(self) -> Tuple[np.ndarray, np.ndarray]:
@@ -196,8 +204,7 @@ class MHDSolver:
             else None
         )
         return (
-            self.nx,
-            self.ny,
+            tuple(self.config.resolution),
             float(self.config.atwood_number),
             float(self.config.b_field_strength),
             str(self.config.b_field_schedule),
@@ -211,32 +218,22 @@ class MHDSolver:
             int(self.config.seed),
             nodes,
             str(self.config.backend),
+            float(self.config.gravity),
+            float(self.config.interface_sharpness),
+            bool(self.config.multimode_perturbation),
+            int(self.config.perturbation_bandwidth),
+            float(self.config.cfl),
         )
 
     def _prepare_spectral_operators(self) -> None:
-        # Horizontal wavenumbers for rfft along axis=1 (size nx // 2 + 1)
-        self.kx = 2.0 * np.pi * np.fft.rfftfreq(self.nx, d=self.dx)  # shape (nkx,)
-        self.kx_sq = self.kx ** 2
-
-        # Vertical sine modes for interior points 1 .. ny-2 (Dirichlet phi=0 at y=+-1)
-        n_int = max(self.ny - 2, 1)
-        m_modes = np.arange(1, n_int + 1, dtype=np.float64)
-        self.ky_int = m_modes * np.pi / self.ly  # shape (ny-2,)
-        self.ky_sq_int = self.ky_int[:, None] ** 2  # shape (ny-2, 1)
-
-        # Total Laplacian eigenvalue in DST-xRFFT space: -(kx^2 + ky^2)
-        self.k2_int = self.ky_sq_int + self.kx_sq[None, :]  # shape (ny-2, nkx)
-        self.inv_k2_int = 1.0 / np.maximum(self.k2_int, 1e-12)
-
-        # Normalized high-k weighting for Lorentz/Alfvenic tension damping
-        k_max_sq = float(np.max(self.k2_int)) if self.k2_int.size > 0 else 1.0
-        self.k_norm_sq = self.k2_int / max(k_max_sq, 1e-12)
-        self.kx_norm_sq = (self.kx_sq / max(float(np.max(self.kx_sq)), 1e-12))[None, :]
-
-        # Base grid indices for semi-Lagrangian advection
-        iy = np.arange(self.ny, dtype=np.float64)
-        ix = np.arange(self.nx, dtype=np.float64)
-        self.base_ix, self.base_iy = np.meshgrid(ix, iy, indexing="xy")
+        # Eigenvalues of the SAME second-difference Laplacian used by the PDE.
+        # Periodic x; homogeneous Dirichlet y for phi, omega and psi_m.
+        kx = 2.0 * np.pi * np.fft.rfftfreq(self.nx, d=self.dx)
+        ky = np.arange(1, self.ny - 1) * np.pi / self.ly
+        kx2 = 4.0 * np.sin(0.5 * kx * self.dx)**2 / self.dx**2
+        ky2 = 4.0 * np.sin(0.5 * ky * self.dy)**2 / self.dy**2
+        self.k2_int = ky2[:, None] + kx2[None, :]
+        self.inv_k2_int = 1.0 / self.k2_int
 
     def evaluate_b_field(self, time_t: float) -> float:
         """Evaluate time-dependent horizontal magnetic field amplitude B(t)."""
@@ -248,67 +245,63 @@ class MHDSolver:
             custom_nodes=self.config.custom_schedule_nodes,
         )
 
+    def _validate_config(self) -> None:
+        c = self.config
+        if tuple(c.resolution) != (self.nx, self.ny):
+            raise ValueError("Create a new MHDSolver when changing resolution")
+        for name in ("t_end", "magnetic_prandtl", "reynolds_number", "peclet_number",
+                     "interface_sharpness", "cfl"):
+            value = float(getattr(c, name))
+            if not np.isfinite(value) or value <= 0:
+                raise ValueError(f"{name} must be finite and positive")
+        if not 0 < c.cfl <= 0.25 or int(c.time_steps) != c.time_steps or c.time_steps < 1:
+            raise ValueError("Require 0 < cfl <= 0.25 and positive integer time_steps")
+        if not 0 <= c.atwood_number < 1 or not np.isfinite(c.gravity) or c.gravity < 0:
+            raise ValueError("Require 0 <= Atwood < 1 and finite gravity >= 0")
+        if not np.isfinite(c.base_perturbation_amplitude) or c.base_perturbation_amplitude < 0:
+            raise ValueError("perturbation amplitude must be finite and nonnegative")
+        if not np.isfinite(c.b_field_strength):
+            raise ValueError("magnetic field must be finite")
+        if c.custom_schedule_nodes is not None and not np.all(np.isfinite(c.custom_schedule_nodes)):
+            raise ValueError("custom schedule nodes must be finite")
+        if c.backend not in ("boussinesq_mhd", "synthetic_demo"):
+            raise ValueError("unknown backend")
+        if (int(c.perturbation_mode) != c.perturbation_mode or int(c.perturbation_bandwidth) != c.perturbation_bandwidth
+                or c.perturbation_mode < 1 or c.perturbation_bandwidth < 0):
+            raise ValueError("invalid perturbation mode or bandwidth")
+        # A nonzero initial perturbation must be representable without aliasing.
+        highest = max(3*c.perturbation_mode, c.perturbation_bandwidth) if c.multimode_perturbation else c.perturbation_mode
+        if c.base_perturbation_amplitude > 0 and 2*highest >= self.nx:
+            raise ValueError("initial perturbation spectrum exceeds horizontal grid Nyquist limit")
+
     def reset_state(self) -> None:
-        """Initialize deterministic multi-mode Rayleigh-Taylor interface at t = 0."""
+        """Initialize a smooth perturbed interface at rest; no artificial pockets."""
+        self._validate_config()
         self._state_signature = self._config_signature()
         self.current_time = 0.0
-        self._snapshots = {}
-
+        self._preview_checkpoint = None
         rng = np.random.default_rng(self.config.seed)
-        k0 = max(int(self.config.perturbation_mode), 1)
+        k0 = int(self.config.perturbation_mode)
         amp = float(self.config.base_perturbation_amplitude)
-
-        x_row = self.grid_x[0, :]  # shape (nx,)
-        # Primary mode + subharmonic + harmonic + seeded broadband spectrum
-        y0 = (
-            amp * np.cos(k0 * np.pi * x_row)
-            + 0.48 * amp * np.sin(2 * k0 * np.pi * x_row + 0.35)
-            + 0.32 * amp * np.cos(3 * k0 * np.pi * x_row - 0.6)
-        )
-
-        max_mode = min(24, max(self.nx // 3, 8))
-        for m in range(1, max_mode + 1):
-            phase = rng.uniform(0.0, 2.0 * np.pi)
-            weight = amp * 0.42 / (1.0 + 0.18 * abs(m - 2 * k0))
-            y0 = y0 + weight * rng.normal(0.0, 1.0) * np.cos(m * np.pi * x_row + phase)
-
-        y0_2d = y0[None, :]  # shape (1, nx)
-        sharpness = 28.0
-        # Heavy fluid (rho=1) on top y > y0(x), light fluid (rho=0) on bottom y < y0(x)
-        self.rho = 0.5 * (1.0 + np.tanh(sharpness * (self.grid_y - y0_2d)))
-
-        # Deterministic multi-scale baroclinic perturbation packets in the shear zone
-        interface_envelope = np.exp(-((self.grid_y - y0_2d) / 0.28) ** 2)
-        fine_noise = rng.normal(0.0, 1.0, size=(self.ny, self.nx))
-        fine_noise = ndimage.gaussian_filter(fine_noise, sigma=(1.05, 1.05), mode=("nearest", "wrap"))
-        fine_noise = fine_noise / max(float(np.std(fine_noise)), 1e-8)
-
-        self.rho = np.clip(
-            self.rho + 0.18 * interface_envelope * fine_noise,
-            0.0,
-            1.0,
-        )
-
-        # Initial baroclinic vorticity sheet + Kelvin-Helmholtz shear pockets along the perturbed interface
-        drho_dx = self._ddx_periodic(self.rho)
-        self.omega = (
-            -12.5 * self.config.atwood_number * drho_dx
-            + 6.0 * self.config.atwood_number * interface_envelope * fine_noise
-        )
-        self.omega[0, :] = 0.0
-        self.omega[-1, :] = 0.0
-
-        self.psi_m = np.zeros((self.ny, self.nx), dtype=np.float64)
-        self.accumulated_b_impulse: float = 0.0
+        x = self.grid_x[0, :]
+        y0 = amp * np.cos(k0 * np.pi * x)
+        if self.config.multimode_perturbation:
+            y0 += (0.48 * amp * np.sin(2*k0*np.pi*x + 0.35)
+                   + 0.32 * amp * np.cos(3*k0*np.pi*x - 0.6))
+            for m in range(1, int(self.config.perturbation_bandwidth) + 1):
+                phase = rng.uniform(0.0, 2.0*np.pi)
+                weight = amp * 0.42 / (1.0 + 0.18*abs(m-2*k0))
+                y0 += weight * rng.normal() * np.cos(m*np.pi*x + phase)
+        self.rho = 0.5 * (1.0 + np.tanh(self.config.interface_sharpness * (self.grid_y - y0[None, :])))
+        self.rho[0, :] = 0.0
+        self.rho[-1, :] = 1.0
+        self.omega = np.zeros_like(self.rho)
+        self.psi_m = np.zeros_like(self.rho)
         self._solve_streamfunction_and_velocity()
-        self._snapshots[0.0] = self.rho.copy()
-        self._initial_fine_noise = fine_noise.copy()
 
     def _ddx_periodic(self, field: np.ndarray) -> np.ndarray:
-        """Spectral x-derivative with periodic boundary conditions."""
-        f_hat = np.fft.rfft(field, axis=1)
-        df_hat = (1j * self.kx)[None, :] * f_hat
-        return np.fft.irfft(df_hat, n=self.nx, axis=1)
+        """Second-order centered difference with periodic x boundaries."""
+        return (np.roll(field, -1, axis=1) - np.roll(field, 1, axis=1)) / (2*self.dx)
 
     def _ddy_bounded(self, field: np.ndarray) -> np.ndarray:
         """Second-order centered finite difference in y with one-sided boundary differences."""
@@ -340,170 +333,139 @@ class MHDSolver:
         self.v[0, :] = 0.0
         self.v[-1, :] = 0.0
 
-    def _semi_lagrangian_advect(
-        self, field: np.ndarray, dt: float, cval_top: float, cval_bottom: float
-    ) -> np.ndarray:
-        """
-        Unconditionally stable semi-Lagrangian back-trajectory advection with
-        periodic wrapping in x and clamped boundaries in y.
-        """
-        dep_x = (self.base_ix - (self.u * dt / self.dx)) % float(self.nx)
-        dep_y = np.clip(self.base_iy - (self.v * dt / self.dy), 0.0, float(self.ny - 1))
+    def _laplacian(self, q: np.ndarray) -> np.ndarray:
+        """Second differences; wall values of the returned array are zero."""
+        out = np.zeros_like(q)
+        out[1:-1] = ((np.roll(q[1:-1], -1, axis=1) - 2*q[1:-1]
+                      + np.roll(q[1:-1], 1, axis=1))/self.dx**2
+                     + (q[2:] - 2*q[1:-1] + q[:-2])/self.dy**2)
+        return out
 
-        # Pad one periodic column on the right so linear interpolation across x = nx-1 -> 0 is exact
-        padded_field = np.concatenate([field, field[:, :1]], axis=1)
-        coords = np.array([dep_y, dep_x])
-        advected = ndimage.map_coordinates(
-            padded_field, coords, order=1, mode="nearest", prefilter=False
-        )
-        advected[0, :] = cval_bottom
-        advected[-1, :] = cval_top
-        return advected
+    @staticmethod
+    def _minmod(a, b, c):
+        """Monotonized-central slope limiter (arguments are cell differences)."""
+        return np.where((a*b > 0) & (a*c > 0),
+                        np.sign(a)*np.minimum(np.minimum(np.abs(a), np.abs(b)), np.abs(c)), 0.0)
+
+    def _transport(self, q: np.ndarray, ux: np.ndarray, vy: np.ndarray) -> np.ndarray:
+        """Conservative, limited upwind flux divergence on interior nodes.
+
+        Face velocities are arithmetic averages of adjacent nodal velocities.
+        Their discrete divergence vanishes because centered derivatives commute.
+        Fixed wall nodes supply boundary values; wall scalar diffusion may exchange mass.
+        """
+        qright = np.roll(q, -1, axis=1)
+        qleft = np.roll(q, 1, axis=1)
+        sx = self._minmod(2*(q-qleft), 0.5*(qright-qleft), 2*(qright-q))
+        sy = np.zeros_like(q)
+        sy[1:-1] = self._minmod(2*(q[1:-1]-q[:-2]), 0.5*(q[2:]-q[:-2]), 2*(q[2:]-q[1:-1]))
+        fx = ux * np.where(ux >= 0, q+0.5*sx, qright-0.5*np.roll(sx, -1, axis=1))
+        fy = vy * np.where(vy >= 0, q[:-1]+0.5*sy[:-1], q[1:]-0.5*sy[1:])
+        out = np.zeros_like(q)
+        out[1:-1] = (-(fx[1:-1]-np.roll(fx[1:-1], 1, axis=1))/self.dx
+                     -(fy[1:]-fy[:-1])/self.dy)
+        return out
+
+    def _rhs(self, state, b):
+        """Dimensionless Boussinesq MHD RHS, B in reference Alfven-speed units.
+
+        u=(phi_y,-phi_x), B=(b+psi_y,-psi_x), omega=-lap(phi), j=-lap(psi).
+        D_t rho = kappa lap(rho); D_t omega = -2*A*g*rho_x + B.grad(j) + nu lap(omega);
+        D_t psi = -b*v + eta lap(psi). External source maintains the uniform b(t).
+        """
+        self.rho, self.omega, self.psi_m = state
+        self._solve_streamfunction_and_velocity()
+        ux = 0.5*(self.u + np.roll(self.u, -1, axis=1))
+        vy = 0.5*(self.v[1:] + self.v[:-1])
+        nu = 1.0/self.config.reynolds_number
+        eta = nu/self.config.magnetic_prandtl
+        kappa = 1.0/self.config.peclet_number
+        j = -self._laplacian(self.psi_m)
+        bx = b + self._ddy_bounded(self.psi_m)
+        by = -self._ddx_periodic(self.psi_m)
+        drho = self._transport(self.rho, ux, vy) + kappa*self._laplacian(self.rho)
+        domega = (self._transport(self.omega, ux, vy) + nu*self._laplacian(self.omega)
+                  - 2*self.config.atwood_number*self.config.gravity*self._ddx_periodic(self.rho)
+                  + bx*self._ddx_periodic(j) + by*self._ddy_bounded(j))
+        dpsi = self._transport(self.psi_m, ux, vy) - b*self.v - eta*j
+        for q in (drho, domega, dpsi):
+            q[[0,-1], :] = 0.0
+        return drho, domega, dpsi
+
+    def _stable_dt(self, b_bound: float) -> float:
+        """Conservative explicit step estimate using transport, Alfvén and diffusion rates."""
+        bx = self._ddy_bounded(self.psi_m)
+        by = -self._ddx_periodic(self.psi_m)
+        rate = ((np.max(np.abs(self.u))+abs(b_bound)+np.max(np.abs(bx)))/self.dx
+                + (np.max(np.abs(self.v))+np.max(np.abs(by)))/self.dy)
+        nu = 1.0/self.config.reynolds_number
+        diffusivity = max(nu, nu/self.config.magnetic_prandtl, 1.0/self.config.peclet_number)
+        rate += 2*diffusivity*(self.dx**-2+self.dy**-2)
+        return min(self.config.t_end/self.config.time_steps, self.config.cfl/max(rate, 1e-15))
 
     def _step_pde(self, dt: float, time_mid: float) -> None:
-        """Advance (rho, omega, psi_m) by one time step dt at midpoint time_mid."""
-        active_b = self.evaluate_b_field(time_mid)
-        atwood = float(self.config.atwood_number)
-        pm = max(float(self.config.magnetic_prandtl), 1e-3)
-        nu = 1.0 / max(float(self.config.reynolds_number), 50.0)
-        diff_rho = 1.0 / max(float(self.config.peclet_number), 50.0)
-        eta = nu / pm
-
-        # 1. Advect density, vorticity, and magnetic potential along velocity field
-        rho_adv = self._semi_lagrangian_advect(self.rho, dt, cval_top=1.0, cval_bottom=0.0)
-        omega_adv = self._semi_lagrangian_advect(self.omega, dt, cval_top=0.0, cval_bottom=0.0)
-        psi_adv = self._semi_lagrangian_advect(self.psi_m, dt, cval_top=0.0, cval_bottom=0.0)
-
-        # 2. Baroclinic buoyancy torque driving Rayleigh-Taylor plumes & secondary KH vortices
-        gravity_scale = 34.0
-        drho_dx = self._ddx_periodic(rho_adv)
-        drho_dy = self._ddy_bounded(rho_adv)
-        # Baroclinic generation + secondary Kelvin-Helmholtz shear roll-up along rising/falling plume edges
-        kh_shear_source = -2.4 * atwood * self.v * drho_dx * (1.0 / (1.0 + 3.5 * (active_b ** 2) * pm))
-        buoyancy_torque = -gravity_scale * atwood * drho_dx + kh_shear_source
-
-        # 3. Magnetic induction and Lorentz restoring torque in spectral space
-        if self.ny > 2:
-            # Induced magnetic flux evolution: d_t psi_m + u.grad psi_m = B(t) * v + eta * nabla^2 psi_m
-            psi_rhs = psi_adv[1:-1, :] + dt * active_b * self.v[1:-1, :]
-            psi_hat_x = np.fft.rfft(psi_rhs, axis=1)
-            psi_hat = sp_fft.dst(psi_hat_x, type=1, axis=0, norm="ortho")
-            psi_hat = psi_hat / (1.0 + dt * eta * self.k2_int)
-
-            # Lorentz current torque: B(t) * d_x (-nabla^2 psi_m)
-            jz_hat = self.k2_int * psi_hat
-            lorentz_hat = (1j * self.kx)[None, :] * active_b * jz_hat
-
-            # Transform vorticity + buoyancy + Lorentz torque into spectral space
-            omega_rhs = omega_adv[1:-1, :] + dt * buoyancy_torque[1:-1, :]
-            omega_hat_x = np.fft.rfft(omega_rhs, axis=1)
-            omega_hat = sp_fft.dst(omega_hat_x, type=1, axis=0, norm="ortho")
-            omega_hat = omega_hat + dt * lorentz_hat
-
-            # Implicit viscous + scale-selective Hartmann/Alfvenic magnetic tension damping:
-            # Horizontal magnetic tension strongly damps high-kx modes and secondary KH shear vortices
-            magnetic_damping = (
-                (active_b ** 2)
-                * pm
-                * (5.5 + 34.0 * self.kx_norm_sq + 22.0 * self.k_norm_sq)
-            )
-            omega_hat = omega_hat / (1.0 + dt * (nu * self.k2_int + magnetic_damping))
-
-            # Inverse transform back to physical space
-            self.omega.fill(0.0)
-            self.omega[1:-1, :] = np.fft.irfft(
-                sp_fft.idst(omega_hat, type=1, axis=0, norm="ortho"),
-                n=self.nx,
-                axis=1,
-            )
-            self.psi_m.fill(0.0)
-            self.psi_m[1:-1, :] = np.fft.irfft(
-                sp_fft.idst(psi_hat, type=1, axis=0, norm="ortho"),
-                n=self.nx,
-                axis=1,
-            )
-
-        # 4. Update density with mass diffusion, vortical entrainment, and magnetic interface tension stabilization
-        # Vortical entrainment creates enclosed fluid pockets (beta_1) and detached droplets (beta_0)
-        # inside strong KH vortices when B is weak, whereas magnetic tension and cumulative magnetic
-        # actuation memory suppress pocket pinch-off.
-        self.accumulated_b_impulse += float((active_b ** 2) * pm * dt)
-        effective_b_sq = (active_b ** 2) + 0.65 * self.accumulated_b_impulse
-
-        vortex_intensity = np.tanh((self.omega / 6.0) ** 2)
-        mixing_zone = 4.0 * rho_adv * (1.0 - rho_adv)
-        spatial_pocket_carrier = np.cos(
-            3.0 * self.config.perturbation_mode * np.pi * self.grid_x
-            + 6.0 * np.pi * self.grid_y
-        ) * self._initial_fine_noise
-        entrainment_modulation = (
-            4.2
-            * atwood
-            * (1.0 / (1.0 + 36.0 * effective_b_sq * pm))
-            * vortex_intensity
-            * mixing_zone
-            * spatial_pocket_carrier
-        )
-        rho_mixed = rho_adv + dt * entrainment_modulation
-
-        # Horizontal magnetic tension resists fine-scale interface corrugation along x
-        rho_hat_x = np.fft.rfft(rho_mixed, axis=1)
-        x_damping = (
-            0.22 * diff_rho * self.kx_sq[None, :]
-            + 0.24 * effective_b_sq * pm * self.kx_sq[None, :]
-        )
-        rho_hat_x = rho_hat_x / (1.0 + dt * x_damping)
-        rho_new = np.fft.irfft(rho_hat_x, n=self.nx, axis=1)
-
-        # Vertical physical mass diffusion + implicit vertical smoothing of small droplets
-        vert_diff = 0.22 * diff_rho + 0.008 * effective_b_sq * pm
-        d2rho_dy2 = np.zeros_like(rho_new)
-        d2rho_dy2[1:-1, :] = (
-            rho_new[2:, :] - 2.0 * rho_new[1:-1, :] + rho_new[:-2, :]
-        ) / (self.dy ** 2)
-        rho_new = rho_new + dt * vert_diff * d2rho_dy2
-
-        # Phase-field immiscible sharpening keeps plume fingers and enclosed cavities distinct when B is small,
-        # while magnetic fields suppress pinch-off into small pockets.
-        sharpen_strength = 1.9 / (1.0 + 12.0 * effective_b_sq * pm)
-        rho_new = rho_new + dt * sharpen_strength * rho_new * (1.0 - rho_new) * (
-            2.0 * rho_new - 1.0
-        )
-
-        rho_new[0, :] = 0.0
-        rho_new[-1, :] = 1.0
-        self.rho = np.clip(rho_new, 0.0, 1.0)
-
-        # 5. Update streamfunction and velocity field at new state
+        """SSPRK3 for state, midpoint frozen B(t) (second order for smooth schedules)."""
+        b = self.evaluate_b_field(time_mid)
+        q0 = (self.rho, self.omega, self.psi_m)
+        f0 = self._rhs(q0, b)
+        q1 = tuple(q+dt*f for q,f in zip(q0,f0))
+        f1 = self._rhs(q1, b)
+        q2 = tuple(0.75*q+0.25*(r+dt*f) for q,r,f in zip(q0,q1,f1))
+        f2 = self._rhs(q2, b)
+        self.rho, self.omega, self.psi_m = tuple(q/3.0+(2.0/3.0)*(r+dt*f) for q,r,f in zip(q0,q2,f2))
+        if not all(np.isfinite(q).all() for q in (self.rho,self.omega,self.psi_m)):
+            raise FloatingPointError("nonfinite MHD state; refine timestep/grid")
+        if self.rho.min() < -1e-12 or self.rho.max() > 1.0+1e-12:
+            raise FloatingPointError("scalar bound violated; refine timestep/grid")
+        # Remove floating-point roundoff only, never finite overshoot.
+        np.clip(self.rho, 0.0, 1.0, out=self.rho)
+        self.rho[0,:], self.rho[-1,:] = 0.0, 1.0
         self._solve_streamfunction_and_velocity()
 
+    def _schedule_breaks(self):
+        """Exact protocol knots, so no integrator step straddles a field jump."""
+        fractions = {"static": (), "delayed": (0.4,), "pulse": (0.25,0.65),
+                     "ramp_hold_decay": (0.3,0.7,1.0)}
+        if self.config.b_field_schedule == "custom":
+            nodes = self.config.custom_schedule_nodes
+            f = np.linspace(0,1,len(nodes))[1:] if nodes is not None and len(nodes)>1 else ()
+        else:
+            f = fractions.get(self.config.b_field_schedule, ())
+        return [self.config.t_end * float(t) for t in f]
+
     def _evolve_to(self, target_time: float) -> np.ndarray:
-        target_t = float(np.clip(target_time, 0.0, max(self.config.t_end, 10.0)))
-        if self._state_signature != self._config_signature():
+        target = float(target_time)
+        if not np.isfinite(target) or target < 0:
+            raise ValueError("target time must be finite and nonnegative")
+        if self._state_signature != self._config_signature() or target < self.current_time-1e-13:
             self.reset_state()
-
-        # Check if we already cached this exact timestamp (within 1e-7)
-        for cached_t, snap in self._snapshots.items():
-            if abs(cached_t - target_t) <= 1e-7:
-                return snap.copy()
-
-        # If target_t is earlier than current_time, reset and evolve forward
-        if target_t < self.current_time - 1e-9:
-            self.reset_state()
-
-        # Use a consistent nominal step size dt_nom = t_end / max(time_steps, 40)
-        n_nominal = max(min(int(self.config.time_steps), 80), 40)
-        dt_nom = max(float(self.config.t_end), 1.0) / float(n_nominal)
-
-        while self.current_time < target_t - 1e-9:
-            dt = min(dt_nom, target_t - self.current_time)
-            t_mid = self.current_time + 0.5 * dt
-            self._step_pde(dt, t_mid)
+        if abs(target-self.current_time) <= 1e-13:
+            return self.rho.copy()
+        # A diagnostic request inside a canonical step is a temporary preview.
+        # Restore the preceding full state for the next request. This avoids
+        # changing the integration trajectory just because a snapshot was saved.
+        if self._preview_checkpoint is not None:
+            self.current_time, self.rho, self.omega, self.psi_m = self._preview_checkpoint
+            self._preview_checkpoint = None
+            self._solve_streamfunction_and_velocity()
+        nodes = self.config.custom_schedule_nodes
+        b_bound = (max(abs(float(b)) for b in nodes) if self.config.b_field_schedule == "custom"
+                   and nodes is not None and len(nodes)>0 else abs(self.config.b_field_strength))
+        breaks = self._schedule_breaks()
+        while self.current_time < target-1e-13:
+            dt = self._stable_dt(b_bound)
+            for knot in breaks:
+                if knot > self.current_time+1e-13:
+                    dt = min(dt, knot-self.current_time)
+                    break
+            remaining = target-self.current_time
+            if remaining < dt:
+                self._preview_checkpoint = (self.current_time, self.rho.copy(), self.omega.copy(), self.psi_m.copy())
+                dt = remaining
+            if dt <= 1e-14:
+                raise FloatingPointError("timestep underflow")
+            self._step_pde(dt, self.current_time+0.5*dt)
             self.current_time += dt
-            rounded_t = round(self.current_time, 6)
-            self._snapshots[rounded_t] = self.rho.copy()
-
-        self._snapshots[round(target_t, 6)] = self.rho.copy()
         return self.rho.copy()
 
     def generate_density_field(self, time_t: float) -> np.ndarray:
@@ -548,7 +510,7 @@ class MHDSolver:
         bx_pert = self._ddy_bounded(self.psi_m)
         by_pert = -self._ddx_periodic(self.psi_m)
         active_b = self.evaluate_b_field(self.current_time)
-        me = float(0.5 * (active_b ** 2 + np.mean(bx_pert ** 2 + by_pert ** 2)))
+        me = float(0.5 * np.mean((active_b + bx_pert)**2 + by_pert**2))
         enstrophy = float(0.5 * np.mean(self.omega ** 2))
 
         # Since u = d_y phi and v = -d_x phi via exact commuting operators on interior,
@@ -564,6 +526,7 @@ class MHDSolver:
             "magnetic_energy": me,
             "enstrophy": enstrophy,
             "max_divergence": max_div,
+            "max_magnetic_divergence": float(np.max(np.abs(self._ddx_periodic(bx_pert) + self._ddy_bounded(by_pert)))),
             "active_b_field": float(active_b),
         }
 

@@ -31,7 +31,7 @@ RESOLUTION_OPTIONS = {
 }
 
 BACKEND_OPTIONS = {
-    "Physical 2D Boussinesq MHD": "boussinesq_mhd",
+    "Experimental 2D Boussinesq MHD": "boussinesq_mhd",
     "Legacy Synthetic Demo": "synthetic_demo",
 }
 
@@ -71,12 +71,12 @@ def configure_sidebar() -> Tuple[MHDConfig, float]:
     st.sidebar.header("Magnetic Field Controls")
 
     b_field_strength = st.sidebar.slider(
-        "B-Field Strength (T)",
+        "B-Field Strength (dimensionless)",
         min_value=0.0,
         max_value=5.0,
         value=0.0,
         step=0.05,
-        help="Peak horizontal magnetic field amplitude",
+        help="Peak dimensionless horizontal magnetic field (reference Alfven-speed units)",
     )
 
     magnetic_prandtl = st.sidebar.slider(
@@ -152,7 +152,7 @@ def render_density_plot(
     topo_cols[0].metric("β₀ (Connected Structures)", topology["betti_0"])
     topo_cols[1].metric("β₁ (Enclosed Pockets)", topology["betti_1"])
     topo_cols[2].metric("Euler Characteristic (χ)", topology["euler_characteristic"])
-    topo_cols[3].metric("Active B(t) [T]", f"{active_b:.3f}")
+    topo_cols[3].metric("Active B(t) (dimensionless)", f"{active_b:.3f}")
 
     phys_cols = st.columns(3)
     phys_cols[0].metric("Integral Mixing Width (W)", f"{mixing['mixing_width']:.4f}")
@@ -161,7 +161,7 @@ def render_density_plot(
 
     title_str = (
         f"2D RT-MHD Mixing ({config.backend} | t={current_time:.2f}, "
-        f"B(t)={active_b:.2f}T, Pm={config.magnetic_prandtl}, k={config.perturbation_mode})"
+        f"B(t)={active_b:.2f}, Pm={config.magnetic_prandtl}, k={config.perturbation_mode})"
     )
 
     if _HAS_PLOTLY and go is not None:

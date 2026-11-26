@@ -54,3 +54,12 @@ Reason: Fix non-reproducible random noise per objective evaluation, evolve a sin
 Result: Deterministic objective evaluations, regenerated manuscript/massive_topology_results.csv with genuine topological variation across all 60 parameter combinations, produced manuscript/optimization_results.csv and manuscript/schedule_comparison.csv, and regenerated all 60+ publication PDF figures.
 Next Step: Finalize LaTeX manuscript and automated CI verification suite.
 ```
+
+```text
+Date: 2026-11-26
+Person: AI-assisted candidate correction (team review pending)
+Change/Experiment: Phase 1 physically specified Boussinesq PDEs, corrected induction sign and full Lorentz torque, removed empirical morphology suppression, replaced initial conditions/integration and added independent physical verification tests.
+Reason: Eliminate circular magnetic smoothing/pocket sources and make the prescribed actuation mechanism explicit.
+Result: See docs/phase1_physics_review.md. Earlier numerical results above are historical and not validated by the new solver; original datasets and figures preserved.
+Next Step: Independent human review and Phase 2 nonlinear numerical validation before topology/optimization production runs.
+```

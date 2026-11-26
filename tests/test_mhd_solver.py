@@ -2,41 +2,9 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from scipy.ndimage import label
 
 from solver_interface.mhd_solver import MHDConfig, MHDSolver, SyntheticDemoSolver
 from solver_interface.pluto_adapter import PlutoAdapter
-from topology_analysis.masking import create_mixing_mask
-
-
-def _compute_betti_pure_scipy(binary_mask: np.ndarray) -> dict:
-    """Dependency-safe 2D binary homology (8-connected beta_0, 4-connected interior cavities beta_1)."""
-    mask = (binary_mask > 0).astype(np.int32)
-    struct_8 = np.ones((3, 3), dtype=np.int32)
-    _, betti_0 = label(mask, structure=struct_8)
-
-    # Interior 4-connected holes are 4-connected components of complement (1 - mask)
-    # that do not touch the outer boundary of a 1-pixel zero-padded domain.
-    padded_fg = np.pad(mask, pad_width=1, mode="constant", constant_values=0)
-    bg = 1 - padded_fg
-    struct_4 = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=np.int32)
-    bg_labels, num_bg = label(bg, structure=struct_4)
-    exterior_label = bg_labels[0, 0]
-    betti_1 = max(0, int(num_bg - (1 if exterior_label > 0 else 0)))
-    return {
-        "betti_0": int(betti_0),
-        "betti_1": int(betti_1),
-        "euler_characteristic": int(betti_0 - betti_1),
-    }
-
-
-def _safe_betti(binary_mask: np.ndarray) -> dict:
-    try:
-        from topology_analysis.betti_compute import compute_betti_numbers
-
-        return compute_betti_numbers(binary_mask)
-    except ImportError:
-        return _compute_betti_pure_scipy(binary_mask)
 
 
 def test_density_bounds():
@@ -151,29 +119,6 @@ def test_schedules_produce_distinct_fields_and_causal_memory():
         MHDConfig(resolution=(96, 96), b_field_strength=0.75, b_field_schedule="pulse", seed=42)
     ).generate_density_field(time_t=0.9)
     assert np.mean(np.abs(rho_zero_late - rho_pulse_late)) > 1e-3
-
-
-def test_magnetic_suppression_topology():
-    config_zero_b = MHDConfig(resolution=(128, 128), b_field_strength=0.0, seed=42)
-    solver_zero = MHDSolver(config_zero_b)
-    density_zero = solver_zero.generate_density_field(time_t=0.8)
-    mask_zero = create_mixing_mask(density_zero)
-    topology_zero = _safe_betti(mask_zero)
-
-    config_max_b = MHDConfig(resolution=(128, 128), b_field_strength=1.0, b_field_schedule="static", seed=42)
-    solver_max = MHDSolver(config_max_b)
-    density_max = solver_max.generate_density_field(time_t=0.8)
-    mask_max = create_mixing_mask(density_max)
-    topology_max = _safe_betti(mask_max)
-
-    total_betti_zero = topology_zero["betti_0"] + topology_zero["betti_1"]
-    total_betti_max = topology_max["betti_0"] + topology_max["betti_1"]
-
-    assert total_betti_zero > 5, f"Expected rich RT instability topology at B=0, got {total_betti_zero}"
-    assert total_betti_max < total_betti_zero, (
-        f"MHD physics failed: High B-field ({total_betti_max}) did not suppress "
-        f"topology compared to Zero B-field ({total_betti_zero})."
-    )
 
 
 def test_state_diagnostics_and_run_simulation():

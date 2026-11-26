@@ -10,7 +10,8 @@ pytest -v
 
 ## Test Modules
 
-- `test_mhd_solver.py`: Physical density bounds, rectangular grid `(nx, ny)` support, seeded determinism, distinct magnetic schedule trajectories (`static`, `delayed`, `pulse`, `ramp_hold_decay`, `custom`), causal memory of early magnetic actuation, magnetic suppression of topological complexity, and `PlutoAdapter` I/O.
+- `test_mhd_solver.py`: Physical density bounds, rectangular grid `(nx, ny)` support, seeded determinism, distinct magnetic schedule trajectories (`static`, `delayed`, `pulse`, `ramp_hold_decay`, `custom`), causal memory of early magnetic actuation, and `PlutoAdapter` I/O.
+- `test_mhd_physics.py`: Independent flat-interface heat-equation solution, density RHS field-independence, discrete Poisson and divergence consistency, Alfvén waves, manufactured nonlinear Lorentz torque, finite-layer linear RT eigenvalue growth, initial-condition refinement, output-time independence, and zero-field/transport consistency.
 - `test_topology_analysis.py`: Exact analytical Betti numbers $(\beta_0, \beta_1, \chi)$ on canonical 2D shapes, boundary-cavity exclusion, level-set filtration curves, threshold sensitivity tables, and physical mixing metrics ($W, \Theta, L_{\text{int}}$).
 - `test_schedule_optimizer.py`: Deterministic objective evaluations, single-trajectory evolution, physical energy integration $\int B(t)^2\,dt$, and baseline schedule comparison.
-- `test_pipeline_integration.py`: End-to-end verification of `manuscript/massive_topology_results.csv`, `manuscript/optimization_results.csv`, `manuscript/schedule_comparison.csv`, and publication figures.
+- `test_pipeline_integration.py`: Legacy archive schema/file checks and small live sweep smoke test, not validation of `manuscript/massive_topology_results.csv`, `manuscript/optimization_results.csv`, `manuscript/schedule_comparison.csv`, and publication figures.

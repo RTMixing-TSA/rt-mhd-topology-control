@@ -1,5 +1,7 @@
 # solver_interface
 
+**Phase 1:** The built-in solver is a candidate corrected Boussinesq model. See `docs/phase1_physics_review.md` for the exact equations, boundary conditions, units and validation status. The PLUTO adapter remains unchanged and is not a validated time-dependent actuation backend.
+
 This package connects the simulation and optimization pipeline to both the built-in 2D incompressible Boussinesq MHD PDE solver and external PLUTO 4.4 MHD runs.
 
 ## Components

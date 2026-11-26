@@ -12,8 +12,8 @@ MANUSCRIPT_DIR = os.path.join(PROJECT_ROOT, "manuscript")
 FIGURES_DIR = os.path.join(PROJECT_ROOT, "figures")
 
 
-def test_massive_topology_results_schema_and_physics():
-    """Verify manuscript/massive_topology_results.csv exists, has 60 rows, required columns, and physical variation."""
+def test_legacy_topology_results_schema():
+    """Check archived legacy dataset structure only; not evidence for the new solver."""
     csv_path = os.path.join(MANUSCRIPT_DIR, "massive_topology_results.csv")
     assert os.path.isfile(csv_path), f"Missing parameter sweep dataset: {csv_path}"
 
@@ -42,21 +42,7 @@ def test_massive_topology_results_schema_and_physics():
     assert set(df["protocol"].unique()) == {"static", "delayed", "pulse", "ramp_hold_decay"}
     assert set(df["b_max"].unique()) == {0.0, 0.25, 0.5, 0.75, 1.0}
 
-    # Check non-trivial topological variation (not degenerate constant betti_0=1, betti_1=0)
-    assert df["betti_0"].nunique() > 1, "betti_0 has no variation across the 60-run parameter sweep"
-    assert df["betti_1"].nunique() > 1, "betti_1 has no variation across the 60-run parameter sweep"
     assert (df["betti_0"] - df["betti_1"] == df["euler_characteristic"]).all()
-
-    # Check magnetic suppression for A=0.5, static protocol: B_max=0.0 vs B_max=1.0
-    row_b0 = df[(df["atwood"] == 0.5) & (df["protocol"] == "static") & (df["b_max"] == 0.0)].iloc[0]
-    row_b1 = df[(df["atwood"] == 0.5) & (df["protocol"] == "static") & (df["b_max"] == 1.0)].iloc[0]
-
-    complexity_b0 = int(row_b0["betti_0"] + row_b0["betti_1"])
-    complexity_b1 = int(row_b1["betti_0"] + row_b1["betti_1"])
-    assert complexity_b0 > complexity_b1, (
-        f"Expected topological complexity at B_max=0.0 ({complexity_b0}) to exceed "
-        f"B_max=1.0 ({complexity_b1}) for A=0.5 static schedule"
-    )
 
 
 def test_optimization_and_comparison_datasets():
