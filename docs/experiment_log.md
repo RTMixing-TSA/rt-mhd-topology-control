@@ -63,3 +63,12 @@ Reason: Eliminate circular magnetic smoothing/pocket sources and make the prescr
 Result: See docs/phase1_physics_review.md. Earlier numerical results above are historical and not validated by the new solver; original datasets and figures preserved.
 Next Step: Independent human review and Phase 2 nonlinear numerical validation before topology/optimization production runs.
 ```
+
+```text
+Date: 2026-11-26
+Person: AI-assisted verification; team review pending
+Change/Experiment: Phase 2 nonlinear grid/timestep refinement, scalar mass and discrete energy budgets, and 60-case coarse stability screen.
+Reason: Verify the Phase 1 numerical solver without rewarding a favorable result.
+Result: All 21 diagnostic trajectories and 60 coarse screen cases completed. Timestep differences small; spatial morphology not established, especially A=0.5 unmagnetized. Four new verification tests passed. Legacy results unchanged; production gate remains closed.
+Next Step: Periodic topology and diagnostic corrections, then resolution/parameter-scope decision and matched refined benchmarks before any optimization or publication generation. See docs/phase2_nonlinear_review.md.
+```

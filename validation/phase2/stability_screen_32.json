@@ -1,0 +1,4391 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "jobs": 60,
+  "results": [
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683483116026,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509886453447197,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00469447514266263,
+          "magnetic_energy": 0.0,
+          "enstrophy": 1.3499443226604217,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.01613684486421554,
+          "magnetic_energy": 0.0,
+          "enstrophy": 3.336986183082076,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.022606893001425286,
+          "magnetic_energy": 0.0,
+          "enstrophy": 4.253192810825196,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.5598985450001237
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683483116026,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509886453447197,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0038817314007803176,
+          "magnetic_energy": 0.03192608213411548,
+          "enstrophy": 0.9994686573282964,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 1.6653345369377348e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.008357774354843901,
+          "magnetic_energy": 0.03638550448586356,
+          "enstrophy": 1.2112617589473282,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0102320939769576,
+          "magnetic_energy": 0.038934939107401645,
+          "enstrophy": 1.3179188498070726,
+          "max_divergence": 5.551115123125783e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        }
+      ],
+      "seconds": 0.37803987600000255
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683483116026,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509886453447197,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.002198700687160537,
+          "magnetic_energy": 0.12698079420712632,
+          "enstrophy": 0.381964139329174,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0012999620548484676,
+          "magnetic_energy": 0.13127416095829733,
+          "enstrophy": 0.2521176088728317,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0009474269804783729,
+          "magnetic_energy": 0.13213722952271767,
+          "enstrophy": 0.13946684549386287,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 6.661338147750939e-16,
+          "active_b_field": 0.5
+        }
+      ],
+      "seconds": 0.4352913899997475
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683483116026,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509886453447197,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0009695281353137995,
+          "magnetic_energy": 0.2839192960112846,
+          "enstrophy": 0.15998272762204105,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.001089537796976853,
+          "magnetic_energy": 0.2833367945364849,
+          "enstrophy": 0.20882281563798002,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0015111972940854291,
+          "magnetic_energy": 0.2823221260635503,
+          "enstrophy": 0.28004211411051483,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.75
+        }
+      ],
+      "seconds": 0.6633928770002058
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683040077242,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509887064133493,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0005770937661332077,
+          "magnetic_energy": 0.5024583767824651,
+          "enstrophy": 0.27483816933630967,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008780727115257495,
+          "magnetic_energy": 0.5007246356842148,
+          "enstrophy": 0.16174085176280267,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0003167073410731039,
+          "magnetic_energy": 0.5010936610384034,
+          "enstrophy": 0.12849346238625586,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 3.3306690738754696e-16,
+          "active_b_field": 1.0
+        }
+      ],
+      "seconds": 0.47300362299984045
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683483116027,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509886453447197,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00469447514266263,
+          "magnetic_energy": 0.0,
+          "enstrophy": 1.3499443226604217,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.016136844864215537,
+          "magnetic_energy": 0.0,
+          "enstrophy": 3.3369861830820766,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.022606893001425283,
+          "magnetic_energy": 0.0,
+          "enstrophy": 4.253192810825196,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.6109514110003147
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008282049519581158,
+          "magnetic_energy": 0.03126324458141519,
+          "enstrophy": 0.3362316799072537,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.7755575615628914e-17,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0030844738940165426,
+          "magnetic_energy": 0.03237647330249616,
+          "enstrophy": 0.6866829229947422,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.012486479037309777,
+          "magnetic_energy": 0.0011872521005093135,
+          "enstrophy": 2.2122161937022145,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.018545157738662374,
+          "magnetic_energy": 0.0010764434163963153,
+          "enstrophy": 3.068468320005383,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.5103963480000857
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0007870237757737259,
+          "magnetic_energy": 0.12505168474358122,
+          "enstrophy": 0.310684669077203,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 5.551115123125783e-17,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.000985769239426858,
+          "magnetic_energy": 0.127074303809491,
+          "enstrophy": 0.14979982736228187,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.005561833229587136,
+          "magnetic_energy": 0.002133707995055828,
+          "enstrophy": 0.7366704311179308,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.009443782550731524,
+          "magnetic_energy": 0.0020004632036187547,
+          "enstrophy": 1.22849457882027,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.4184171540000534
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0007226029804801137,
+          "magnetic_energy": 0.2813615893551898,
+          "enstrophy": 0.2714851235617455,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0002786792308890854,
+          "magnetic_energy": 0.2828367779220832,
+          "enstrophy": 0.10272686157530546,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0013606103807933404,
+          "magnetic_energy": 0.0014767922901918347,
+          "enstrophy": 0.16252273754758048,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.002742111254607779,
+          "magnetic_energy": 0.0014239317955955372,
+          "enstrophy": 0.3487267008604405,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.6611126289999447
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0006407673106302138,
+          "magnetic_energy": 0.5001872251691852,
+          "enstrophy": 0.22324218495034812,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0003249095638107397,
+          "magnetic_energy": 0.5007377041174433,
+          "enstrophy": 0.06324411919431737,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 1.3877787807814457e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0007489505757072417,
+          "magnetic_energy": 0.0004210806517543271,
+          "enstrophy": 0.33315495537912926,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0013120590719296883,
+          "magnetic_energy": 0.00041244166350714077,
+          "enstrophy": 0.5220746280616835,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.3909840470000745
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683483116026,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509886453447197,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.004694475142662631,
+          "magnetic_energy": 0.0,
+          "enstrophy": 1.3499443226604222,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.01613684486421554,
+          "magnetic_energy": 0.0,
+          "enstrophy": 3.336986183082078,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.02260689300142529,
+          "magnetic_energy": 0.0,
+          "enstrophy": 4.253192810825197,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.5439372879995972
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0007715402626460805,
+          "magnetic_energy": 0.031306660652337934,
+          "enstrophy": 0.3012213696861336,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 5.551115123125783e-17,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0027905846888450483,
+          "magnetic_energy": 0.0324604930104034,
+          "enstrophy": 0.5845779812007398,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.007724469739281275,
+          "magnetic_energy": 0.010773729359338452,
+          "enstrophy": 1.1042923913139486,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.11666666666666661
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.011812897616795664,
+          "magnetic_energy": 0.005686327901367371,
+          "enstrophy": 1.6208241848856504,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.04999999999999993
+        }
+      ],
+      "seconds": 0.44149051500016867
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0005933580709527373,
+          "magnetic_energy": 0.12519416928542318,
+          "enstrophy": 0.19679270537764348,
+          "max_divergence": 1.6653345369377348e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0007115550664558938,
+          "magnetic_energy": 0.12679141940962613,
+          "enstrophy": 0.12160473772885143,
+          "max_divergence": 1.6653345369377348e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0007877804650186981,
+          "magnetic_energy": 0.030460947067848687,
+          "enstrophy": 0.07842543639908511,
+          "max_divergence": 1.6653345369377348e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.23333333333333323
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.001413443207269622,
+          "magnetic_energy": 0.008492914384403841,
+          "enstrophy": 0.14509964527299798,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.09999999999999987
+        }
+      ],
+      "seconds": 0.3306690009999329
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0003872723236746033,
+          "magnetic_energy": 0.28158801053388943,
+          "enstrophy": 0.09243452283167246,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00015392678417252566,
+          "magnetic_energy": 0.28232756692929417,
+          "enstrophy": 0.02617282750396527,
+          "max_divergence": 8.326672684688674e-17,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0003901067083225133,
+          "magnetic_energy": 0.06179368876900916,
+          "enstrophy": 0.06387838725480353,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.34999999999999987
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0004509852584763639,
+          "magnetic_energy": 0.011818264662400503,
+          "enstrophy": 0.06829510514114365,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.1499999999999998
+        }
+      ],
+      "seconds": 0.546027186000174
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00022588848587311815,
+          "magnetic_energy": 0.5004223351998683,
+          "enstrophy": 0.03633987680219779,
+          "max_divergence": 8.326672684688674e-17,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00027862971398994385,
+          "magnetic_energy": 0.5002884093405532,
+          "enstrophy": 0.0709134729410803,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0001501861574308082,
+          "magnetic_energy": 0.10916287930064918,
+          "enstrophy": 0.021763083062742123,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 5.551115123125783e-17,
+          "active_b_field": 0.46666666666666645
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0003360053191807236,
+          "magnetic_energy": 0.020275840604297938,
+          "enstrophy": 0.03709875241878936,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 8.326672684688674e-17,
+          "active_b_field": 0.19999999999999973
+        }
+      ],
+      "seconds": 0.37817628199991304
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0008423683483116026,
+          "magnetic_energy": 0.0,
+          "enstrophy": 0.34509886453447197,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00469447514266263,
+          "magnetic_energy": 0.0,
+          "enstrophy": 1.3499443226604222,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.016136844864215537,
+          "magnetic_energy": 0.0,
+          "enstrophy": 3.336986183082077,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.02260689300142529,
+          "magnetic_energy": 0.0,
+          "enstrophy": 4.253192810825196,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.5971688899999208
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0006784259603650467,
+          "magnetic_energy": 0.031362743564915786,
+          "enstrophy": 0.2458989923235649,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0024915097352218606,
+          "magnetic_energy": 0.032483596908965795,
+          "enstrophy": 0.4906415554725966,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006057398811504097,
+          "magnetic_energy": 0.035942927002367585,
+          "enstrophy": 0.8147358115035308,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.007773742201585769,
+          "magnetic_energy": 0.037934995508815135,
+          "enstrophy": 0.9794486388956598,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        }
+      ],
+      "seconds": 0.40200548399980107
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00036708832790799227,
+          "magnetic_energy": 0.12529112438910847,
+          "enstrophy": 0.08622415959997379,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00047937913022895397,
+          "magnetic_energy": 0.12643425623849372,
+          "enstrophy": 0.0764986699078145,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.000407227881265371,
+          "magnetic_energy": 0.1275004300848513,
+          "enstrophy": 0.02999597638638156,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.000520628323762166,
+          "magnetic_energy": 0.1275630218771065,
+          "enstrophy": 0.03795589688277278,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.5
+        }
+      ],
+      "seconds": 0.3517584420001185
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00015600722590426093,
+          "magnetic_energy": 0.28158445581662966,
+          "enstrophy": 0.02449473038568796,
+          "max_divergence": 1.1102230246251565e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00011605594038171197,
+          "magnetic_energy": 0.281863655186929,
+          "enstrophy": 0.013202971657819742,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00020397643920707978,
+          "magnetic_energy": 0.2816073068782515,
+          "enstrophy": 0.020706353186073438,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00017293695407551418,
+          "magnetic_energy": 0.28164109532405474,
+          "enstrophy": 0.01256290220837195,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 8.326672684688674e-17,
+          "active_b_field": 0.75
+        }
+      ],
+      "seconds": 0.5488897649997853
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.1,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 6.110310640237914e-05,
+          "magnetic_energy": 0.5002722623067526,
+          "enstrophy": 0.015583985531303676,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 9.847938904081862e-05,
+          "magnetic_energy": 0.5001617264156829,
+          "enstrophy": 0.012642574784401922,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 5.551115123125783e-17,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 9.389387811911233e-05,
+          "magnetic_energy": 0.5002186847456314,
+          "enstrophy": 0.013656542787303433,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 5.551115123125783e-17,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 6.518984786818082e-05,
+          "magnetic_energy": 0.5003672279000266,
+          "enstrophy": 0.008021177847644145,
+          "max_divergence": 5.551115123125783e-17,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 1.0
+        }
+      ],
+      "seconds": 0.3896804890000567
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00661904736543782,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.3495234981832476,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.050864500506507926,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.649847640516697,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.17047137158784614,
+          "magnetic_energy": 0.0,
+          "enstrophy": 24.415743017326125,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.22079029972675748,
+          "magnetic_energy": 0.0,
+          "enstrophy": 28.216822980139494,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.8611579299999903
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00661904736543782,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.3495234981832476,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.04369956504484896,
+          "magnetic_energy": 0.037228012787053476,
+          "enstrophy": 8.443830266832189,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.10983745699083007,
+          "magnetic_energy": 0.07549160613409843,
+          "enstrophy": 13.679515458166227,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.1329120383650946,
+          "magnetic_energy": 0.09540141061338726,
+          "enstrophy": 15.535346214919283,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.25
+        }
+      ],
+      "seconds": 0.7152711110002201
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006619050010964039,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.349524647261834,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.027577054568451463,
+          "magnetic_energy": 0.14359909036743446,
+          "enstrophy": 4.079681300929121,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.030054278568622368,
+          "magnetic_energy": 0.20620911605620515,
+          "enstrophy": 3.8149693858099187,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.3322676295501878e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.02828066696790428,
+          "magnetic_energy": 0.23024182118407435,
+          "enstrophy": 3.8033146664413096,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.5
+        }
+      ],
+      "seconds": 1.395002871000088
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006619050831551278,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.3495244670467517,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.013298639018839391,
+          "magnetic_energy": 0.30862078255993464,
+          "enstrophy": 1.5885608593475722,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.007827516446699998,
+          "magnetic_energy": 0.3248583027267986,
+          "enstrophy": 1.3099151024306188,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 1.3322676295501878e-15,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.013955534794970796,
+          "magnetic_energy": 0.31298477477003944,
+          "enstrophy": 1.7776698772433281,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.75
+        }
+      ],
+      "seconds": 0.6399648430001434
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006619065033691099,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.349530645637321,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006309360058502908,
+          "magnetic_energy": 0.5276585723211207,
+          "enstrophy": 1.598924703760298,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.012343491118074862,
+          "magnetic_energy": 0.5076993182627241,
+          "enstrophy": 1.7619239643455227,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.005961370178784122,
+          "magnetic_energy": 0.5117937381624236,
+          "enstrophy": 0.976542976166419,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 1.0
+        }
+      ],
+      "seconds": 0.706090889999814
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006619047365437818,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.349523498183247,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.05086451654286592,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.649852109111402,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.1704713944439495,
+          "magnetic_energy": 0.0,
+          "enstrophy": 24.41575580701767,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.22079029110364906,
+          "magnetic_energy": 0.0,
+          "enstrophy": 28.216825223716565,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.8039530449996164
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006514314770036436,
+          "magnetic_energy": 0.03134705526921444,
+          "enstrophy": 2.2927285912944306,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.1102230246251565e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03775270134705633,
+          "magnetic_energy": 0.04054156152510928,
+          "enstrophy": 6.705251291420574,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.15348101279098947,
+          "magnetic_energy": 0.00911441848166644,
+          "enstrophy": 20.440928316165788,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.21166979429968683,
+          "magnetic_energy": 0.008087392016858003,
+          "enstrophy": 26.142103024549648,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.5720021160000215
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006209199077285805,
+          "magnetic_energy": 0.12537923441480023,
+          "enstrophy": 2.1287637346727712,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.015700801318313085,
+          "magnetic_energy": 0.14555254887711003,
+          "enstrophy": 1.9622308151088261,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.10800071109912195,
+          "magnetic_energy": 0.020527904774443623,
+          "enstrophy": 12.507782943210401,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.17073813323880208,
+          "magnetic_energy": 0.019859576322006255,
+          "enstrophy": 18.783401769532276,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 6.661338147750939e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.5654124940001566
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.005730067635588209,
+          "magnetic_energy": 0.2820705629900757,
+          "enstrophy": 1.8760938287862883,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0037965686291137283,
+          "magnetic_energy": 0.3001524956740262,
+          "enstrophy": 0.7219106984277421,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.04413424831578129,
+          "magnetic_energy": 0.017984694618027132,
+          "enstrophy": 4.701916192062613,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.08663003453706591,
+          "magnetic_energy": 0.01702724326262783,
+          "enstrophy": 8.923348966677665,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.8764856369998597
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.005117745944358523,
+          "magnetic_energy": 0.5013809512718392,
+          "enstrophy": 1.563088145297636,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0021288697858591484,
+          "magnetic_energy": 0.5099905679172546,
+          "enstrophy": 0.3714702544275502,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.012720840316215329,
+          "magnetic_energy": 0.007038304860394099,
+          "enstrophy": 2.383068927246778,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.026794848867084407,
+          "magnetic_energy": 0.006816970672987933,
+          "enstrophy": 4.278684279747927,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 3.3306690738754696e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.4741457840000294
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00661904736543782,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.3495234981832476,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.05086451654286591,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.6498521091114,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.17047141891338669,
+          "magnetic_energy": 0.0,
+          "enstrophy": 24.415762583441133,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.2207903417605191,
+          "magnetic_energy": 0.0,
+          "enstrophy": 28.216833908618526,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.7148222829996485
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006124404020543817,
+          "magnetic_energy": 0.03163378664739668,
+          "enstrophy": 2.0835476281362686,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.035781636072576666,
+          "magnetic_energy": 0.041053668945973606,
+          "enstrophy": 6.170016756556286,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.11710261299433124,
+          "magnetic_energy": 0.04097989240050535,
+          "enstrophy": 14.618122843246503,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.11666666666666661
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.16772127406633547,
+          "magnetic_energy": 0.0374416328918991,
+          "enstrophy": 20.353373626316134,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.04999999999999993
+        }
+      ],
+      "seconds": 0.5387479639998674
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.004854299043382634,
+          "magnetic_energy": 0.12633500209833298,
+          "enstrophy": 1.434566536588417,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.012741956164250196,
+          "magnetic_energy": 0.1435454481531359,
+          "enstrophy": 1.6474484238375966,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03233767816540503,
+          "magnetic_energy": 0.07882097938673602,
+          "enstrophy": 3.604533041704116,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.23333333333333323
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.05991395942141338,
+          "magnetic_energy": 0.06254975870923864,
+          "enstrophy": 6.673635060596932,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.09999999999999987
+        }
+      ],
+      "seconds": 0.547868772000129
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0033176980236622414,
+          "magnetic_energy": 0.28362857817194004,
+          "enstrophy": 0.7467394932219263,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.002099956623971534,
+          "magnetic_energy": 0.29512735005804214,
+          "enstrophy": 0.27829175423252334,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.005786718795403364,
+          "magnetic_energy": 0.07574482135635056,
+          "enstrophy": 0.4300658424562208,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.34999999999999987
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0111489076486848,
+          "magnetic_energy": 0.026396248654121008,
+          "enstrophy": 0.7642247089150143,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.1499999999999998
+        }
+      ],
+      "seconds": 0.7260341169999265
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0020205660171656267,
+          "magnetic_energy": 0.5030596401917169,
+          "enstrophy": 0.3225028650349625,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0019682628571976194,
+          "magnetic_energy": 0.504637231764672,
+          "enstrophy": 0.36271890369020887,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.002569655621791841,
+          "magnetic_energy": 0.1127417261296624,
+          "enstrophy": 0.1574153821756644,
+          "max_divergence": 1.6653345369377348e-16,
+          "max_magnetic_divergence": 3.3306690738754696e-16,
+          "active_b_field": 0.46666666666666645
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.005128853221747689,
+          "magnetic_energy": 0.024462216106436643,
+          "enstrophy": 0.23583813209425722,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.19999999999999973
+        }
+      ],
+      "seconds": 0.4485860469999352
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.00661904736543782,
+          "magnetic_energy": 0.0,
+          "enstrophy": 2.3495234981832476,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.050864516542865855,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.649852109111393,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.17047142614961178,
+          "magnetic_energy": 0.0,
+          "enstrophy": 24.41576472649677,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.22079036031572039,
+          "magnetic_energy": 0.0,
+          "enstrophy": 28.216835025814028,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.8941950209996321
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.005477889528192472,
+          "magnetic_energy": 0.03199457005803473,
+          "enstrophy": 1.7493952010418652,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.033567786232866305,
+          "magnetic_energy": 0.041214396021304216,
+          "enstrophy": 5.598015735389652,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.10357702084648682,
+          "magnetic_energy": 0.07496879627409071,
+          "enstrophy": 12.436524137448256,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.13359198926182336,
+          "magnetic_energy": 0.09338245675657705,
+          "enstrophy": 15.393453687450512,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.25
+        }
+      ],
+      "seconds": 0.6458850690000872
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0031762521184374075,
+          "magnetic_energy": 0.12700194019067723,
+          "enstrophy": 0.7086606200307619,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 3.3306690738754696e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.009782780080016276,
+          "magnetic_energy": 0.14043508858251763,
+          "enstrophy": 1.2830340592789478,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.017055833783165684,
+          "magnetic_energy": 0.17575138472070756,
+          "enstrophy": 1.760897867423294,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 1.3322676295501878e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.019409085057178064,
+          "magnetic_energy": 0.1919294224552,
+          "enstrophy": 1.9026434595649653,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.5
+        }
+      ],
+      "seconds": 0.765021496999907
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0014329842787243622,
+          "magnetic_energy": 0.28366343777508357,
+          "enstrophy": 0.219023446165815,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 3.3306690738754696e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.001351114364419501,
+          "magnetic_energy": 0.2895929721629527,
+          "enstrophy": 0.1119424834797977,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 6.661338147750939e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.004721187082887619,
+          "magnetic_energy": 0.2895223490870414,
+          "enstrophy": 0.30440308934959,
+          "max_divergence": 3.3306690738754696e-16,
+          "max_magnetic_divergence": 5.551115123125783e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.006572192235433404,
+          "magnetic_energy": 0.29030291044000317,
+          "enstrophy": 0.3545618062648595,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.75
+        }
+      ],
+      "seconds": 0.7977470570003788
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.25,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0005553972873703563,
+          "magnetic_energy": 0.5020439378817154,
+          "enstrophy": 0.11326449838654075,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0010383509520014097,
+          "magnetic_energy": 0.5019919631595209,
+          "enstrophy": 0.10457347552650888,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0016500334736603561,
+          "magnetic_energy": 0.5030481061453379,
+          "enstrophy": 0.09312809779925109,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0022787929044546136,
+          "magnetic_energy": 0.5045866602624205,
+          "enstrophy": 0.12907135717697862,
+          "max_divergence": 2.220446049250313e-16,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 1.0
+        }
+      ],
+      "seconds": 0.5215579420000722
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.036055114426508994,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.549630383758977,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.29687148973758315,
+          "magnetic_energy": 0.0,
+          "enstrophy": 46.25104648830251,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.7123200528721413,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.52208906234131,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.8517110311338992,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.9090771414743,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.8024941959997705
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0360549896153347,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.549595577654802,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.2618054907233931,
+          "magnetic_energy": 0.0600419748824493,
+          "enstrophy": 38.723073851437455,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.516308047547454,
+          "magnetic_energy": 0.17194481108134768,
+          "enstrophy": 45.35980209281436,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.5874957788066373,
+          "magnetic_energy": 0.20870641648444757,
+          "enstrophy": 42.061428897705284,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.25
+        }
+      ],
+      "seconds": 2.661787894000099
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03605510986846154,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.54963880497098,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.1781176098412886,
+          "magnetic_energy": 0.22009967320090928,
+          "enstrophy": 22.615165816820486,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.22124574518894538,
+          "magnetic_energy": 0.48170606225014084,
+          "enstrophy": 30.495472127780705,
+          "max_divergence": 2.220446049250313e-15,
+          "max_magnetic_divergence": 2.220446049250313e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.2592908055000814,
+          "magnetic_energy": 0.5615861263991454,
+          "enstrophy": 33.33905058996306,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 3.552713678800501e-15,
+          "active_b_field": 0.5
+        }
+      ],
+      "seconds": 1.4271331120003197
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.036055186207898576,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.549662757577005,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.09386787252472167,
+          "magnetic_energy": 0.4352573026238475,
+          "enstrophy": 10.291486246855175,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 2.220446049250313e-15,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.05385632784131348,
+          "magnetic_energy": 0.6101428191484648,
+          "enstrophy": 11.644676511508203,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 2.6645352591003757e-15,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.060214272624472785,
+          "magnetic_energy": 0.610173157211916,
+          "enstrophy": 11.719609641383862,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 2.6645352591003757e-15,
+          "active_b_field": 0.75
+        }
+      ],
+      "seconds": 1.2889040279997062
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "delayed",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03605531948124841,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.54968873266816,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.04313004007247781,
+          "magnetic_energy": 0.6729025690567756,
+          "enstrophy": 6.92240533484107,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.07687486655726347,
+          "magnetic_energy": 0.5848562129968794,
+          "enstrophy": 10.319097701107786,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 1.1102230246251565e-15,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0693272825957086,
+          "magnetic_energy": 0.576480106273793,
+          "enstrophy": 7.024958155946862,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 1.0
+        }
+      ],
+      "seconds": 2.6920546900000772
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03605505221130523,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.549620654708347,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.2968727399939343,
+          "magnetic_energy": 0.0,
+          "enstrophy": 46.25131337216945,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.7123184439851062,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.52195507381028,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.8517090643702754,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.9087238777225,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.9341421670001182
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03553129983941603,
+          "magnetic_energy": 0.03173207562424897,
+          "enstrophy": 10.317099624378358,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.23923327099716468,
+          "magnetic_energy": 0.07416985750859714,
+          "enstrophy": 33.993318981508196,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.6697755813975503,
+          "magnetic_energy": 0.039124745395507046,
+          "enstrophy": 63.76164295175041,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.8360160134877219,
+          "magnetic_energy": 0.03191572680709912,
+          "enstrophy": 65.50356878450293,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 1.3780032089998713
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03400212576542808,
+          "magnetic_energy": 0.12688711460749755,
+          "enstrophy": 9.644099948014167,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.12770061484612413,
+          "magnetic_energy": 0.23993980208071866,
+          "enstrophy": 15.224891075993844,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.6440122820806856,
+          "magnetic_energy": 0.10511602703769286,
+          "enstrophy": 66.42064769175859,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.9112587699146237,
+          "magnetic_energy": 0.102751412121216,
+          "enstrophy": 80.01116066669795,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 2.4712566700000025
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.031588193209365824,
+          "magnetic_energy": 0.28534571784334906,
+          "enstrophy": 8.600927830016278,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.04346110129506191,
+          "magnetic_energy": 0.415854175675803,
+          "enstrophy": 5.776446192080476,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.43766152086137244,
+          "magnetic_energy": 0.13204886043446623,
+          "enstrophy": 48.70430684443418,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.6597711707988668,
+          "magnetic_energy": 0.13531279783125985,
+          "enstrophy": 68.95207706960906,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 2.6645352591003757e-15,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 1.0826144910001858
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "pulse",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.02847484983882809,
+          "magnetic_energy": 0.5069221799271825,
+          "enstrophy": 7.295010554876386,
+          "max_divergence": 1.1102230246251565e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.011001654052424328,
+          "magnetic_energy": 0.5918032478239243,
+          "enstrophy": 1.8552511501048912,
+          "max_divergence": 7.771561172376096e-16,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.211450393333555,
+          "magnetic_energy": 0.06994389669155289,
+          "enstrophy": 17.92348200833046,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.4280939675207411,
+          "magnetic_energy": 0.07016973127760666,
+          "enstrophy": 33.35071891803665,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.86770604000003
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.036055114426508994,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.549630383758977,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.29687115020556915,
+          "magnetic_energy": 0.0,
+          "enstrophy": 46.251085253137205,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.7123154533160528,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.52176608475789,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.8517047655845222,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.90860611273379,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 0.8405770869999287
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.033805047563854634,
+          "magnetic_energy": 0.03295513269406016,
+          "enstrophy": 9.554475875793617,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 2.220446049250313e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.23503684922068424,
+          "magnetic_energy": 0.07576149340348315,
+          "enstrophy": 32.99882533908877,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.5671885940829635,
+          "magnetic_energy": 0.12897873611050684,
+          "enstrophy": 53.076394586405186,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.11666666666666661
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.7194032542236638,
+          "magnetic_energy": 0.12314484362826064,
+          "enstrophy": 56.51083034057893,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.04999999999999993
+        }
+      ],
+      "seconds": 2.40607104899982
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.027841439652053605,
+          "magnetic_energy": 0.1310613404351755,
+          "enstrophy": 7.035263530093112,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.11982012386483354,
+          "magnetic_energy": 0.2351434400005757,
+          "enstrophy": 14.20170784330983,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.3065374589100484,
+          "magnetic_energy": 0.3272463559544727,
+          "enstrophy": 36.941648622332735,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.23333333333333323
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.4550628147433518,
+          "magnetic_energy": 0.32164195974144755,
+          "enstrophy": 53.54426993842441,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.09999999999999987
+        }
+      ],
+      "seconds": 1.0176653580001584
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.020204094157687584,
+          "magnetic_energy": 0.292428194873592,
+          "enstrophy": 4.151170716488737,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03260063308600186,
+          "magnetic_energy": 0.3951243848913716,
+          "enstrophy": 4.062991183400079,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.08124303597209959,
+          "magnetic_energy": 0.288081318381013,
+          "enstrophy": 9.417430603661005,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.34999999999999987
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.18757183956880974,
+          "magnetic_energy": 0.253132475008197,
+          "enstrophy": 18.354999854142218,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.1499999999999998
+        }
+      ],
+      "seconds": 0.9428723419996459
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "ramp_hold_decay",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.013144124612158543,
+          "magnetic_energy": 0.5150255639628897,
+          "enstrophy": 2.067077983700113,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.009382492193740537,
+          "magnetic_energy": 0.5573714511500091,
+          "enstrophy": 1.0533459442500552,
+          "max_divergence": 6.661338147750939e-16,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.05418103177131893,
+          "magnetic_energy": 0.15682949421818743,
+          "enstrophy": 2.432527386170296,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.3322676295501878e-15,
+          "active_b_field": 0.46666666666666645
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.11949521994558251,
+          "magnetic_energy": 0.08094876028326478,
+          "enstrophy": 4.2038590719552795,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.19999999999999973
+        }
+      ],
+      "seconds": 0.8203685130001759
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.0,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.036055114426508994,
+          "magnetic_energy": 0.0,
+          "enstrophy": 10.549630383758977,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.2968714668722259,
+          "magnetic_energy": 0.0,
+          "enstrophy": 46.251123052839596,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.7123193556307756,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.52208101646887,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.8517092740615227,
+          "magnetic_energy": 0.0,
+          "enstrophy": 65.90887082771711,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 0.0,
+          "active_b_field": 0.0
+        }
+      ],
+      "seconds": 1.6507095069996467
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.25,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.03093814850538324,
+          "magnetic_energy": 0.03443573305771389,
+          "enstrophy": 8.325077228678502,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.23137462832293776,
+          "magnetic_energy": 0.0764732875527252,
+          "enstrophy": 31.87973317164802,
+          "max_divergence": 2.6645352591003757e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.5455048168262336,
+          "magnetic_energy": 0.18613619398049067,
+          "enstrophy": 49.53391429152965,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.25
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.6586215334081569,
+          "magnetic_energy": 0.2265335577717548,
+          "enstrophy": 48.881394108820395,
+          "max_divergence": 3.552713678800501e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.25
+        }
+      ],
+      "seconds": 1.0096239159997822
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.5,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.019723296217376556,
+          "magnetic_energy": 0.13412180573031632,
+          "enstrophy": 4.047519591415919,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.11062710441102656,
+          "magnetic_energy": 0.2244677229328905,
+          "enstrophy": 12.918301878051388,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.206129487197825,
+          "magnetic_energy": 0.48599669809649054,
+          "enstrophy": 25.32134871409806,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 2.6645352591003757e-15,
+          "active_b_field": 0.5
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.20685466423729712,
+          "magnetic_energy": 0.594672694028913,
+          "enstrophy": 30.310497623658538,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 3.552713678800501e-15,
+          "active_b_field": 0.5
+        }
+      ],
+      "seconds": 1.0349679979999564
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 0.75,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.009872694799348629,
+          "magnetic_energy": 0.2931518391140702,
+          "enstrophy": 1.483728999784713,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.023758781238822906,
+          "magnetic_energy": 0.36273166704588167,
+          "enstrophy": 2.4747195532929758,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.06080657510545742,
+          "magnetic_energy": 0.46507177339317796,
+          "enstrophy": 4.490561547774959,
+          "max_divergence": 1.3322676295501878e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.75
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.10463763226428328,
+          "magnetic_energy": 0.49477638589285994,
+          "enstrophy": 6.437713158537061,
+          "max_divergence": 1.7763568394002505e-15,
+          "max_magnetic_divergence": 1.7763568394002505e-15,
+          "active_b_field": 0.75
+        }
+      ],
+      "seconds": 1.8954642650001006
+    },
+    {
+      "config": {
+        "resolution": [
+          32,
+          33
+        ],
+        "atwood_number": 0.5,
+        "b_field_strength": 1.0,
+        "b_field_schedule": "static",
+        "time_steps": 100,
+        "t_end": 1.0,
+        "base_perturbation_amplitude": 0.05,
+        "perturbation_mode": 3,
+        "magnetic_prandtl": 1.0,
+        "reynolds_number": 1200.0,
+        "peclet_number": 1200.0,
+        "seed": 42,
+        "custom_schedule_nodes": null,
+        "backend": "boussinesq_mhd",
+        "gravity": 17.0,
+        "interface_sharpness": 28.0,
+        "multimode_perturbation": true,
+        "perturbation_bandwidth": 12,
+        "cfl": 0.2
+      },
+      "rows": [
+        {
+          "time": 0.3,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.004040707761947085,
+          "magnetic_energy": 0.5107767187637894,
+          "enstrophy": 0.663443567883057,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 4.440892098500626e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.6,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.008267290375655179,
+          "magnetic_energy": 0.5258659278124512,
+          "enstrophy": 0.5223864774789551,
+          "max_divergence": 4.440892098500626e-16,
+          "max_magnetic_divergence": 8.881784197001252e-16,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 0.9,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0421605320138215,
+          "magnetic_energy": 0.5500813856842912,
+          "enstrophy": 1.5074700074525451,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.3322676295501878e-15,
+          "active_b_field": 1.0
+        },
+        {
+          "time": 1.0,
+          "min_c": 0.0,
+          "max_c": 1.0,
+          "kinetic_energy": 0.0715479090212648,
+          "magnetic_energy": 0.5829380070765172,
+          "enstrophy": 2.144376317184244,
+          "max_divergence": 8.881784197001252e-16,
+          "max_magnetic_divergence": 1.3322676295501878e-15,
+          "active_b_field": 1.0
+        }
+      ],
+      "seconds": 0.7976119289996859
+    }
+  ],
+  "failures": []
+}

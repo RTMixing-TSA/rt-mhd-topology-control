@@ -5,7 +5,7 @@
 
 This repository contains the simulation, topological data analysis (TDA), optimal control, and manuscript generation pipeline for studying **time-dependent magnetic control of Rayleigh–Taylor (RT) instability mixing morphology**.
 
-> **Scientific-validation branch: Phase 1 only.** The new solver is a candidate implementation, not a publication-validated model. The committed CSVs, figures and manuscript are legacy artifacts from the earlier solver; they are preserved for audit, not evidence for this version. Do not regenerate or overwrite them yet. See [the Phase 1 review](docs/phase1_physics_review.md) for equations, tests and outstanding limitations.
+> **Scientific-validation branch: Phase 2 verification completed; production gate remains closed.** The new solver is a candidate implementation, not a publication-validated model. The committed CSVs, figures and manuscript are legacy artifacts from the earlier solver; they are preserved for audit, not evidence for this version. Do not regenerate or overwrite them yet. See [Phase 1](docs/phase1_physics_review.md) for equations and [Phase 2](docs/phase2_nonlinear_review.md) for convergence, energy budgets and unresolved spatial accuracy.
 
 ---
 

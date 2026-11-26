@@ -1,0 +1,893 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "jobs": 21,
+  "failures": [],
+  "comparisons": {
+    "low_unforced": {
+      "spatial": [
+        {
+          "coarse_n": 32,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.000503212417980764,
+              "molecular_width_abs": 0.0005329445874669297
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.018802151038448886,
+              "velocity_rms": 0.01787415655526952,
+              "psi_rms": 0.0,
+              "width_abs": 0.009211370470104785,
+              "molecular_width_abs": 0.0037827116999845922
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.061688530107521906,
+              "velocity_rms": 0.05267424108562198,
+              "psi_rms": 0.0,
+              "width_abs": 0.043516083108993686,
+              "molecular_width_abs": 0.0034183597991295223
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.12579224744118023,
+              "velocity_rms": 0.11659432366136162,
+              "psi_rms": 0.0,
+              "width_abs": 0.07664728852163483,
+              "molecular_width_abs": 0.015533850115144632
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.14425221062474697,
+              "velocity_rms": 0.14546884748257966,
+              "psi_rms": 0.0,
+              "width_abs": 0.08035017604522393,
+              "molecular_width_abs": 0.02719772255967212
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 128,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 1.7149905529034726e-07,
+              "molecular_width_abs": 5.165171462623297e-07
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.007051445731401074,
+              "velocity_rms": 0.007277977945486512,
+              "psi_rms": 0.0,
+              "width_abs": 0.00409074854210667,
+              "molecular_width_abs": 0.0009515176186718488
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.028293629419787022,
+              "velocity_rms": 0.023759225222794146,
+              "psi_rms": 0.0,
+              "width_abs": 0.017994496932132176,
+              "molecular_width_abs": 0.0024114537188371366
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.06474236077923119,
+              "velocity_rms": 0.05591078827901725,
+              "psi_rms": 0.0,
+              "width_abs": 0.02613123420893959,
+              "molecular_width_abs": 0.002201046069650603
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.07778475784736683,
+              "velocity_rms": 0.07209658603499737,
+              "psi_rms": 0.0,
+              "width_abs": 0.024150461991535033,
+              "molecular_width_abs": 0.0014996944332711926
+            }
+          ]
+        },
+        {
+          "coarse_n": 128,
+          "fine_n": 256,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 2.6378621509337563e-12,
+              "molecular_width_abs": 3.082833988088396e-11
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.0017923464578815844,
+              "velocity_rms": 0.0019900694539972236,
+              "psi_rms": 0.0,
+              "width_abs": 0.0010941340771979113,
+              "molecular_width_abs": 6.825538784416274e-05
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.007667699971365969,
+              "velocity_rms": 0.006416529137981114,
+              "psi_rms": 0.0,
+              "width_abs": 0.004634738958370188,
+              "molecular_width_abs": 0.00029853131848403547
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.0188580202642044,
+              "velocity_rms": 0.01668844247582506,
+              "psi_rms": 0.0,
+              "width_abs": 0.006880844045714651,
+              "molecular_width_abs": 0.0019402837248143068
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.02415445988411046,
+              "velocity_rms": 0.022253170647217765,
+              "psi_rms": 0.0,
+              "width_abs": 0.006598302560313463,
+              "molecular_width_abs": 0.00322350599562532
+            }
+          ]
+        }
+      ],
+      "temporal": [
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.1,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 2.2602407521212913e-07,
+              "velocity_rms": 5.9009464383552935e-08,
+              "psi_rms": 0.0,
+              "width_abs": 8.067643741949126e-08,
+              "molecular_width_abs": 9.416962024055842e-08
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 7.757873873252195e-07,
+              "velocity_rms": 2.831967294809872e-07,
+              "psi_rms": 0.0,
+              "width_abs": 1.19818532762217e-07,
+              "molecular_width_abs": 1.0785977311300599e-07
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 1.2141585271255595e-06,
+              "velocity_rms": 5.013136653956997e-07,
+              "psi_rms": 0.0,
+              "width_abs": 7.487195657907009e-08,
+              "molecular_width_abs": 8.624128905454498e-08
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 1.3216371222377378e-06,
+              "velocity_rms": 6.406113987488738e-07,
+              "psi_rms": 0.0,
+              "width_abs": 7.11174410472637e-08,
+              "molecular_width_abs": 1.1363234164729619e-07
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.1,
+          "fine_cfl": 0.05,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 8.110603163458147e-08,
+              "velocity_rms": 2.6676953579597117e-08,
+              "psi_rms": 0.0,
+              "width_abs": 6.52372507126131e-08,
+              "molecular_width_abs": 7.438596655306995e-08
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 1.906472535751887e-07,
+              "velocity_rms": 6.621154020213254e-08,
+              "psi_rms": 0.0,
+              "width_abs": 6.386448947459655e-08,
+              "molecular_width_abs": 7.504965049420775e-08
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 3.109189681659018e-07,
+              "velocity_rms": 1.5982751520427026e-07,
+              "psi_rms": 0.0,
+              "width_abs": 7.72399543214064e-08,
+              "molecular_width_abs": 6.02350480605196e-08
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 3.4416817908434013e-07,
+              "velocity_rms": 2.0296730654102762e-07,
+              "psi_rms": 0.0,
+              "width_abs": 8.19381493766258e-08,
+              "molecular_width_abs": 5.7208549453235946e-08
+            }
+          ]
+        }
+      ]
+    },
+    "high_unforced": {
+      "spatial": [
+        {
+          "coarse_n": 32,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.000503212417980764,
+              "molecular_width_abs": 0.0005329445874669297
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.09773642830420842,
+              "velocity_rms": 0.18037383982329053,
+              "psi_rms": 0.0,
+              "width_abs": 0.06568403106173787,
+              "molecular_width_abs": 0.005959869885538621
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.2053577218602769,
+              "velocity_rms": 0.687035066569827,
+              "psi_rms": 0.0,
+              "width_abs": 0.05087370885174791,
+              "molecular_width_abs": 0.06289863007965735
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.28647671128231184,
+              "velocity_rms": 1.3370319254370164,
+              "psi_rms": 0.0,
+              "width_abs": 0.08825945182263428,
+              "molecular_width_abs": 0.025548143716961902
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.3023455561057952,
+              "velocity_rms": 1.5458272903398376,
+              "psi_rms": 0.0,
+              "width_abs": 0.12719575656088034,
+              "molecular_width_abs": 0.05083504046630216
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 128,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 1.7149905529034726e-07,
+              "molecular_width_abs": 5.165171462623297e-07
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.05337205076185737,
+              "velocity_rms": 0.09418955811183895,
+              "psi_rms": 0.0,
+              "width_abs": 0.028201569278170247,
+              "molecular_width_abs": 0.011340466860317394
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.1538034369437163,
+              "velocity_rms": 0.4455933724402109,
+              "psi_rms": 0.0,
+              "width_abs": 0.00021335506848618735,
+              "molecular_width_abs": 0.020033860521935398
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.2606718846795857,
+              "velocity_rms": 1.0238495803071,
+              "psi_rms": 0.0,
+              "width_abs": 0.007881682535002987,
+              "molecular_width_abs": 0.02877284430603777
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.3047786104645839,
+              "velocity_rms": 1.2542186903557682,
+              "psi_rms": 0.0,
+              "width_abs": 0.02085490469119211,
+              "molecular_width_abs": 0.03378479056682515
+            }
+          ]
+        }
+      ],
+      "temporal": [
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.1,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 1.7327405382633974e-06,
+              "velocity_rms": 1.7420615346218169e-06,
+              "psi_rms": 0.0,
+              "width_abs": 6.111237064732045e-07,
+              "molecular_width_abs": 5.998191075773374e-07
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 2.9139020058997787e-06,
+              "velocity_rms": 7.333014834126185e-06,
+              "psi_rms": 0.0,
+              "width_abs": 4.1064097555665313e-07,
+              "molecular_width_abs": 4.830067639183255e-07
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 6.034988348430511e-06,
+              "velocity_rms": 1.809520281004788e-05,
+              "psi_rms": 0.0,
+              "width_abs": 1.7672806915669526e-06,
+              "molecular_width_abs": 1.983920357995217e-07
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 8.177655781426596e-06,
+              "velocity_rms": 2.166456704442408e-05,
+              "psi_rms": 0.0,
+              "width_abs": 2.116658285977735e-06,
+              "molecular_width_abs": 1.7822651865451178e-07
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.1,
+          "fine_cfl": 0.05,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 5.718296240417007e-07,
+              "velocity_rms": 7.138392040678097e-07,
+              "psi_rms": 0.0,
+              "width_abs": 3.4064239168296595e-07,
+              "molecular_width_abs": 2.962132046591126e-07
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 9.050755327673215e-07,
+              "velocity_rms": 2.3233906983374723e-06,
+              "psi_rms": 0.0,
+              "width_abs": 2.0817732615530105e-07,
+              "molecular_width_abs": 2.632158054294287e-07
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 1.529084767468226e-06,
+              "velocity_rms": 5.697618417716456e-06,
+              "psi_rms": 0.0,
+              "width_abs": 3.0738240708316766e-07,
+              "molecular_width_abs": 6.40131320173154e-08
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 2.0675493893395865e-06,
+              "velocity_rms": 6.768663166464309e-06,
+              "psi_rms": 0.0,
+              "width_abs": 3.593136905788441e-07,
+              "molecular_width_abs": 2.3991979736237568e-08
+            }
+          ]
+        }
+      ]
+    },
+    "mid_pulse": {
+      "spatial": [
+        {
+          "coarse_n": 32,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.000503212417980764,
+              "molecular_width_abs": 0.0005329445874669297
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.0470352573662148,
+              "velocity_rms": 0.040155688736040904,
+              "psi_rms": 0.0016539694171369941,
+              "width_abs": 0.029263979337905283,
+              "molecular_width_abs": 0.008264662771496456
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.027645607528175145,
+              "velocity_rms": 0.06029869995479011,
+              "psi_rms": 0.002709169799282978,
+              "width_abs": 0.009116078743736433,
+              "molecular_width_abs": 0.014544509888221369
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.09188456345926702,
+              "velocity_rms": 0.12439067262406409,
+              "psi_rms": 0.0047156567954440886,
+              "width_abs": 0.022920939965186293,
+              "molecular_width_abs": 0.011837936066042581
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.1264554939480294,
+              "velocity_rms": 0.18097005046683654,
+              "psi_rms": 0.005968881742584989,
+              "width_abs": 0.02338717491074571,
+              "molecular_width_abs": 0.009385109235614031
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 128,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 1.7149905529034726e-07,
+              "molecular_width_abs": 5.165171462623297e-07
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.020814988141331488,
+              "velocity_rms": 0.01411132034096507,
+              "psi_rms": 0.0006766990687846244,
+              "width_abs": 0.012749047352655474,
+              "molecular_width_abs": 0.004004566631463369
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.019926094108671338,
+              "velocity_rms": 0.02746086106838665,
+              "psi_rms": 0.001528095809545712,
+              "width_abs": 0.0060871810994260755,
+              "molecular_width_abs": 0.0051188748091053615
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.035062358290514656,
+              "velocity_rms": 0.05367880564281164,
+              "psi_rms": 0.001799129912234466,
+              "width_abs": 0.00786856725745999,
+              "molecular_width_abs": 0.008549880211663863
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.05210945381422805,
+              "velocity_rms": 0.07390135117639025,
+              "psi_rms": 0.0024327945591579793,
+              "width_abs": 0.00784537852802103,
+              "molecular_width_abs": 0.01447214419406756
+            }
+          ]
+        }
+      ],
+      "temporal": [
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.1,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 2.7321911210144566e-07,
+              "velocity_rms": 2.9754358126553993e-07,
+              "psi_rms": 1.0604417362994442e-08,
+              "width_abs": 1.211139064039024e-07,
+              "molecular_width_abs": 5.051686760570995e-08
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 1.9171525534441807e-07,
+              "velocity_rms": 7.141193115858132e-07,
+              "psi_rms": 2.239778573509197e-08,
+              "width_abs": 3.50880452471003e-08,
+              "molecular_width_abs": 3.25986165283787e-08
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 7.423815268518534e-07,
+              "velocity_rms": 1.0299264859984034e-06,
+              "psi_rms": 3.472189790119086e-08,
+              "width_abs": 1.3035692547624933e-07,
+              "molecular_width_abs": 1.629379583201196e-07
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 1.1039798164283562e-06,
+              "velocity_rms": 1.4297738239629613e-06,
+              "psi_rms": 4.332055798245797e-08,
+              "width_abs": 8.455397004780707e-08,
+              "molecular_width_abs": 2.5903286621220545e-07
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.1,
+          "fine_cfl": 0.05,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 5.991974094046727e-08,
+              "velocity_rms": 3.655901268674928e-08,
+              "psi_rms": 1.587931331346355e-09,
+              "width_abs": 1.4944581155917902e-08,
+              "molecular_width_abs": 7.55760079518275e-09
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 3.641924716836134e-08,
+              "velocity_rms": 1.1234523104492458e-07,
+              "psi_rms": 4.404483997840918e-09,
+              "width_abs": 4.990899138412885e-09,
+              "molecular_width_abs": 7.458932166359844e-09
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 9.963552612932536e-08,
+              "velocity_rms": 1.5128260936790418e-07,
+              "psi_rms": 6.829770322442701e-09,
+              "width_abs": 9.443002824127689e-09,
+              "molecular_width_abs": 1.968836621513148e-08
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 1.4142542897806646e-07,
+              "velocity_rms": 2.0292849183048326e-07,
+              "psi_rms": 7.301775165370045e-09,
+              "width_abs": 2.3447067620807616e-09,
+              "molecular_width_abs": 2.97069198684774e-08
+            }
+          ]
+        }
+      ]
+    },
+    "high_static": {
+      "spatial": [
+        {
+          "coarse_n": 32,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.000503212417980764,
+              "molecular_width_abs": 0.0005329445874669297
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.040154396442157785,
+              "velocity_rms": 0.03307574435714552,
+              "psi_rms": 0.0029703913411066613,
+              "width_abs": 0.025552512254263415,
+              "molecular_width_abs": 0.017107334322705114
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.055219628485615214,
+              "velocity_rms": 0.09865937127459887,
+              "psi_rms": 0.008522015280023172,
+              "width_abs": 0.04344756723132659,
+              "molecular_width_abs": 0.04675038121343078
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.08823671541304041,
+              "velocity_rms": 0.2361163988539717,
+              "psi_rms": 0.02153996233262483,
+              "width_abs": 0.04647033663852573,
+              "molecular_width_abs": 0.10658445729381194
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.10305662876803583,
+              "velocity_rms": 0.29758970982251975,
+              "psi_rms": 0.02847551867146801,
+              "width_abs": 0.041918926646625554,
+              "molecular_width_abs": 0.13400723006381643
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 128,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.2,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 1.7149905529034726e-07,
+              "molecular_width_abs": 5.165171462623297e-07
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 0.011693069155881603,
+              "velocity_rms": 0.016771653444407498,
+              "psi_rms": 0.0007053226773209565,
+              "width_abs": 0.005294125631732427,
+              "molecular_width_abs": 0.008548038074391986
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 0.021736099115353572,
+              "velocity_rms": 0.06409011505985221,
+              "psi_rms": 0.002474424233061546,
+              "width_abs": 0.009928771673238801,
+              "molecular_width_abs": 0.029136446939394822
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 0.03655315196563372,
+              "velocity_rms": 0.15905731740509005,
+              "psi_rms": 0.007182834917512334,
+              "width_abs": 0.005406379568703379,
+              "molecular_width_abs": 0.053552107043201874
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 0.045875749857193046,
+              "velocity_rms": 0.20145068421999224,
+              "psi_rms": 0.010579493379013363,
+              "width_abs": 0.014369788631289904,
+              "molecular_width_abs": 0.06217263895562164
+            }
+          ]
+        }
+      ],
+      "temporal": [
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.2,
+          "fine_cfl": 0.1,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 3.155250987482099e-07,
+              "velocity_rms": 3.185369125435108e-07,
+              "psi_rms": 2.368862240868713e-08,
+              "width_abs": 1.973519832554338e-07,
+              "molecular_width_abs": 1.7377960920272884e-07
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 3.012869903537911e-07,
+              "velocity_rms": 5.659098015018461e-07,
+              "psi_rms": 4.56511056781572e-08,
+              "width_abs": 8.913655458187009e-08,
+              "molecular_width_abs": 1.3183839786545803e-07
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 2.192688234663402e-07,
+              "velocity_rms": 7.179600169239186e-07,
+              "psi_rms": 5.675422563580909e-08,
+              "width_abs": 5.718907569729481e-10,
+              "molecular_width_abs": 7.940812396523e-08
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 2.236822480990573e-07,
+              "velocity_rms": 7.543665112008538e-07,
+              "psi_rms": 6.332363513954348e-08,
+              "width_abs": 3.234437739862983e-08,
+              "molecular_width_abs": 6.486152237528131e-08
+            }
+          ]
+        },
+        {
+          "coarse_n": 64,
+          "fine_n": 64,
+          "coarse_cfl": 0.1,
+          "fine_cfl": 0.05,
+          "rows": [
+            {
+              "time": 0.0,
+              "rho_rms": 0.0,
+              "velocity_rms": 0.0,
+              "psi_rms": 0.0,
+              "width_abs": 0.0,
+              "molecular_width_abs": 0.0
+            },
+            {
+              "time": 0.3,
+              "rho_rms": 5.653291995287166e-08,
+              "velocity_rms": 6.226861455732517e-08,
+              "psi_rms": 3.932810695319612e-09,
+              "width_abs": 2.273729915458489e-08,
+              "molecular_width_abs": 2.538293046583373e-08
+            },
+            {
+              "time": 0.6,
+              "rho_rms": 5.411779005599676e-08,
+              "velocity_rms": 1.1717073709926367e-07,
+              "psi_rms": 6.985897928519951e-09,
+              "width_abs": 6.004143182636312e-09,
+              "molecular_width_abs": 1.5939265934905578e-08
+            },
+            {
+              "time": 0.9,
+              "rho_rms": 4.93537665262237e-08,
+              "velocity_rms": 1.6209410965033916e-07,
+              "psi_rms": 1.3614605951352054e-08,
+              "width_abs": 4.602312531076791e-09,
+              "molecular_width_abs": 3.8831873272471285e-09
+            },
+            {
+              "time": 1.0,
+              "rho_rms": 4.9532731461269726e-08,
+              "velocity_rms": 1.792217702390823e-07,
+              "psi_rms": 1.574164845939422e-08,
+              "width_abs": 4.906500983281603e-09,
+              "molecular_width_abs": 3.283148641841649e-09
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parameters": {
+    "grids": [
+      32,
+      64,
+      128
+    ],
+    "cases": [
+      "low_unforced",
+      "high_unforced",
+      "mid_pulse",
+      "high_static"
+    ],
+    "extra_fine": [
+      "low_unforced"
+    ],
+    "seed": 42,
+    "workers": 3,
+    "extra_fine_executed_separately": true
+  },
+  "phase1_base_commit": "5c2c0fc36958fed77a100d47b4b38047047f35ea",
+  "solver_sha256": "32f03b31acd7657ca6e92c1c7536bbf78020c433ad194491428a4b4c2a038645",
+  "raw_fields_axis_order": "snapshot, field (rho,u,v,psi_m), y, x",
+  "raw_fields_note": "Sampled fields only, not full restart state.",
+  "common_grid_review": {
+    "low_unforced": [
+      0.14425221062474697,
+      0.07869085215185428
+    ],
+    "high_unforced": [
+      0.3023455561057952,
+      0.3025398335721955
+    ],
+    "mid_pulse": [
+      0.1264554939480294,
+      0.050831943400156364
+    ],
+    "high_static": [
+      0.10305662876803583,
+      0.04553981170187471
+    ]
+  }
+}

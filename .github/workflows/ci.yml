@@ -2,9 +2,9 @@ name: Reproducible MHD Topology CI
 
 on:
   push:
-    branches: [ main, dev ]
+    branches: [ main, dev, scientific-validation ]
   pull_request:
-    branches: [ main, dev ]
+    branches: [ main, dev, scientific-validation ]
 
 jobs:
   test-and-verify:

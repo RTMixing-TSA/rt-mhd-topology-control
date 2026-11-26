@@ -1,8 +1,17 @@
 # scripts
 
-Command-line reproducibility scripts for regenerating all benchmark datasets and manuscript figures from the project root or `scripts/` directory.
+**Production gate closed:** the legacy publication outputs are not valid for the revised solver. Do not run the publication generation commands until numerical and topology validation are complete and results can be versioned separately.
 
-## Usage
+## Phase 2 verification
+
+```bash
+python scripts/validate_nonlinear.py --output runs/phase2 --grids 32 64 128 --extra-fine low_unforced --workers 3
+python scripts/screen_solver.py --output runs/phase2-screen.json --grid 32 --workers 2
+```
+
+See [review](../docs/phase2_nonlinear_review.md) and [recorded outputs](../validation/phase2/README.md). Both scripts reject writes into `figures/` and `manuscript/` and do not overwrite existing run outputs. Successful execution is not convergence validation.
+
+## Legacy publication commands (do not execute yet)
 
 ```bash
 # 1. Regenerate parameter sweep and optimization CSV datasets in manuscript/
