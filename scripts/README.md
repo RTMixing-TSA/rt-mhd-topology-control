@@ -20,3 +20,13 @@ python scripts/generate_publication.py
 # 2. Regenerate all 60 density snapshots and summary analytical PDFs in figures/
 python scripts/plot_publication_figures.py
 ```
+
+## Phase 3 topology reanalysis
+
+Extract the separate Phase 2 raw archive (with `raw/`, `diagnostics/` and `SHA256SUMS.txt`) and run:
+
+```bash
+python scripts/validate_topology.py --input path/to/extracted/archive --output validation/phase3/topology_diagnostics.json
+```
+
+The script verifies raw checksums, field shape and concentration bounds, computes periodic/planar topology, checks translation invariance, and records thresholds, filtration sampling, phase topology and nested-grid comparisons. It does not regenerate legacy results or rerun the PDE. Use a separate output location to compare reproducibility without overwriting the archived diagnostic.

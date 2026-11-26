@@ -145,19 +145,21 @@ def render_density_plot(
 ) -> None:
     """Render topological metrics, physical mixing metrics, and 2D density heatmap."""
     mask = create_mixing_mask(density_field)
-    topology = compute_betti_numbers(mask)
-    mixing = compute_mixing_metrics(density_field)
+    topology = compute_betti_numbers(mask, periodic_x=True)
+    mixing = compute_mixing_metrics(density_field, periodic_x=True)
 
     topo_cols = st.columns(4)
-    topo_cols[0].metric("β₀ (Connected Structures)", topology["betti_0"])
-    topo_cols[1].metric("β₁ (Enclosed Pockets)", topology["betti_1"])
+    topo_cols[0].metric("β₀ (Mixed Components)", topology["betti_0"])
+    topo_cols[1].metric("β₁ (Independent Cycles)", topology["betti_1"])
     topo_cols[2].metric("Euler Characteristic (χ)", topology["euler_characteristic"])
     topo_cols[3].metric("Active B(t) (dimensionless)", f"{active_b:.3f}")
 
-    phys_cols = st.columns(3)
+    phys_cols = st.columns(4)
     phys_cols[0].metric("Integral Mixing Width (W)", f"{mixing['mixing_width']:.4f}")
     phys_cols[1].metric("Youngs' Mixedness (Θ)", f"{mixing['mixedness_theta']:.4f}")
     phys_cols[2].metric("Normalized Interface Length (L_int)", f"{mixing['interface_length']:.3f}")
+
+    phys_cols[3].metric("Absolute Mixedness", f"{mixing['absolute_mixedness']:.4f}")
 
     title_str = (
         f"2D RT-MHD Mixing ({config.backend} | t={current_time:.2f}, "

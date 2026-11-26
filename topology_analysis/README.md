@@ -1,15 +1,12 @@
 # topology_analysis
 
-This package processes 2D fluid density fields into validated topological invariants and physical Rayleigh-Taylor mixing metrics.
+Digital topology and physical mixing diagnostics. Generic image callers default to a rectangle; **all MHD callers must use `periodic_x=True`**. Solver grids have a uniform endpoint-exclusive x coordinate and endpoint-inclusive y coordinate. The domain is a cylinder, not a torus.
 
-## Components
+- `digital.py`: 4/8-connected component labeling, seam merging (including diagonal edges for 8-connectivity), and local Euler characteristic with complementary digital adjacency. The bounded y direction never wraps.
+- `betti_compute.py`: connected-component count and independent-cycle count from Euler characteristic (H2 vanishes for these masks). A continuous horizontal band has (beta0,beta1)=(1,1). A full cylinder also has (1,1). Neither the mixed-region beta0 nor beta1 is a plume or isolated pocket count. The 4-neighbor and 8-neighbor conventions can disagree near pixel-scale diagonal contacts; the production convention remains 8/4.
+- `masking.py`: intermediate-concentration mask with optional pixel-count filtering after periodic merging. The default does not filter. Pixel-count cutoffs are grid-dependent and are not a physical feature-size criterion. The penetration mask excludes exactly 0.5 and describes opposite-side majority phase, not a plume count.
+- `compute_filtration_curve`: sampled superlevel Betti curves of m=4c(1-c) over [0.05,0.95]. Trapezoidal integrated Betti counts depend on threshold sampling. `betti_activity_entropy` is Shannon entropy of sampled total Betti counts; the former misleading key `persistence_entropy` has been renamed. No feature pairing, barcode or persistence diagram is implemented.
+- `threshold_sensitivity_analysis`: independent mask calculations for threshold pairs; reports sample fraction, not area quadrature.
+- `mixing_metrics.py`: historical W=6 integral of cbar(1-cbar), mixedness ratio Theta, centered-gradient normalized total variation proxy (not a traced contour), area fractions (vertical trapezoidal weights), absolute mixedness (area mean of 4c(1-c)), and heavy/light phase-rich topology with default threshold 0.9. For the periodic grid use dx=Lx/nx and include the seam. Absolute mixedness distinguishes a thin smooth layer from a homogenized fluid even when their Betti numbers and Theta coincide. It does not by itself establish physical molecular mixing at unresolved grids.
 
-- `masking.py`:
-  - `create_mixing_mask`: Segments the active intermediate-density mixing zone $\rho \in [\rho_{\text{low}}, \rho_{\text{high}}]$ with optional sub-grid noise filtering (`min_component_pixels`).
-  - `create_plume_mask`: Segments interpenetrating heavy spikes ($y < 0$) and light bubbles ($y > 0$).
-- `betti_compute.py`:
-  - `compute_betti_numbers`: Dependency-safe 2D digital homology extracting 8-connected components ($\beta_0$), enclosed 4-connected interior holes ($\beta_1$) via boundary-padded Alexander duality, and Euler characteristic ($\chi = \beta_0 - \beta_1$).
-  - `compute_filtration_curve`: Evaluates level-set persistent homology curves $\beta_0(\tau), \beta_1(\tau)$ and persistence entropy across mixing intensity thresholds $4\rho(1-\rho) \ge \tau$.
-  - `threshold_sensitivity_analysis`: Evaluates sensitivity of $(\beta_0, \beta_1, \chi)$ across grid combinations of $(\rho_{\text{low}}, \rho_{\text{high}})$.
-- `mixing_metrics.py`:
-  - `compute_mixing_metrics`: Computes integral mixing width $W = 6\int \bar{\rho}(1-\bar{\rho})\,dy$, Youngs' molecular mixedness $\Theta$, normalized interface contour length $L_{\text{int}}$, and mixing-zone area fraction.
+See `docs/phase3_topology_review.md` for independent verification and limitations. Production results remain blocked pending physical and metric convergence and objective redesign.

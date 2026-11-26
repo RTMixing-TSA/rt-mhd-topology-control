@@ -60,9 +60,9 @@ def generate_parameter_sweep_dataset(
                 density = solver.generate_density_field(time_t=float(target_time))
 
                 mask = create_mixing_mask(density)
-                topo = compute_betti_numbers(mask)
-                filt = compute_filtration_curve(density, num_levels=11)
-                mix = compute_mixing_metrics(density)
+                topo = compute_betti_numbers(mask, periodic_x=True)
+                filt = compute_filtration_curve(density, num_levels=11, periodic_x=True)
+                mix = compute_mixing_metrics(density, periodic_x=True)
 
                 b_vals = np.array([solver.evaluate_b_field(float(t)) for t in t_grid], dtype=np.float64)
                 mag_energy = float(np.trapezoid(b_vals ** 2, t_grid))

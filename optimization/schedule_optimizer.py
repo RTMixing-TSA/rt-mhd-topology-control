@@ -23,7 +23,7 @@ class TopologyOptimizer:
 
     Evaluates candidate schedules across a single continuous PDE trajectory and
     minimizes a composite objective combining:
-      1. Cumulative topological fragmentation: sum_{k} (beta_0(t_k) + beta_1(t_k))
+      1. Cumulative mixed-region Betti count: sum_{k} (beta_0(t_k) + beta_1(t_k))
       2. Final interface wrinkling length penalty
       3. Physical magnetic actuation energy E_B = int_0^T B(t)^2 dt
     """
@@ -125,12 +125,12 @@ class TopologyOptimizer:
         for t in sample_times:
             density_field = snapshots[float(t)]
             mask = create_mixing_mask(density_field)
-            topo = compute_betti_numbers(mask)
+            topo = compute_betti_numbers(mask, periodic_x=True)
             total_betti += int(topo["betti_0"] + topo["betti_1"])
 
         final_density = snapshots[float(sample_times[-1])]
-        final_topo = compute_betti_numbers(create_mixing_mask(final_density))
-        final_mix = compute_mixing_metrics(final_density)
+        final_topo = compute_betti_numbers(create_mixing_mask(final_density), periodic_x=True)
+        final_mix = compute_mixing_metrics(final_density, periodic_x=True)
 
         if solver_schedule == "custom":
             total_energy = self.compute_magnetic_energy(nodes_tuple)

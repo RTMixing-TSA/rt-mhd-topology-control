@@ -72,3 +72,7 @@ Reason: Verify the Phase 1 numerical solver without rewarding a favorable result
 Result: All 21 diagnostic trajectories and 60 coarse screen cases completed. Timestep differences small; spatial morphology not established, especially A=0.5 unmagnetized. Four new verification tests passed. Legacy results unchanged; production gate remains closed.
 Next Step: Periodic topology and diagnostic corrections, then resolution/parameter-scope decision and matched refined benchmarks before any optimization or publication generation. See docs/phase2_nonlinear_review.md.
 ```
+
+### Phase 3 — periodic digital topology verification (2026-11-26)
+
+Corrected x-periodic components and cycles, seam-aware filtering, interface proxy, and mixed-region versus phase-rich diagnostics. Renamed Betti activity entropy (not persistence entropy). Reanalyzed the 21 Phase 2 raw trajectories and archived separate diagnostics; no legacy result files or production solver changed. Threshold and grid dependence remain material. See `phase3_topology_review.md`; no optimization claims or production runs authorized yet.

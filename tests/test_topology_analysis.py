@@ -205,7 +205,7 @@ class TestFiltrationAndSensitivity:
             "integrated_betti_1",
             "max_betti_0",
             "max_betti_1",
-            "persistence_entropy",
+            "betti_activity_entropy",
         }
         assert required_keys.issubset(filt.keys())
         assert len(filt["thresholds"]) == 15
@@ -215,7 +215,7 @@ class TestFiltrationAndSensitivity:
         assert filt["integrated_betti_1"] >= 0.0
         assert filt["max_betti_0"] >= 1
         assert filt["max_betti_1"] >= 1
-        assert filt["persistence_entropy"] > 0.0
+        assert filt["betti_activity_entropy"] > 0.0
 
     def test_compute_filtration_curve_unmixed_zero_entropy(self):
         # Pure unmixed field (only 0.0 and 1.0) -> mixing intensity m = 4*rho*(1-rho) is identically 0
@@ -226,7 +226,7 @@ class TestFiltrationAndSensitivity:
         assert all(b == 0 for b in filt["betti_1_curve"])
         assert filt["integrated_betti_0"] == 0.0
         assert filt["integrated_betti_1"] == 0.0
-        assert filt["persistence_entropy"] == 0.0
+        assert filt["betti_activity_entropy"] == 0.0
 
     def test_threshold_sensitivity_analysis_schema(self):
         x = np.linspace(-1, 1, 48)

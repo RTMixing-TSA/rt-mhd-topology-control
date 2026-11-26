@@ -5,7 +5,7 @@
 
 This repository contains the simulation, topological data analysis (TDA), optimal control, and manuscript generation pipeline for studying **time-dependent magnetic control of Rayleigh–Taylor (RT) instability mixing morphology**.
 
-> **Scientific-validation branch: Phase 2 verification completed; production gate remains closed.** The new solver is a candidate implementation, not a publication-validated model. The committed CSVs, figures and manuscript are legacy artifacts from the earlier solver; they are preserved for audit, not evidence for this version. Do not regenerate or overwrite them yet. See [Phase 1](docs/phase1_physics_review.md) for equations and [Phase 2](docs/phase2_nonlinear_review.md) for convergence, energy budgets and unresolved spatial accuracy.
+> **Scientific-validation branch: Phase 3 topology verification completed; production gate remains closed.** The new solver is a candidate implementation, not a publication-validated model. The committed CSVs, figures and manuscript are legacy artifacts from the earlier solver; they are preserved for audit, not evidence for this version. Do not regenerate or overwrite them yet. See [Phase 1](docs/phase1_physics_review.md) for equations [Phase 2](docs/phase2_nonlinear_review.md) for convergence and energy budgets, and [Phase 3](docs/phase3_topology_review.md) for corrected digital topology and unresolved topology convergence.
 
 ---
 
@@ -20,9 +20,9 @@ This project investigates how **time-dependent magnetic-field schedules** $B(t)$
    - Integrates the governing conservation laws forward in time from deterministic multi-mode initial perturbations (`seed`), ensuring that early magnetic actuation causally shapes subsequent plume and vortex evolution.
    - Includes a modular **PLUTO 4.4 Adapter (`solver_interface/pluto_adapter.py`)** that writes `pluto.ini`, `definitions.h`, `init.c`, and `metadata.json` and reads/writes double-precision `.dbl` and `.h5` snapshots.
    - Quarantines the legacy analytic demonstration generator into `SyntheticDemoSolver` (`backend="synthetic_demo"`).
-2. **Topological & Physical Mixing Pipeline (periodic-domain validation pending) (`topology_analysis/`)**:
-   - Extracts 2D digital homology invariants from intermediate-density mixing masks ($\rho \in [\rho_{\text{low}}, \rho_{\text{high}}]$): connected mixed structures ($\beta_0$), enclosed interior cavities ($\beta_1$) via boundary-padded Alexander duality, and Euler characteristic ($\chi = \beta_0 - \beta_1$).
-   - Computes level-set persistent filtration curves $\beta_k(\tau)$ across mixing intensity thresholds $m(x,y) = 4\rho(1-\rho) \ge \tau$, threshold sensitivity tables, and classical RT fluid metrics: integral mixing width $W = 6\int \bar{\rho}(1-\bar{\rho})\,dy$, Youngs' molecular mixedness $\Theta$, and normalized interface contour length $L_{\text{int}}$.
+2. **Topological & Physical Mixing Pipeline (digital topology verified; physical resolution pending) (`topology_analysis/`)**:
+   - Extracts 2D digital homology invariants from intermediate-density mixing masks ($\rho \in [\rho_{\text{low}}, \rho_{\text{high}}]$): connected mixed structures ($\beta_0$), independent cycles ($\beta_1$), including circumferential cycles on the x-periodic cylinder, and Euler characteristic ($\chi = \beta_0 - \beta_1$).
+   - Computes sampled level-set Betti curves $\beta_k(\tau)$ across mixing intensity thresholds $m(x,y) = 4\rho(1-\rho) \ge \tau$, threshold sensitivity tables, and classical RT fluid metrics: integral mixing width $W = 6\int \bar{\rho}(1-\bar{\rho})\,dy$, Youngs' molecular mixedness $\Theta$, and normalized interface contour length $L_{\text{int}}$.
 3. **Deterministic Open-Loop Schedule Optimization (`optimization/schedule_optimizer.py`)**:
    - Optimizes piecewise-linear magnetic control schedules $\mathbf{b} = (b_0, \dots, b_{K-1}) \in [0, 1]^K$ via Differential Evolution (and optional Optuna SQLite studies) over full time-evolving MHD trajectories from matched initial conditions.
 

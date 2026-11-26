@@ -16,3 +16,5 @@ pytest -v
 - `test_topology_analysis.py`: Exact analytical Betti numbers $(\beta_0, \beta_1, \chi)$ on canonical 2D shapes, boundary-cavity exclusion, level-set filtration curves, threshold sensitivity tables, and physical mixing metrics ($W, \Theta, L_{\text{int}}$).
 - `test_schedule_optimizer.py`: Deterministic objective evaluations, single-trajectory evolution, physical energy integration $\int B(t)^2\,dt$, and baseline schedule comparison.
 - `test_pipeline_integration.py`: Legacy archive schema/file checks and small live sweep smoke test, not validation of `manuscript/massive_topology_results.csv`, `manuscript/optimization_results.csv`, `manuscript/schedule_comparison.csv`, and publication figures.
+
+Phase 3: `test_periodic_topology.py` independently checks graph/complement counts against local Euler/union-find on exhaustive small masks and random masks, seam filtering, horizontal translation, phase topology, the flat-layer versus homogenization counterexample, the periodic interface proxy and the optimizer/sweep topology wiring.

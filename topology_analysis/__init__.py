@@ -6,7 +6,7 @@ from topology_analysis.betti_compute import (
     compute_filtration_curve,
     threshold_sensitivity_analysis,
 )
-from topology_analysis.mixing_metrics import compute_mixing_metrics
+from topology_analysis.mixing_metrics import compute_mixing_metrics, compute_phase_topology
 
 __all__ = [
     "create_mixing_mask",
@@ -15,4 +15,5 @@ __all__ = [
     "compute_filtration_curve",
     "threshold_sensitivity_analysis",
     "compute_mixing_metrics",
+    "compute_phase_topology",
 ]
