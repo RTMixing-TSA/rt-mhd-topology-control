@@ -1,0 +1,22 @@
+CFF-version: 1.2.0
+message: "If you use this software or dataset in your research, please cite it as below."
+title: "rt-mhd-topology-control: Topology-Aware Magnetic Control of Rayleigh-Taylor Mixing"
+version: 1.0.0
+date-released: 2026-11-25
+license: MIT
+repository-code: "https://github.com/aviAsinga/rt-mhd-topology-control"
+authors:
+  - given-names: "Tristan"
+    affiliation: "Optimization and Integration Lead"
+  - given-names: "Avi"
+    family-names: "Singa"
+    affiliation: "MHD Solver Lead"
+  - given-names: "Shubam"
+    affiliation: "Topology Analysis Lead"
+keywords:
+  - magnetohydrodynamics
+  - Rayleigh-Taylor instability
+  - topological data analysis
+  - Betti numbers
+  - optimal control
+  - differential evolution

@@ -1,4 +1,4 @@
- Coding Standards
+# Coding Standards
 
 This document defines basic coding and collaboration standards for the Rayleigh-Taylor MHD topology-control project.
 
@@ -15,6 +15,7 @@ The goal of these standards is to keep the codebase readable, reproducible, and 
 5. Keep raw simulation data out of GitHub.
 6. Document major decisions in `docs/experiment_log.md`.
 7. Do not push broken code to `main` or `dev`.
+8. Run `pytest -v` and confirm all unit and integration tests pass before committing.
 
 ## Branch Workflow
 
@@ -26,3 +27,4 @@ dev
 tristan/optimization
 avi/solver
 shubam/topology
+```

@@ -1,10 +1,10 @@
 # Experiment Log
 
-This file records important project decisions, completed milestones, and experimental results.
+This file records important architectural decisions, numerical validations, completed milestones, and experimental results.
 
 ## Log Format
 
-Each entry should use:
+Each entry uses:
 
 ```text
 Date:
@@ -13,3 +13,44 @@ Change/Experiment:
 Reason:
 Result:
 Next Step:
+```
+
+---
+
+## Entries
+
+```text
+Date: 2026-10-08
+Person: Avi, Shubam, Tristan
+Change/Experiment: Initial repository structure, synthetic prototyping, and layout of solver_interface, topology_analysis, optimization, and figure generation scripts.
+Reason: Establish modular interfaces between MHD simulation, Betti-number extraction, and differential evolution schedule search.
+Result: Created initial repository snapshot with synthetic interface generator and 60 baseline placeholder figures.
+Next Step: Replace synthetic approximations with stateful time-evolving MHD physics.
+```
+
+```text
+Date: 2026-11-25
+Person: Avi (MHD Solver Lead)
+Change/Experiment: Replaced memoryless Gaussian-blur synthetic generator in solver_interface/mhd_solver.py with a stateful 2D incompressible Boussinesq MHD PDE solver (vorticity-streamfunction + induced magnetic flux + Lorentz tension/Hartmann damping + semi-Lagrangian advection) and added solver_interface/pluto_adapter.py.
+Reason: Magnetic suppression must emerge dynamically from PDE time integration rather than post-hoc image smoothing, and early magnetic actuation must causally alter later flow evolution. Also resolved rectangular grid broadcasting and implemented ramp_hold_decay and custom schedules.
+Result: Stateful PDE time integration runs deterministically with seeded initial conditions, supports arbitrary (nx, ny) rectangular grids, distinguishes all 5 magnetic schedules, and suppresses high-wavenumber secondary Kelvin-Helmholtz roll-ups as B increases. Legacy model isolated into SyntheticDemoSolver.
+Next Step: Connect validated topology metrics and regenerate full parameter sweep dataset.
+```
+
+```text
+Date: 2026-11-25
+Person: Shubam (Topology Analysis Lead)
+Change/Experiment: Upgraded topology_analysis/betti_compute.py, masking.py, and added mixing_metrics.py and tests/test_topology_analysis.py.
+Reason: Remove brittle dependency on external scikit-image installation, prevent boundary cavities from being miscounted as interior holes, add cubical filtration curves and threshold sensitivity analysis, and pair Betti numbers with classical fluid-dynamics RT mixing metrics (integral mixing width W, Youngs' mixedness Theta, interface length).
+Result: Exact agreement on all canonical topological test shapes (empty, solid block, single ring, double-hole figure-eight, disjoint islands, boundary-touching U-cavity) and monotonic topological suppression trends verified across B_max in [0, 1].
+Next Step: Couple validated metrics into deterministic closed-loop schedule optimization.
+```
+
+```text
+Date: 2026-11-25
+Person: Tristan (Optimization & Integration Lead)
+Change/Experiment: Rebuilt optimization/schedule_optimizer.py and scripts/generate_publication.py / plot_publication_figures.py.
+Reason: Fix non-reproducible random noise per objective evaluation, evolve a single continuous time trajectory per candidate schedule from matched initial conditions, integrate physical magnetic energy with proper dt spacing, and separate benchmark parameter-sweep CSV generation from optimization history.
+Result: Deterministic objective evaluations, regenerated manuscript/massive_topology_results.csv with genuine topological variation across all 60 parameter combinations, produced manuscript/optimization_results.csv and manuscript/schedule_comparison.csv, and regenerated all 60+ publication PDF figures.
+Next Step: Finalize LaTeX manuscript and automated CI verification suite.
+```

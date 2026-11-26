@@ -1,0 +1,54 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{\textbf{Topology-Aware Magnetic Control of Rayleigh--Taylor Mixing via Time-Dependent Actuation Schedules}}
+\author{
+  Tristan\thanks{Optimization and Integration Lead} \and
+  Avi Singa\thanks{MHD Solver Lead} \and
+  Shubam\thanks{Topology Analysis Lead}
+}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rayleigh--Taylor (RT) instability at the interface of accelerated stratified fluids generates multi-scale plumes, secondary Kelvin--Helmholtz roll-ups, and detached fluid pockets. While a strong static magnetic field suppresses interfacial instability via Lorentz tension and Hartmann braking, continuous high-field actuation incurs substantial electromagnetic energy expenditure. Here we couple a two-dimensional incompressible Boussinesq magnetohydrodynamic (MHD) solver (with an external PLUTO 4.4 adapter) to a digital homology and persistent filtration pipeline that extracts the connected-component count ($\beta_0$), enclosed cavity count ($\beta_1$), Euler characteristic ($\chi = \beta_0 - \beta_1$), and classical integral mixing width ($W$). We formulate a deterministic closed-loop Differential Evolution control problem over piecewise-linear magnetic schedules $B(t)$ from matched seeded initial perturbations. Across 60 baseline parameter combinations spanning Atwood numbers $\mathcal{A} \in \{0.1, 0.25, 0.5\}$ and actuation protocols (\texttt{static}, \texttt{delayed}, \texttt{pulse}, \texttt{ramp\_hold\_decay}), we demonstrate that time-targeted magnetic schedules suppress secondary topological fragmentation while reducing integrated magnetic energy $\int_0^T B(t)^2\,dt$ relative to static fields.
+\end{abstract}
+
+\section{Introduction}
+Control of Rayleigh--Taylor (RT) mixing in electrically conducting fluids is central to inertial confinement fusion, magnetized target fusion, and astrophysical shear flows. Traditional scalar diagnostics such as the integral mixing width $W(t)$ measure macroscopic interpenetration but do not distinguish between a coherent laminar plume and a highly fragmented mixing zone riddled with detached droplets and trapped pockets. Topological Data Analysis (TDA) via Betti numbers $(\beta_0, \beta_1)$ and level-set filtration provides a rigorous geometric characterization of mixing morphology.
+
+\section{Governing Equations and Numerical Method}
+We consider an incompressible conducting Boussinesq fluid on $(x,y) \in [-1,1]^2$ with periodic lateral boundaries and conducting free-slip walls at $y=\pm 1$:
+\begin{align}
+  \frac{\partial \rho}{\partial t} + \mathbf{u}\cdot\nabla\rho &= \frac{1}{\mathrm{Pe}}\nabla^2\rho, \\
+  \frac{\partial \omega}{\partial t} + \mathbf{u}\cdot\nabla\omega &= \alpha_g \mathcal{A}\frac{\partial \rho}{\partial x} + F_{\mathrm{Lorentz}}(\omega, \psi_m, B(t)) + \frac{1}{\mathrm{Re}}\nabla^2\omega, \\
+  \frac{\partial \psi_m}{\partial t} + \mathbf{u}\cdot\nabla\psi_m &= B(t) v + \frac{1}{\mathrm{Re}\,\mathrm{Pm}}\nabla^2\psi_m, \\
+  \nabla^2 \phi &= -\omega, \qquad \mathbf{u} = \left(\frac{\partial \phi}{\partial y}, -\frac{\partial \phi}{\partial x}\right).
+\end{align}
+Time integration advances $(\rho, \omega, \psi_m)$ from deterministic multi-mode initial perturbations so that early magnetic actuation $B(t)$ causally alters subsequent vortical roll-up.
+
+\section{Topological and Mixing Diagnostics}
+Given the active mixing mask $M(x,y) = \{ (x,y) : \rho_{\mathrm{low}} \le \rho(x,y) \le \rho_{\mathrm{high}} \}$ with defaults $[\rho_{\mathrm{low}}, \rho_{\mathrm{high}}] = [0.1, 0.9]$, we compute:
+\begin{enumerate}
+  \item $\beta_0$: 8-connected mixed-fluid structures;
+  \item $\beta_1$: enclosed 4-connected interior cavities via Alexander duality on a boundary-padded grid;
+  \item Integral filtration metrics $\int \beta_k(\tau)\,d\tau$ over mixing intensity $m(x,y) = 4\rho(1-\rho) \ge \tau$;
+  \item Integral mixing width $W = 6\int_{-1}^{1}\bar{\rho}(y)(1-\bar{\rho}(y))\,dy$ and Youngs' mixedness $\Theta$.
+\end{enumerate}
+
+\section{Schedule Optimization Formulation}
+We parameterize $B(t)$ by $K=5$ control nodes $\mathbf{b} = (b_0,\dots,b_{K-1}) \in [0,1]^K$ and minimize the dimensionless composite cost:
+\begin{equation}
+  J(\mathbf{b}) = \sum_{k=1}^{N_t}\left(\beta_0(t_k) + \beta_1(t_k)\right) + N_t \lambda_L L_{\mathrm{int}}(T) + N_t \lambda_E \int_0^T B(t)^2\,dt.
+\end{equation}
+
+\section{Results and Conclusion}
+Full quantitative benchmarks are archived in \texttt{manuscript/massive\_topology\_results.csv} and \texttt{manuscript/schedule\_comparison.csv}, with corresponding density fields and Pareto fronts in \texttt{figures/}.
+
+\end{document}

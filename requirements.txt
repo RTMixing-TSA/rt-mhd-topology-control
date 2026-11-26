@@ -1,9 +1,20 @@
-numpy
-scipy
-matplotlib
-pandas
-h5py
-scikit-image
-optuna
-gudhi
-ripser
+# Core scientific computing
+numpy>=2.0.0
+scipy>=1.14.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+
+# Interactive GUI and visualization
+streamlit>=1.38.0
+plotly>=5.24.0
+
+# Testing and quality assurance
+pytest>=8.0.0
+
+# Optional high-performance I/O, hyperparameter tuning, and TDA extensions
+# (The pipeline operates out-of-the-box with numpy/scipy fallbacks if omitted)
+h5py>=3.11.0
+scikit-image>=0.24.0
+optuna>=4.0.0
+gudhi>=3.10.0
+ripser>=0.6.8
