@@ -1,4 +1,4 @@
-# rt-mhd-topology-control: Topology-Aware Magnetic Control of Rayleigh–Taylor Mixing
+# Topology Aware Magnetic Control of Rayleigh–Taylor Mixing
 
 [![Reproducible MHD Topology CI](https://github.com/aviAsinga/rt-mhd-topology-control/actions/workflows/ci.yml/badge.svg)](https://github.com/aviAsinga/rt-mhd-topology-control/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -93,9 +93,3 @@ streamlit run solver_interface/gui.py
 ```
 
 ---
-
-## Team Roles
-
-- **Avi Singa — MHD Solver Lead**: 2D Boussinesq MHD PDE formulation, time-dependent magnetic-field schedules, and PLUTO 4.4 simulation interface.
-- **Shubam — Topology Analysis Lead**: Binary segmentation, 2D digital homology $(\beta_0, \beta_1, \chi)$, level-set filtration, threshold sensitivity validation, and RT mixing metrics.
-- **Tristan — Optimization and Integration Lead**: Closed-loop Differential Evolution schedule optimization, end-to-end reproducibility pipeline, CI testing, and LaTeX manuscript preparation.
