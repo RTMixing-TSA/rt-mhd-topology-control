@@ -84,3 +84,7 @@ AI-assisted candidate implementation; team review pending. Added a separate cont
 ### Phase 5 — scale-aware topology resolution screen (2026-11-26)
 
 AI-assisted development diagnostics; team review pending. Added a separate winding-aware metric and fixed physical observation scale to test diagnostic-grid artifacts, threshold/time sampling, and physical-grid refinement. Retained all Phase 4 code and outputs; the candidate metric is not used by the optimizer. See `phase5_resolution_review.md`. Production gate remains closed; no confirmatory seed evaluation or publication regeneration was performed.
+
+### Phase 5B — Cross-discretization and high-resolution verification (assisted development)
+
+Added independent constant-field Fourier-spectral reference, optional verified zero-field accelerator, write-once high-resolution runner, scale and sampling sensitivity tools, and observed-refinement contrast screen. Preserved Phase 1–5 production modules and records. See `docs/phase5b_review.md` for actual outcomes, limitations, and source/data provenance; `docs/phase5b_protocol.md` is a proposed confirmatory specification pending team review. No production optimization or publication dataset regenerated.

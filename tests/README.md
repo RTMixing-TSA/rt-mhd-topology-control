@@ -22,3 +22,9 @@ Phase 3: `test_periodic_topology.py` independently checks graph/complement count
 - `test_controlled_study.py`: exact field-cost quadrature against independent integration, normalization, homogenization/empty-mask counterexamples, time integration, transient constraints, seed separation, worst-case constraint enforcement, matched baselines, Pareto nondominance, and real-solver reproducibility. No hypothesis-dependent winner is required.
 
 - `test_scale_topology.py`: independent lifted graph winding detection, exhaustive binary masks under both connectivity conventions, seam-crossing shapes, periodic translation, interpolation and Gaussian Fourier response, and homogenization counterexample. The candidate diagnostic does not replace the Phase 4 objective yet.
+
+- `test_spectral_reference.py`: exact scalar heat mode, manufactured nonlinear advection and Lorentz torque, linear Alfvén oscillation, buoyancy sign and wall parity. Independent discretization tests, not external solver validation.
+- `test_fast_unmagnetized.py`: optional Numba zero-field RHS/trajectory/budget equivalence and nonzero-field rejection (skipped when Numba is unavailable).
+- `test_phase5b_verify.py`: matched physical nodes, width normalization, invalid-case rejection, no clipping or topology scoring of out-of-bounds fields, write-once output and authenticated raw inputs.
+- `test_phase5b_contrast.py`: conservative observed-refinement contrast screen, not a statistical or rigorous numerical error bound.
+- `test_phase5b_sampling.py`: flat resolved interface and invalid scalar field rejection for separate time/threshold/lattice/connectivity diagnostics.

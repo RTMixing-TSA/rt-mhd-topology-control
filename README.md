@@ -97,3 +97,5 @@ streamlit run solver_interface/gui.py
 ```
 
 ---
+
+**Phase 5B (development only):** additional high-resolution and cross-discretization verification is archived under `validation/phase5b/`; see `docs/phase5b_review.md` and the proposed `docs/phase5b_protocol.md`. No production optimization or publication regeneration is authorized. The reference discretization and optional zero-field acceleration are verification tools, not replacements for the production backend.

@@ -47,3 +47,7 @@ python scripts/validate_scale_topology.py --raw runs/phase5/raw --output runs/ph
 ```
 
 Use a new raw directory for independent generation. The script checks and reuses existing NPZ files when supplied; use archived SHA-256 checksums to authenticate them. Runs 18 low-Atwood diagnostic trajectories with 25 concentration snapshots and multiple observation grids/scales. This is computationally more expensive than the Phase 4 pilot. See `validation/phase5/README.md` and `docs/phase5_resolution_review.md`. It never changes the PDE, optimization objectives, or archived publication datasets. The diagnostic is not an authorization to begin production optimization.
+
+## Phase 5B high-resolution and cross-solver verification (not production)
+
+See `docs/phase5b_protocol.md` for the proposed confirmatory design and `validation/phase5b/README.md` for exact reproduction commands. `phase5b_verify.py run` creates an exclusive output directory under `runs/` or outside the checkout; `compare` checks matched physical configurations and nested physical nodes, and authenticates imported Phase 5 NPZ bytes. The optional `fast-zero` method requires Numba (`python -m pip install -e ".[verify-fast]"`) and is restricted to the unmagnetized invariant subspace. The `spectral` method is an independent reference discretization for constant B, not a production backend. It deliberately reports, rather than clips, concentration overshoot; topology is not scored on invalid scalar fields. No production gate is opened by these commands.

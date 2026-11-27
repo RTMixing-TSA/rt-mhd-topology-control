@@ -29,6 +29,10 @@ gui = [
 dev = [
     "pytest>=8.0.0",
 ]
+# Optional acceleration for the zero-field validation path; not needed by the solver.
+verify-fast = [
+    "numba>=0.61",
+]
 tda = [
     "scikit-image>=0.24.0",
     "optuna>=4.0.0",
