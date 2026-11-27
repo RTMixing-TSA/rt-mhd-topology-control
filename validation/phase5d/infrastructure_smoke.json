@@ -1,0 +1,72 @@
+{
+  "status": "development_only",
+  "confirmation_gate": "closed",
+  "tests": {
+    "new_passed": 8,
+    "targeted_existing_passed": 11,
+    "full_regression_not_run": true
+  },
+  "pilot": {
+    "interrupted_after_completed_trajectories": 9,
+    "resumed_new_unique_trajectories": 21,
+    "total_unique_trajectories": 30,
+    "shortlist_reproductions": 20,
+    "evaluations": 20,
+    "snapshots": 750,
+    "all_scientific_baselines_and_search_histories_equal_phase5c": true,
+    "verify_replay_passed": true,
+    "all_retained_npz_hashes_independently_checked": 30,
+    "sessions": [
+      {
+        "error": "Paused('interrupted by user')",
+        "min_available_ram_bytes": 2957762560,
+        "min_free_disk_bytes": 30889349120,
+        "new_trajectories": 9,
+        "seconds": 9.756634893999944,
+        "status": "paused_or_failed"
+      },
+      {
+        "min_available_ram_bytes": 2800738304,
+        "min_free_disk_bytes": 30873452544,
+        "new_trajectories": 21,
+        "seconds": 45.13075355899946,
+        "status": "complete"
+      }
+    ]
+  },
+  "benchmark": {
+    "confirmation_gate": "closed",
+    "estimated_full_raw_training_gib": 42.13957451982424,
+    "estimated_sampled_raw_training_gib": 1.6656352532096208,
+    "estimated_trajectory_record_gib": 0.33222859259694815,
+    "estimated_upper_training_hours": 18.27240889172914,
+    "fastest_tested_workers": 4,
+    "results": [
+      {
+        "max_raw_bytes": 2241111,
+        "mean_raw_bytes": 2231115.5625,
+        "mean_record_bytes": 17590.125,
+        "min_available_ram_bytes": 2937143296,
+        "min_free_disk_bytes": 30872576000,
+        "seconds": 50.69801310999992,
+        "status": "complete",
+        "trajectories": 16,
+        "trajectories_per_second": 0.31559422191328607,
+        "workers": 4
+      }
+    ],
+    "status": "development_only"
+  },
+  "provenance": {
+    "runner_sha256": "7cc72128128900d1d9bed87b2bd8d74ded349072ae439fdaa3c884618ad1e327",
+    "environment": "Linux container, Python 3.13.5; not user laptop",
+    "raw_fields": "Pilot raw fields exactly match prior archived Phase 5C raw hashes; no duplicate raw archive added. Benchmark retained diagnostic checksums but not fields."
+  },
+  "limitations": [
+    "Initial real interruption attempt inherited ignored SIGINT; corrected explicit parent handler and repeated successfully.",
+    "Full training not executed; only focused tests and smoke/benchmark run.",
+    "Windows-specific memory/lock/signal handling not executed here.",
+    "Benchmark timing from single four-worker setting in assistant environment; not a measured laptop runtime.",
+    "Finalist refinement remains non-resumable; confirmation gate closed."
+  ]
+}

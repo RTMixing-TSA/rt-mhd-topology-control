@@ -1,8 +1,42 @@
 # Project handoff — Topology-Aware Magnetic Control of Rayleigh–Taylor Mixing
 
 **Snapshot:** November 26, 2026 (US Central time) / November 27 UTC.  
-**Current stage:** Phase 5C implemented and pushed; local pilot launched, result not yet inspected. Phase 5D (training and finalist verification) is next.  
+**Current stage:** Phase 5C pushed at `1996b02`; user reports local pilot success. Phase 5D restartable training infrastructure implemented and tested in the assistant environment, awaiting user upload and Windows smoke test/benchmark. Full training, finalist refinement and confirmation are not yet executed.  
 **Production/confirmation gate: CLOSED.** Do not present development results as confirmatory results or use reserved seeds to tune the method.
+
+## 0. READ FIRST — Phase 5D update (supersedes old execution commands below)
+
+The user requested all infrastructure improvements tonight so they can start tomorrow. The latest patch is `mhd-phase5d.patch`; the new authoritative operational guide is `docs/phase5d_training_guide.md`. Apply the patch to the `scientific-validation` branch (base includes commit `1996b02`), commit it and this updated handoff before running. Do not change Git HEAD, source or package environment during any run or between its pause and resume; this runner explicitly checks those identities. The original Phase 5C solver and scientific search are unchanged. The earlier non-resumable `phase5c_campaign.py` command is now superseded for long runs.
+
+- `scripts/phase5d_production.py` adds a training-only `train`, `verify`, `benchmark` CLI. Per-trajectory and per-evaluation atomic, checksummed disk checkpoints allow deterministic replay of the original differential evolution algorithm. Active jobs are bounded by workers; only one population batch of trajectory samples is kept in memory. Ctrl+C pauses/drains active jobs; use the identical train command plus `--resume`. Session and failure logs, package versions, Git/source hashes, RAM/disk reserves and progress/ETA are recorded. No automatic OS restart; abrupt power loss may lose in-flight work. Python 3.11+ is needed for the new runner (local user has 3.14.7). The Windows-specific resource/interrupt behavior still needs the local smoke test.
+- Storage modes: `--retention sampled` explicitly retains all candidate metrics, configurations, exact schedules and raw NPZ hashes, plus all canonical controls, a score-independent hash-selected ~1% sample of other candidates, and every shortlisted raw trajectory from both arms. Shortlist raw fields are regenerated and checked against original raw hashes and diagnostics when omitted initially. It is a change from the earlier proposed all-raw retention policy; the team should accept it or use `--retention all` from the beginning. Do not switch mode on resume. Retain original raw archives. Estimated sampled raw training ~2 GB vs all raw ~45 GB, excluding record overhead and refinement; actual storage and runtimes must be measured.
+- Real assistant-environment validation: interrupted a 64-grid pilot after 9 complete trajectories; resumed only the remaining 21 unique trajectories and regenerated 20 shortlist fields. All scientific baselines, all 20 candidate evaluation records, and selected schedules match the archived Phase 5C pilot exactly. The read-only replay audit verified all 30 trajectories. Eight new infrastructure tests and 11 targeted existing tests passed (19/19). A first attempted interruption inherited ignored SIGINT from a noninteractive launcher; corrected with an explicit parent handler and retested. The full search has NOT been executed, the entire test suite was not rerun, and none of seeds 100–119 have been accessed.
+- User hardware: Ryzen 7 8845HS, 8 physical cores/16 threads, usable RAM 13.8 GB, memory previously 86% occupied, NVMe SSD. The user plans to free storage and reboot tomorrow morning. The Phase 5C local pilot works according to the user; actual local output and storage after cleanup have not been inspected.
+
+### Morning commands (new runner)
+
+```powershell
+cd C:\GitHub\rt-mhd-topology-control
+git status
+.\.venv\Scripts\python.exe -m pip check
+Get-PSDrive C | Select-Object Name,@{N='FreeGiB';E={[math]::Round($_.Free/1GB,2)}}
+.\.venv\Scripts\python.exe scripts/phase5d_production.py train --profile pilot --optimizer-seed 2026 --output runs/phase5d/smoke --workers 2 --retention sampled
+.\.venv\Scripts\python.exe scripts/phase5d_production.py verify --profile pilot --optimizer-seed 2026 --output runs/phase5d/smoke --retention sampled
+.\.venv\Scripts\python.exe scripts/phase5d_production.py benchmark --output runs/phase5d/benchmark --workers 2 4 6 8
+$b = Get-Content runs/phase5d/benchmark/result.json -Raw | ConvertFrom-Json
+$b.results | Format-Table workers,status,seconds,trajectories_per_second,min_available_ram_bytes,min_free_disk_bytes
+$b | Select-Object fastest_tested_workers,estimated_upper_training_hours,estimated_full_raw_training_gib,estimated_sampled_raw_training_gib,estimated_trajectory_record_gib
+```
+
+Choose a safe worker count based on the measured throughput and memory headroom, review provisional protocol and archival choice, then use the training command (4 workers is an example, not a measured recommendation):
+
+```powershell
+$w = 4
+.\.venv\Scripts\python.exe scripts/phase5d_production.py train --optimizer-seed 2026 --output runs/phase5d/train-2026 --workers $w --retention sampled
+.\.venv\Scripts\python.exe scripts/phase5d_production.py verify --optimizer-seed 2026 --output runs/phase5d/train-2026 --retention sampled
+```
+
+If paused, rerun the **train** command above with `--resume`, not a new run in the same directory without that flag. Repeat sequentially for optimizer seeds 2027 and 2028 only when previous pair passes verification. Follow the guide for all commands, including a stop-on-error PowerShell loop. The full search remains training/development only. Fine-grid refinement (`phase5c_refine.py --search runs/phase5d/train-2026 ...`) is compatible but not yet made restartable. Estimate its storage/runtime separately before starting. No confirmation runner is included, and the scientific gate remains CLOSED. Do not commit runs or raw archives to Git. Seek team review before confirmation.
 
 ## 1. Instructions for the next assistant / research team
 
@@ -108,7 +142,7 @@ At 256, topology-aware is ~23.93% lower than classical and ~47.95% lower than st
 
 Phase 5B: zero-field 256→512 max concentration RMS .00553/.00450, topology difference .01823/.00391 for seeds 42/43; both pass screens. Strong-budget static/ramp exploratory comparison passes observed grid screen on both; weak-budget static/ramp fail topology screen (.0677/.0560). Independent reference final RMS vs finite-difference at 256: .00710 no field and .00106 static. Phase 5C driven spectral reference at 128: RMS .004221, timestep sensitivity 1.41e-9, concentration min -.003377/max 1.005653; not clipped or used as topology ground truth. One finite-difference custom-schedule budget audit at 128 reproduces original trajectory exactly; residual .3842% of final kinetic+induced magnetic energy, scalar balance 2.31e-14 and magnetic divergence 3.11e-15. None is a universal accuracy guarantee.
 
-## 7. Immediate local verification (current stopping point)
+## 7. Historical Phase 5C local verification (superseded by Section 0)
 
 User already ran the following command after installing the editable package; it returned silently without a visible traceback. Source inspection confirms `phase5c_search.py` has no normal print statement and writes `result.json` at completion. Success must be verified from disk; no local file was inspected by the assistant yet.
 
@@ -124,7 +158,7 @@ Get-PSDrive C | Select-Object Name,@{N='FreeGB';E={[math]::Round($_.Free/1GB,2)}
 git status
 ```
 
-Expected status `development_only`, gate `closed`, normally 30 unique trajectories, two arms, each 10 evaluations. A valid `manifest.json` and matching raw digests/records should also exist. Check values against `validation/phase5c/pilot_results.json` allowing appropriate numerical differences; do not require byte-identical cross-platform execution. If result absent, check output dir, manifest, failures, and terminal errors; do not rerun into existing folder or delete partial data. Use unique path for repeat. Capture local environment (`pip check`, `pip freeze`, commit, timing). The user needs to send pilot summary, free storage and available RAM after cleanup.
+Expected status `development_only`, gate `closed`, normally 30 unique trajectories, two arms, each 10 evaluations. A valid `manifest.json` and matching raw digests/records should also exist. Check values against `validation/phase5c/pilot_results.json` allowing appropriate numerical differences; do not require byte-identical cross-platform execution. If result absent, check output dir, manifest, failures, and terminal errors; do not rerun into existing folder or delete partial data. Use unique path for repeat. Capture local environment (`pip check`, `pip freeze`, commit, timing). User subsequently reported that the local pilot works. Actual local pilot output, free storage and available RAM after cleanup remain uninspected. Use the new Phase 5D smoke and benchmark in Section 0.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check
@@ -135,7 +169,9 @@ Expected status `development_only`, gate `closed`, normally 30 unique trajectori
 
 Keep `.venv/` and `runs/` out of Git. `runs/` is ignored in original .gitignore. Before expensive runs, check all tests/CI, optional dependencies for relevant validation, storage, RAM peak, worker oversubscription, laptop power/cooling and sleep. Close apps/restart to free RAM. Confirm environment is stable before starting. Do not launch training just because the pilot exits 0.
 
-## 8. Phase 5D: training and finalist verification plan (NOT EXECUTED)
+## 8. Historical Phase 5C training plan and remaining finalist verification (NOT EXECUTED)
+
+**Training commands and infrastructure limitations in items 1–3 below are historical; use Section 0 and `docs/phase5d_training_guide.md` instead. Items 4–6 remain relevant, replacing `--search runs/phase5c/train-2026` with `--search runs/phase5d/train-2026`.**
 
 1. **Measure representative throughput and memory first.** The pilot uses grid 64 and two seeds, not the grid 128 and eight seeds used for training. Benchmark a small representative 128-grid batch using a reviewed training-only runner and distinct output paths; choose workers based on measured throughput, memory and sustained operation. If modifying the benchmark runner, maintain seed guard and source provenance. Set numerical-library thread counts to 1 per worker if oversubscription is observed; test consistency. No source changes during a run. Consider a reviewed checkpoint/resume enhancement or smaller independently restartable runs before committing to hours of work. The current runner does NOT automatically resume an interrupted search and retains diagnostic records in memory; memory growth during full search must be measured. Merely archiving raw fields does not bound RAM.
 2. **Team protocol review.** Review provisional objective, observation scale, constraints, node/weight sensitivity plan, fixed candidate/seed selection rule and numerical gate; document decisions before reserved-seed access. Run necessary development-only sensitivity and external/reference checks. Fix feasibility/validation issues before training if possible.
@@ -163,7 +199,7 @@ This command is present in actual Phase 5C source. Change workers only following
 
 ### Resource estimate (not a measured local runtime)
 
-One pair: 2 arms × 420 evaluations × 8 training seeds = up to 6720 candidate trajectories before caching/rejections, plus references and baseline work. All three pairs: up to 20160 candidate trajectories. Prior four-worker environment observed about 11 seconds per 128-grid trajectory when running concurrently; approximate throughput yields 5 hours/pair, 15 hours total training, excluding overhead, refinement, confirmation, and optional sensitivity studies. Prior mean compressed concentration array ~2.22 MB/trajectory, hence ~15 GB raw arrays/pair, ~45 GB all training arrays before caching and other outputs. JSON records, refinement fields and backups require more space. These are approximate, not guarantees; measure actual local wall time, memory and free disk. Prefer 100–150 GB free for training planning, and explicitly estimate much larger fine-grid storage before refinement. Laptop 86% RAM usage is a blocker until freed and tested; do not run all three pairs together. No automatic within-run resume. Plan for AC power, adequate ventilation and no sleep while running; do not disable thermal safety. HPC/cluster is an alternative if resource cost is excessive. Do not commit large raw output into Git.
+One pair: 2 arms × 420 evaluations × 8 training seeds = up to 6720 candidate trajectories before caching/rejections, plus references and baseline work. All three pairs: up to 20160 candidate trajectories. Prior four-worker environment observed about 11 seconds per 128-grid trajectory when running concurrently; approximate throughput yields 5 hours/pair, 15 hours total training, excluding overhead, refinement, confirmation, and optional sensitivity studies. Prior mean compressed concentration array ~2.22 MB/trajectory, hence ~15 GB raw arrays/pair, ~45 GB all training arrays before caching and other outputs. JSON records, refinement fields and backups require more space. These are approximate, not guarantees; measure actual local wall time, memory and free disk. Original all-raw plan preferred 100–150 GB free. The new sampled mode reduces training storage substantially; benchmark before deciding and keep at least the resource reserve plus expected outputs and backups. Laptop 86% RAM usage is a blocker until freed and tested; do not run all three pairs together. Phase 5D now supports within-run replay/resume. Plan for AC power, adequate ventilation and no sleep while running; do not disable thermal safety. HPC/cluster is an alternative if resource cost is excessive. Do not commit large raw output into Git.
 
 ## 9. Phase 5E: independent confirmation and inference (NOT IMPLEMENTED OR EXECUTED)
 
@@ -177,6 +213,8 @@ Phase 7: write a complete LaTeX scientific manuscript (Overleaf-ready .tex and B
 
 ## 11. Suggested opening message for a new chat
 
-> Continue my Topology-Aware Magnetic Control of Rayleigh–Taylor Mixing project from the attached PROJECT_HANDOFF.md and latest scientific-validation repository. We finished Phase 5C and pushed commit 1996b02 (or later handoff-only commit). I have launched the Windows pilot but need to verify its output and benchmark before training. Keep confirmation seeds 100–119 untouched. Read current docs and code before changing anything, use coder/adversarial-reviewer/test passes, and disclose any mistakes or unverified assumptions. Help me finish the computational campaign and then the LaTeX manuscript. Do not merge into main or treat exploratory results as publication-ready.
+> Continue my Topology-Aware Magnetic Control of Rayleigh–Taylor Mixing project from the attached PROJECT_HANDOFF.md and latest scientific-validation repository. We finished Phase 5C at commit 1996b02 and implemented Phase 5D restartable training. The old local pilot works. See the Phase 5D guide and Section 0 for current instructions. I need to smoke-test and benchmark the new runner on Windows, then run the training campaign. Keep confirmation seeds 100–119 untouched. Read current docs and code before changing anything, use coder/adversarial-reviewer/test passes, and disclose any mistakes or unverified assumptions. Help me finish the computational campaign and then the LaTeX manuscript. Do not merge into main or treat exploratory results as publication-ready.
 
 **Handoff provenance:** compiled from the actual phase review/protocol Markdown files, Phase 5C patch source, repository ZIP metadata, and user's terminal/screenshot evidence in this conversation. It summarizes reported prior runs rather than independently rerunning them. The local pilot result, available disk space, current RAM after cleanup, CI status and full production campaign remain unverified. Where this summary and current source disagree, inspect the source and reconcile explicitly rather than silently selecting either. No code or data was altered to create this handoff.
+
+**Phase 5D handoff addendum provenance:** updated from the actual new runner and guide, prior handoff, real interrupted/resumed pilot, and targeted automated test results. Final local Windows execution, full training, finalist refinement and confirmation remain outstanding.

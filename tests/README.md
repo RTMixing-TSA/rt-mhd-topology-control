@@ -30,3 +30,5 @@ Phase 3: `test_periodic_topology.py` independently checks graph/complement count
 - `test_phase5b_sampling.py`: flat resolved interface and invalid scalar field rejection for separate time/threshold/lattice/connectivity diagnostics.
 
 Phase 5C adds `test_scale_study.py` (fixed-budget paired search, seed lock, constraints, nested-grid and sampling diagnostics), `test_spectral_driven.py` (constant and variable-field analytical checks), and `test_phase5c_finalist.py` (dense-time feasibility and audited trajectory equivalence). These are development tests, not substitutes for the full fine-grid training and confirmation campaigns.
+
+`test_phase5d_production.py`: restartable execution, injected checkpoint failure, deterministic DE replay, corruption detection, raw-field promotion, seed guard, lock and resource guard. Infrastructure tests use mock data; real pilot validation is documented separately.

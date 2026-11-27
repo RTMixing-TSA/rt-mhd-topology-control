@@ -92,3 +92,9 @@ Added independent constant-field Fourier-spectral reference, optional verified z
 ### Phase 5C — Development search and frozen schedules
 
 Implemented a separate scale-aware DE/rand/1/bin search with matched evaluation budgets, primary winding-aware diagnostics, held-out seed protection, and full-precision archive records. A 64-grid pilot with two development seeds and one mutation generation was followed by a 128/256-grid frozen-schedule refinement; both optimized schedules pass the provisional 128/256 topology screen, but the conventional ramp retains the lowest mean topology score. The two no-field comparisons fail the 128/256 topology screen, as previously found (Phase 5B has the 512-grid reference checks). A time-dependent spectral reference check and one physical-budget rerun were also completed. Confirmation is not open. See `docs/phase5c_review.md` for the complete development results and reporting-code correction.
+
+### Phase 5D — Restartable training infrastructure (2026-11-26)
+
+- Added a training-only execution layer over the unchanged Phase 5C search: verified trajectory/evaluation checkpoints, deterministic replay, bounded per-batch memory, resource guards, progress/ETA, environment provenance, and explicit sampled/all raw-retention policy.
+- All conventional control and shortlisted raw fields are retained. Under sampled retention, non-shortlisted custom trajectories have a deterministic hash-selected audit sample plus complete diagnostic records, schedules and raw hashes; missing nonselected raw fields are intentional. Team must accept this change from the proposed all-raw policy before running.
+- Full search and reserved confirmation seeds remain unexecuted; no physics, objective or scientific parameter has been changed. See `phase5d_training_guide.md` for commands and limitations.
