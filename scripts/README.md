@@ -39,3 +39,11 @@ python scripts/recheck_controlled_pilot.py --pilot runs/phase4/pilot.json --outp
 ```
 
 The pilot supports explicit grid, samples, threshold count, budget, peak cap, Atwood values, seed split, objective weight and mixing-envelope options (`--help`). It runs both training arms before holdout evaluation, records full-precision diagnostics, and will not overwrite existing or earlier validation outputs. Recheck uses frozen selected schedules and additional sampling; it is post-selection sensitivity analysis, not an independent confirmatory experiment. Source byte hashes may differ across CRLF/LF checkouts; use the locally generated pilot with its original source checkout. Do not use these scripts as a substitute for the unresolved nonlinear convergence and independent solver checks.
+
+## Phase 5 candidate resolution screen (not production)
+
+```bash
+python scripts/validate_scale_topology.py --raw runs/phase5/raw --output runs/phase5/resolution_screen.json --workers 2
+```
+
+Use a new raw directory for independent generation. The script checks and reuses existing NPZ files when supplied; use archived SHA-256 checksums to authenticate them. Runs 18 low-Atwood diagnostic trajectories with 25 concentration snapshots and multiple observation grids/scales. This is computationally more expensive than the Phase 4 pilot. See `validation/phase5/README.md` and `docs/phase5_resolution_review.md`. It never changes the PDE, optimization objectives, or archived publication datasets. The diagnostic is not an authorization to begin production optimization.

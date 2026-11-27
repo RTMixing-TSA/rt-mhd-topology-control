@@ -20,3 +20,5 @@ pytest -v
 Phase 3: `test_periodic_topology.py` independently checks graph/complement counts against local Euler/union-find on exhaustive small masks and random masks, seam filtering, horizontal translation, phase topology, the flat-layer versus homogenization counterexample, the periodic interface proxy and the optimizer/sweep topology wiring.
 
 - `test_controlled_study.py`: exact field-cost quadrature against independent integration, normalization, homogenization/empty-mask counterexamples, time integration, transient constraints, seed separation, worst-case constraint enforcement, matched baselines, Pareto nondominance, and real-solver reproducibility. No hypothesis-dependent winner is required.
+
+- `test_scale_topology.py`: independent lifted graph winding detection, exhaustive binary masks under both connectivity conventions, seam-crossing shapes, periodic translation, interpolation and Gaussian Fourier response, and homogenization counterexample. The candidate diagnostic does not replace the Phase 4 objective yet.

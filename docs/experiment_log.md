@@ -80,3 +80,7 @@ Corrected x-periodic components and cycles, seam-aware filtering, interface prox
 ### Phase 4 — fixed-cost control design and pilot (2026-11-26)
 
 AI-assisted candidate implementation; team review pending. Added a separate controlled open-loop optimization module with exact squared-field cost, shared constraints, threshold/time-averaged periodic topology deviation, conventional-objective ablation, matched baselines, disjoint perturbation splits, and full-precision records. The low-resolution pilot is a diagnostic, not evidence of a topology-aware advantage. Neither solver nor legacy optimizer nor publication datasets were changed. See `phase4_optimization_review.md`. Production gate remains closed.
+
+### Phase 5 — scale-aware topology resolution screen (2026-11-26)
+
+AI-assisted development diagnostics; team review pending. Added a separate winding-aware metric and fixed physical observation scale to test diagnostic-grid artifacts, threshold/time sampling, and physical-grid refinement. Retained all Phase 4 code and outputs; the candidate metric is not used by the optimizer. See `phase5_resolution_review.md`. Production gate remains closed; no confirmatory seed evaluation or publication regeneration was performed.
