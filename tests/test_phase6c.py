@@ -13,9 +13,16 @@ def test_real_selection_and_old_screen():
     archive=os.getenv('RT_PHASE5D_ARCHIVE'); fine=os.getenv('RT_PHASE6B_RESULT')
     if not archive or not fine: pytest.skip('set archive and result paths')
     p=a.make_plan(Path(archive)); f=prod.read_checked(Path(fine)); q=c.select(p,f)
-    assert len(q['labels'])==13 and 'classical_2028_7' in q['labels'] and 'topology_aware_2028_5' in q['labels']
+    assert q['version']==2 and q['confirmation_gate']=='closed'
+    assert set(q['labels'])=={
+        'delayed','no_field','pulse','ramp_hold_decay','static',
+        'classical_2026_0','classical_2026_9','classical_2027_0','classical_2027_5',
+        'classical_2028_0','classical_2028_1','classical_2028_7',
+        'topology_aware_2026_0','topology_aware_2026_1','topology_aware_2027_0',
+        'topology_aware_2027_1','topology_aware_2028_0','topology_aware_2028_5',
+    }
     jobs=[j for seed in a.TRAIN_SEEDS for j in c.seed_jobs(p,q,seed)]
-    assert len(set(jobs))==104 and {j[2] for j in jobs}==set(a.TRAIN_SEEDS)
+    assert len(set(jobs))==144 and len(jobs)==144 and {j[2] for j in jobs}==set(a.TRAIN_SEEDS)
     with pytest.raises(ValueError): c.seed_jobs(p,q,100)
     bad=dict(f,plan_sha256='wrong')
     with pytest.raises(ValueError): c.select(p,bad)

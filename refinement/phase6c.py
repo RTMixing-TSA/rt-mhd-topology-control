@@ -28,13 +28,17 @@ def select(p,f):
         req(a.same(v['schedule'],p['entries'][k]['schedule']) and [c['seed'] for c in v['cases']]==list(a.TRAIN_SEEDS),'256 schedule/seed mismatch')
         req(np.isfinite(v['topology_score']) and abs(v['topology_score']-np.mean([c['topology_score'] for c in v['cases']]))<=TIE,'256 score mismatch')
     for arm in a.ARMS:
-        labels.extend(f'{arm}_{o}_0' for o in a.OPTIMIZER_SEEDS)
-        # Same topology criterion for both arms; conservative additional challenger.
-        candidates=[k for k,v in f['results'].items() if k.startswith(arm+'_') and v['feasible']]
-        req(candidates,'no feasible alternate')
-        labels.append(min(candidates,key=lambda k:(round(f['results'][k]['topology_score'],12),k)))
+        objective=arm+'_score'
+        for o in a.OPTIMIZER_SEEDS:
+            labels.append(f'{arm}_{o}_0')
+            # Apply the same two ranking rules within every optimizer run.
+            candidates=[k for k,v in f['results'].items() if k.startswith(f'{arm}_{o}_') and v['feasible']]
+            req(candidates,'no feasible alternate in optimizer run')
+            req(all(np.isfinite(f['results'][k][objective]) for k in candidates),'nonfinite optimization objective')
+            for metric in ('topology_score',objective):
+                labels.append(min(candidates,key=lambda k:(round(f['results'][k][metric],12),k)))
     labels=sorted(set(labels))
-    return {'version':1,'status':'development_only','confirmation_gate':'closed','parent_plan':sha(p),'fine256':sha(f),'runner':source(),'labels':labels,'seeds':list(a.TRAIN_SEEDS),'selection':'five references; original rank-zero winners per arm/optimizer; lowest feasible 256 topology score per arm (12-decimal tie, lexical label); no contrast-based exclusions'}
+    return {'version':2,'status':'development_only','confirmation_gate':'closed','parent_plan':sha(p),'fine256':sha(f),'runner':source(),'labels':labels,'seeds':list(a.TRAIN_SEEDS),'selection':'five references; original rank-zero winners per arm/optimizer; lowest feasible 256 topology score and original arm objective per arm/optimizer (12-decimal tie, lexical label); no contrast-based exclusions'}
 
 def checked_inputs(plan,fine,selection):
     p=a.load_plan(plan); f=prod.read_checked(fine); q=prod.read_checked(selection)
