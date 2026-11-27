@@ -1,0 +1,63 @@
+{
+  "status": "development_only",
+  "confirmation_gate": "closed",
+  "design": {
+    "grid": 64,
+    "seeds": [
+      42,
+      43
+    ],
+    "nodes": 5,
+    "population": 5,
+    "generations": 1,
+    "topology_weight": 1.0,
+    "samples": 25,
+    "thresholds": 33,
+    "observation_grid": 256,
+    "sigma": 0.03571428571428571,
+    "connectivity": 2,
+    "budget": 0.04,
+    "peak_cap": 0.75
+  },
+  "optimizer_seeds": [
+    2026
+  ],
+  "workers": 4,
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "local_git_head": "7380a87736656340a01978eaf075bb0512eacb50",
+  "source_sha256": {
+    "solver_interface/__init__.py": "4cfba4473bd6f5e28763144fd20557bc0cb6c0ea24ca2b8ba933bdae674cea83",
+    "solver_interface/gui.py": "0146eb84410c371ee588371e00352a303425274079b185ab88900fdc0b6852de",
+    "solver_interface/mhd_solver.py": "32f03b31acd7657ca6e92c1c7536bbf78020c433ad194491428a4b4c2a038645",
+    "solver_interface/pluto_adapter.py": "36e0ec3d822af603132a8cbcbe1765b7e870c64c7f2c9b94491c9676d21f5b0a",
+    "topology_analysis/__init__.py": "d9a7294177b8a33f6779caa3148f735cbfd3e6d8c263e6f3e3c930745a2157ed",
+    "topology_analysis/betti_compute.py": "b566c9faf1a87ea78f95f95ebf623a932ca062160dc1fee8499790253230d7ea",
+    "topology_analysis/digital.py": "a341690004240be196cedec7eddd6788af68bd13794a8240b03b9ef013c144a2",
+    "topology_analysis/masking.py": "8e6721180d0c798008314e99d1a1c8ba28f8e7a53ca1c55b5501e156aa25db49",
+    "topology_analysis/mixing_metrics.py": "4df5c5cf5a77b705a360ab14836a6d92169a6cfd862b2958a09480d85e2e8eb9",
+    "topology_analysis/scale_topology.py": "9c324a9b094ceeec6a93c3087d02e8f883b72917762893aac7339f888595fe71",
+    "optimization/__init__.py": "bc411987c349c5f3af98f62c65e72d003d0e56375022dddf6131856302ede6f3",
+    "optimization/controlled_study.py": "fb954cb6c6c5952a72552d9e52946c82cf1ea382cb69c54077f7eb3f6c449e2e",
+    "optimization/scale_study.py": "dd012c4205054d8eac5375f71df6d5ae6e54f47f27605782c4b9af94a7589368",
+    "optimization/schedule_optimizer.py": "ca061d82313c7bdb38cccb60c3c2f6916add7514aba68d1b79f07f54658020d8",
+    "scripts/fast_unmagnetized.py": "6b13387aa4698d389218b5db181e8711429d0b01044a7e0ae3cf87774579a702",
+    "scripts/generate_publication.py": "ca8755579339a6a27278ac5088072b6575f270731cf4c48e80cc915d11759592",
+    "scripts/phase5b_contrast.py": "7d2f9f4f7629e61771767b966271ce3ff23157a168692f66355e8f89b1156251",
+    "scripts/phase5b_sampling.py": "45687487c018fc993d6f027a0cde661815bbccab4c121ba9aa55e4a42d915c7c",
+    "scripts/phase5b_scale_sensitivity.py": "b34bc74e1d65b1047ebf423bca537d8a75e318c91ed38756b52f9407b7202f7a",
+    "scripts/phase5b_verify.py": "8c7b62bdfb30533b8fdeb58f5f44194eabbb18d1b498481423cb45caa760e53e",
+    "scripts/phase5c_search.py": "ca020f252a69090009fa188e2667aa603de39d0a240224feede56ff096bc62b5",
+    "scripts/plot_publication_figures.py": "7d818f97601a67addaac95eac688d04777bb93b2ab3bd923a6f34848ddab43bb",
+    "scripts/recheck_controlled_pilot.py": "a97abb48d046d852cce27cc6d315c5c663f3b5294869c22dcccba1527493a4ba",
+    "scripts/run_controlled_pilot.py": "beef62f8da81799f2e42f1a7789e7c7f289157e15a866e760f99f4845f3f1de7",
+    "scripts/screen_solver.py": "aefc55ac4330d4377836c1b8cabdbda8954f2f8d8193d595fb23f301ee3c7bf9",
+    "scripts/spectral_reference.py": "f382ee99619745a2201d599cc98885e61168d7895f7eeed8cddf46e924647047",
+    "scripts/validate_nonlinear.py": "8803e366aff3b86e858cdb643b82430d3ee4674d785e3afc7199f0a8165ac537",
+    "scripts/validate_scale_topology.py": "e70508424d53e097909558857f8bd1c496f543e49b63bb0ffac6b7c147506bd2",
+    "scripts/validate_topology.py": "ff31fb64828c2022143f69378adb426c131c6f83fd8ab3863557caa711a0357b"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "pilot": {
+    "trajectories": 30,
+    "samples": 750,
+    "masks": 30,
+    "aggregate_rows": 25
+  },
+  "128": {
+    "trajectories": 14,
+    "samples": 350,
+    "masks": 14,
+    "aggregate_rows": 7
+  },
+  "256": {
+    "trajectories": 14,
+    "samples": 350,
+    "masks": 14,
+    "aggregate_rows": 7
+  },
+  "automated_tests": {
+    "new": 11,
+    "focused_previous": 62,
+    "unique_passes": 73,
+    "total_collected_expected": 118,
+    "full_suite_not_run": true
+  },
+  "de_records_replayed": 20,
+  "serialization_regression": "passed after casting numpy bool to Python bool",
+  "physical_audit_reproduced_exactly": true,
+  "grid_128_runtime": {
+    "median_seconds": 11.043535539500226,
+    "mean_raw_bytes": 2218469.9285714286,
+    "workers": 4,
+    "note": "concurrent process runtime, not a universal benchmark"
+  },
+  "grid_256_runtime": {
+    "median_seconds": 112.55213349500036,
+    "mean_raw_bytes": 8753669.214285715,
+    "workers": 4,
+    "note": "concurrent process runtime, not a universal benchmark"
+  }
+}

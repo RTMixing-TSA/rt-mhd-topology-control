@@ -99,3 +99,7 @@ streamlit run solver_interface/gui.py
 ---
 
 **Phase 5B (development only):** additional high-resolution and cross-discretization verification is archived under `validation/phase5b/`; see `docs/phase5b_review.md` and the proposed `docs/phase5b_protocol.md`. No production optimization or publication regeneration is authorized. The reference discretization and optional zero-field acceleration are verification tools, not replacements for the production backend.
+
+### Phase 5C development search
+
+The new winding-aware matched-budget search and frozen-schedule refinement are documented in `docs/phase5c_review.md`. All Phase 5C runs are development-only; the confirmatory seed set remains untouched. The original manuscript/results are legacy and not validated by this pilot. See `scripts/README.md` for training and refinement commands and `validation/phase5c/` for the pilot records.

@@ -88,3 +88,7 @@ AI-assisted development diagnostics; team review pending. Added a separate windi
 ### Phase 5B — Cross-discretization and high-resolution verification (assisted development)
 
 Added independent constant-field Fourier-spectral reference, optional verified zero-field accelerator, write-once high-resolution runner, scale and sampling sensitivity tools, and observed-refinement contrast screen. Preserved Phase 1–5 production modules and records. See `docs/phase5b_review.md` for actual outcomes, limitations, and source/data provenance; `docs/phase5b_protocol.md` is a proposed confirmatory specification pending team review. No production optimization or publication dataset regenerated.
+
+### Phase 5C — Development search and frozen schedules
+
+Implemented a separate scale-aware DE/rand/1/bin search with matched evaluation budgets, primary winding-aware diagnostics, held-out seed protection, and full-precision archive records. A 64-grid pilot with two development seeds and one mutation generation was followed by a 128/256-grid frozen-schedule refinement; both optimized schedules pass the provisional 128/256 topology screen, but the conventional ramp retains the lowest mean topology score. The two no-field comparisons fail the 128/256 topology screen, as previously found (Phase 5B has the 512-grid reference checks). A time-dependent spectral reference check and one physical-budget rerun were also completed. Confirmation is not open. See `docs/phase5c_review.md` for the complete development results and reporting-code correction.

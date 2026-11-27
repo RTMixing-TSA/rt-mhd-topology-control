@@ -1,0 +1,1499 @@
+{
+  "status": "development_only",
+  "confirmation_gate": "closed",
+  "scope": "best",
+  "grids": [
+    128,
+    256
+  ],
+  "results": {
+    "128": {
+      "no_field": {
+        "schedule": {
+          "kind": "static",
+          "amplitude": 0.0,
+          "nodes": []
+        },
+        "field_cost": 0.0,
+        "peak": 0.0,
+        "classical_score": 0.10417620708041195,
+        "topology_score": 0.5569661458333334,
+        "topology_aware_score": 0.6611423529137453,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.10638003660611223,
+            "topology_score": 0.5680338541666667,
+            "final_width_normalized": 0.2892773262234062,
+            "reference_final_width_normalized": 0.2892773262234062,
+            "max_width_normalized": 0.2892773262234062,
+            "max_absolute_mixedness": 0.13002494348838528,
+            "mean_width_normalized": 0.14450874487435833,
+            "mean_absolute_mixedness": 0.06825132833786611,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/7b514d0c9aea36fa6081424d654e40347dfbb055ca27605e361c85f5b917ee19/42",
+            "raw_sha256": "4ffcd10cc09a524b2a0873c4a9df5fedc2030c03b63405939879de75c56af9a5"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.10197237755471167,
+            "topology_score": 0.5458984375,
+            "final_width_normalized": 0.2850761000226439,
+            "reference_final_width_normalized": 0.2850761000226439,
+            "max_width_normalized": 0.2850761000226439,
+            "max_absolute_mixedness": 0.11623113579443015,
+            "mean_width_normalized": 0.14076237983370682,
+            "mean_absolute_mixedness": 0.06318237527571652,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/7b514d0c9aea36fa6081424d654e40347dfbb055ca27605e361c85f5b917ee19/43",
+            "raw_sha256": "3508596ef24c87c0ac3ebde73046e94d549e5d3361a91f547ef079d70c5f3d78"
+          }
+        ]
+      },
+      "static": {
+        "schedule": {
+          "kind": "static",
+          "amplitude": 0.2,
+          "nodes": []
+        },
+        "field_cost": 0.04000000000000001,
+        "peak": 0.2,
+        "classical_score": 0.091034679041594,
+        "topology_score": 0.05501302083333334,
+        "topology_aware_score": 0.14604769987492733,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09179436654062156,
+            "topology_score": 0.022786458333333322,
+            "final_width_normalized": 0.2286105816900289,
+            "reference_final_width_normalized": 0.2892773262234062,
+            "max_width_normalized": 0.2286105816900289,
+            "max_absolute_mixedness": 0.08942521949766999,
+            "mean_width_normalized": 0.12344612222765479,
+            "mean_absolute_mixedness": 0.060142610853588324,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/c41934def85e4077ec7a114a3e7bfd298e50e577acee27326c254ad66db01d9a/42",
+            "raw_sha256": "88fdd07f12fd7924cbdfe426f358e4b221f6692ee150d734fecfad631918de0d"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.09027499154256644,
+            "topology_score": 0.08723958333333336,
+            "final_width_normalized": 0.22853244438324202,
+            "reference_final_width_normalized": 0.2850761000226439,
+            "max_width_normalized": 0.22853244438324202,
+            "max_absolute_mixedness": 0.08718313464363708,
+            "mean_width_normalized": 0.1228162473796629,
+            "mean_absolute_mixedness": 0.05773373570546998,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/c41934def85e4077ec7a114a3e7bfd298e50e577acee27326c254ad66db01d9a/43",
+            "raw_sha256": "64bfd2bddd4cec66d6a8bd41faadf6733eeedcdde529fe3b8310f8919fdb0bd0"
+          }
+        ]
+      },
+      "delayed": {
+        "schedule": {
+          "kind": "delayed",
+          "amplitude": 0.2581988897471611,
+          "nodes": []
+        },
+        "field_cost": 0.03999999999999999,
+        "peak": 0.2581988897471611,
+        "classical_score": 0.09641832846937848,
+        "topology_score": 0.17545572916666669,
+        "topology_aware_score": 0.27187405763604516,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09792534375844489,
+            "topology_score": 0.17122395833333331,
+            "final_width_normalized": 0.23097735891720605,
+            "reference_final_width_normalized": 0.2892773262234062,
+            "max_width_normalized": 0.23097735891720605,
+            "max_absolute_mixedness": 0.09947091896785543,
+            "mean_width_normalized": 0.1319740421314571,
+            "mean_absolute_mixedness": 0.06387664538543268,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/2f1e1c0619695015b505d944533263882936e17079e77e4f2c96c1f9f49d06a8/42",
+            "raw_sha256": "ca555e4b8d9a5982363b88fc84e2a120e80fa387247eb9f133e8e3737893579b"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.09491131318031207,
+            "topology_score": 0.17968750000000003,
+            "final_width_normalized": 0.23094267580083652,
+            "reference_final_width_normalized": 0.2850761000226439,
+            "max_width_normalized": 0.23094267580083652,
+            "max_absolute_mixedness": 0.09366974825324298,
+            "mean_width_normalized": 0.12971083307451955,
+            "mean_absolute_mixedness": 0.06011179328610459,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/2f1e1c0619695015b505d944533263882936e17079e77e4f2c96c1f9f49d06a8/43",
+            "raw_sha256": "d3f8cf1d4a751ddbb64471220c027d5726214852686872e974c906ab501f91f0"
+          }
+        ]
+      },
+      "pulse": {
+        "schedule": {
+          "kind": "pulse",
+          "amplitude": 0.31622776601683794,
+          "nodes": []
+        },
+        "field_cost": 0.04000000000000001,
+        "peak": 0.31622776601683794,
+        "classical_score": 0.09008855135845664,
+        "topology_score": 0.02815755208333334,
+        "topology_aware_score": 0.11824610344178998,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09081252501299006,
+            "topology_score": 0.002929687500000003,
+            "final_width_normalized": 0.2309857724774735,
+            "reference_final_width_normalized": 0.2892773262234062,
+            "max_width_normalized": 0.2309857724774735,
+            "max_absolute_mixedness": 0.08665732853547094,
+            "mean_width_normalized": 0.12172276352332538,
+            "mean_absolute_mixedness": 0.05990228650265475,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/f5f0927587839d5ba1e9a7a6eedcfc4d7db3ff37a17c686b89546fd66340d57c/42",
+            "raw_sha256": "b6b7dabc6d4f772f4def3c2625fb9deb99d9ac5501a2c65dcddbc76f4467b41a"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.08936457770392321,
+            "topology_score": 0.05338541666666668,
+            "final_width_normalized": 0.23201422751256415,
+            "reference_final_width_normalized": 0.2850761000226439,
+            "max_width_normalized": 0.23201422751256415,
+            "max_absolute_mixedness": 0.08485615622090943,
+            "mean_width_normalized": 0.1212921035228014,
+            "mean_absolute_mixedness": 0.05743705188504502,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/f5f0927587839d5ba1e9a7a6eedcfc4d7db3ff37a17c686b89546fd66340d57c/43",
+            "raw_sha256": "f92ab1212d920230e88833a7fa999f0ebc2968123729140ae1ede551f494cf34"
+          }
+        ]
+      },
+      "ramp_hold_decay": {
+        "schedule": {
+          "kind": "ramp_hold_decay",
+          "amplitude": 0.25318484177091666,
+          "nodes": []
+        },
+        "field_cost": 0.04000000000000001,
+        "peak": 0.25318484177091666,
+        "classical_score": 0.08951357937046275,
+        "topology_score": 0.026041666666666668,
+        "topology_aware_score": 0.11555524603712942,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09021956080467916,
+            "topology_score": 0.00716145833333333,
+            "final_width_normalized": 0.21829680095069678,
+            "reference_final_width_normalized": 0.2892773262234062,
+            "max_width_normalized": 0.21829680095069678,
+            "max_absolute_mixedness": 0.08591851257415575,
+            "mean_width_normalized": 0.12068168982395672,
+            "mean_absolute_mixedness": 0.05975743178540159,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/e974a83d232ced6da26bb1694dd19a5dad1e3bd64bdb5e052943a360086dbe3c/42",
+            "raw_sha256": "ddeaf99b5583c26f775235832345076acbba4dd4293268dfe61ff6b12601ba41"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.08880759793624635,
+            "topology_score": 0.04492187500000001,
+            "final_width_normalized": 0.21973326765154214,
+            "reference_final_width_normalized": 0.2850761000226439,
+            "max_width_normalized": 0.21973326765154214,
+            "max_absolute_mixedness": 0.08403760458017018,
+            "mean_width_normalized": 0.12025326113687712,
+            "mean_absolute_mixedness": 0.05736193473561558,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/e974a83d232ced6da26bb1694dd19a5dad1e3bd64bdb5e052943a360086dbe3c/43",
+            "raw_sha256": "3b788a371f258137f06398ed8f296f0dd626fec7c2802954407a9f0f1938d239"
+          }
+        ]
+      },
+      "classical_2026_0": {
+        "schedule": {
+          "kind": "custom",
+          "amplitude": 0.0,
+          "nodes": [
+            0.2618747188213766,
+            0.28535206110727607,
+            0.2017640589869583,
+            0.0,
+            0.18668765955796693
+          ]
+        },
+        "field_cost": 0.039999999999999994,
+        "peak": 0.28535206110727607,
+        "classical_score": 0.08887269539163384,
+        "topology_score": 0.040690104166666685,
+        "topology_aware_score": 0.12956279955830052,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.08930702034860688,
+            "topology_score": 0.008463541666666675,
+            "final_width_normalized": 0.23866866156301714,
+            "reference_final_width_normalized": 0.2892773262234062,
+            "max_width_normalized": 0.23866866156301714,
+            "max_absolute_mixedness": 0.08630660809877908,
+            "mean_width_normalized": 0.12020589410245403,
+            "mean_absolute_mixedness": 0.058408146594759736,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/77a609cf11520cf1329e1335f5d482d643d86a1a210a7dbc93e9c2128273af73/42",
+            "raw_sha256": "b2e9ad9f77346a4fac3bb9d5c822628b71dd935828b73c450cf843816d1056b1"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.08843837043466078,
+            "topology_score": 0.0729166666666667,
+            "final_width_normalized": 0.23731680383554954,
+            "reference_final_width_normalized": 0.2850761000226439,
+            "max_width_normalized": 0.23731680383554954,
+            "max_absolute_mixedness": 0.08527827373832113,
+            "mean_width_normalized": 0.12024753468026998,
+            "mean_absolute_mixedness": 0.05662920618905158,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/77a609cf11520cf1329e1335f5d482d643d86a1a210a7dbc93e9c2128273af73/43",
+            "raw_sha256": "d4b113065fc0c0fdf97772fe697baa65e16b1f37f1b655979956e714f40b9c25"
+          }
+        ]
+      },
+      "topology_aware_2026_0": {
+        "schedule": {
+          "kind": "custom",
+          "amplitude": 0.0,
+          "nodes": [
+            0.24260278593608234,
+            0.19881536268487424,
+            0.30598005397067934,
+            0.005924376205090551,
+            0.2065619045049497
+          ]
+        },
+        "field_cost": 0.04,
+        "peak": 0.30598005397067934,
+        "classical_score": 0.08919366546205659,
+        "topology_score": 0.030273437500000003,
+        "topology_aware_score": 0.11946710296205659,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.08973478210879561,
+            "topology_score": 0.003906250000000003,
+            "final_width_normalized": 0.23212319767507797,
+            "reference_final_width_normalized": 0.2892773262234062,
+            "max_width_normalized": 0.23212319767507797,
+            "max_absolute_mixedness": 0.08595657190364808,
+            "mean_width_normalized": 0.12049008046049872,
+            "mean_absolute_mixedness": 0.0589794837570925,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/be7a93e62dfab5ea759870770b1ea28a88792977806877a3f915a5d6f70e3a4d/42",
+            "raw_sha256": "96277c43cc567cce150407633dceedb6e239f12848df0c37d94091b128bdd658"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.08865254881531759,
+            "topology_score": 0.05664062500000001,
+            "final_width_normalized": 0.23206514779247964,
+            "reference_final_width_normalized": 0.2850761000226439,
+            "max_width_normalized": 0.23206514779247964,
+            "max_absolute_mixedness": 0.08467645099473767,
+            "mean_width_normalized": 0.12037806533622586,
+            "mean_absolute_mixedness": 0.05692703229440931,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/be7a93e62dfab5ea759870770b1ea28a88792977806877a3f915a5d6f70e3a4d/43",
+            "raw_sha256": "0b6fcb36bb2f139b96e598425878d70f7c023ec3371ab8cbbad3f4cb2e17a61b"
+          }
+        ]
+      }
+    },
+    "256": {
+      "no_field": {
+        "schedule": {
+          "kind": "static",
+          "amplitude": 0.0,
+          "nodes": []
+        },
+        "field_cost": 0.0,
+        "peak": 0.0,
+        "classical_score": 0.10483786502764365,
+        "topology_score": 0.6484375000000001,
+        "topology_aware_score": 0.7532753650276438,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.1070942223250585,
+            "topology_score": 0.6842447916666667,
+            "final_width_normalized": 0.292576487387446,
+            "reference_final_width_normalized": 0.292576487387446,
+            "max_width_normalized": 0.292576487387446,
+            "max_absolute_mixedness": 0.1284131994863208,
+            "mean_width_normalized": 0.1462262209465366,
+            "mean_absolute_mixedness": 0.06796222370358042,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/7b514d0c9aea36fa6081424d654e40347dfbb055ca27605e361c85f5b917ee19/42",
+            "raw_sha256": "9c781cb64ea41ef0f1c5f6fb559a468d144df5de9f382cd238a55cf1b0707506"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.10258150773022881,
+            "topology_score": 0.6126302083333335,
+            "final_width_normalized": 0.288868715670544,
+            "reference_final_width_normalized": 0.288868715670544,
+            "max_width_normalized": 0.288868715670544,
+            "max_absolute_mixedness": 0.11487897269834793,
+            "mean_width_normalized": 0.1422394505879722,
+            "mean_absolute_mixedness": 0.06292356487248543,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/7b514d0c9aea36fa6081424d654e40347dfbb055ca27605e361c85f5b917ee19/43",
+            "raw_sha256": "d798ebb423c737c8a7e088b32201114fd2a7510e5efc4f322029c2075b30520f"
+          }
+        ]
+      },
+      "static": {
+        "schedule": {
+          "kind": "static",
+          "amplitude": 0.2,
+          "nodes": []
+        },
+        "field_cost": 0.04000000000000001,
+        "peak": 0.2,
+        "classical_score": 0.09113828813643984,
+        "topology_score": 0.05566406250000001,
+        "topology_aware_score": 0.14680235063643984,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09191649259555255,
+            "topology_score": 0.030598958333333332,
+            "final_width_normalized": 0.22924278801885678,
+            "reference_final_width_normalized": 0.292576487387446,
+            "max_width_normalized": 0.22924278801885678,
+            "max_absolute_mixedness": 0.08874450861875777,
+            "mean_width_normalized": 0.12387070482837255,
+            "mean_absolute_mixedness": 0.05996228036273255,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/c41934def85e4077ec7a114a3e7bfd298e50e577acee27326c254ad66db01d9a/42",
+            "raw_sha256": "1ef32568f70bf04743f741b90320f4fa07bed2c65639cef311a9d133b6d9df3d"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.09036008367732715,
+            "topology_score": 0.08072916666666669,
+            "final_width_normalized": 0.2292540733304511,
+            "reference_final_width_normalized": 0.288868715670544,
+            "max_width_normalized": 0.2292540733304511,
+            "max_absolute_mixedness": 0.0863039794526729,
+            "mean_width_normalized": 0.12323053393165292,
+            "mean_absolute_mixedness": 0.05748963342300137,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/c41934def85e4077ec7a114a3e7bfd298e50e577acee27326c254ad66db01d9a/43",
+            "raw_sha256": "ae3a1981b969e5438f19c006da1cf4366035431fe0d496de6724c3eecfcddc5a"
+          }
+        ]
+      },
+      "delayed": {
+        "schedule": {
+          "kind": "delayed",
+          "amplitude": 0.2581988897471611,
+          "nodes": []
+        },
+        "field_cost": 0.03999999999999999,
+        "peak": 0.2581988897471611,
+        "classical_score": 0.0967882164417854,
+        "topology_score": 0.19270833333333331,
+        "topology_aware_score": 0.28949654977511874,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09837012027161776,
+            "topology_score": 0.19986979166666666,
+            "final_width_normalized": 0.2316719398014473,
+            "reference_final_width_normalized": 0.292576487387446,
+            "max_width_normalized": 0.2316719398014473,
+            "max_absolute_mixedness": 0.09925096244705808,
+            "mean_width_normalized": 0.13292426586454764,
+            "mean_absolute_mixedness": 0.06381597467868788,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/2f1e1c0619695015b505d944533263882936e17079e77e4f2c96c1f9f49d06a8/42",
+            "raw_sha256": "11e7d4e0c012389da3a779771aa8c8b90d66ebd9cd0ef94f4f90e83776ed68ad"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.09520631261195302,
+            "topology_score": 0.185546875,
+            "final_width_normalized": 0.2316632205714738,
+            "reference_final_width_normalized": 0.288868715670544,
+            "max_width_normalized": 0.2316632205714738,
+            "max_absolute_mixedness": 0.09308734368010074,
+            "mean_width_normalized": 0.1304588906597553,
+            "mean_absolute_mixedness": 0.059953734564150735,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/2f1e1c0619695015b505d944533263882936e17079e77e4f2c96c1f9f49d06a8/43",
+            "raw_sha256": "746f1a84d1f8bc6f4c84201ae7c2f4712658c4a24454ccc4f68fd622bb831cae"
+          }
+        ]
+      },
+      "pulse": {
+        "schedule": {
+          "kind": "pulse",
+          "amplitude": 0.31622776601683794,
+          "nodes": []
+        },
+        "field_cost": 0.04000000000000001,
+        "peak": 0.31622776601683794,
+        "classical_score": 0.09022345860861936,
+        "topology_score": 0.03173828125000001,
+        "topology_aware_score": 0.12196173985861936,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09098037820609257,
+            "topology_score": 0.003580729166666669,
+            "final_width_normalized": 0.23166251990740458,
+            "reference_final_width_normalized": 0.292576487387446,
+            "max_width_normalized": 0.23166251990740458,
+            "max_absolute_mixedness": 0.0860568792076426,
+            "mean_width_normalized": 0.12215850251708002,
+            "mean_absolute_mixedness": 0.05980225389510513,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/f5f0927587839d5ba1e9a7a6eedcfc4d7db3ff37a17c686b89546fd66340d57c/42",
+            "raw_sha256": "52f45c8a1d408692df9d05cf9652e753a24bea059b0caca4809e6181fac27f51"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.08946653901114612,
+            "topology_score": 0.05989583333333335,
+            "final_width_normalized": 0.23280318721789697,
+            "reference_final_width_normalized": 0.288868715670544,
+            "max_width_normalized": 0.23280318721789697,
+            "max_absolute_mixedness": 0.08400513214683472,
+            "mean_width_normalized": 0.1216872164579133,
+            "mean_absolute_mixedness": 0.057245861564378935,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/f5f0927587839d5ba1e9a7a6eedcfc4d7db3ff37a17c686b89546fd66340d57c/43",
+            "raw_sha256": "7c219d422e6ea1ae3729647dc1fd3884fe81226b415cd76868dbc7ac70210989"
+          }
+        ]
+      },
+      "ramp_hold_decay": {
+        "schedule": {
+          "kind": "ramp_hold_decay",
+          "amplitude": 0.25318484177091666,
+          "nodes": []
+        },
+        "field_cost": 0.04000000000000001,
+        "peak": 0.25318484177091666,
+        "classical_score": 0.08962679711706176,
+        "topology_score": 0.026041666666666668,
+        "topology_aware_score": 0.11566846378372843,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.09036059863308057,
+            "topology_score": 0.007161458333333331,
+            "final_width_normalized": 0.21883031660319727,
+            "reference_final_width_normalized": 0.292576487387446,
+            "max_width_normalized": 0.21883031660319727,
+            "max_absolute_mixedness": 0.08544551517973031,
+            "mean_width_normalized": 0.12108075537525607,
+            "mean_absolute_mixedness": 0.05964044189090507,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/e974a83d232ced6da26bb1694dd19a5dad1e3bd64bdb5e052943a360086dbe3c/42",
+            "raw_sha256": "a7a9deea983cc159b9685c56ab5b0857329acf1401daa97d22e315dede488e57"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.08889299560104294,
+            "topology_score": 0.04492187500000001,
+            "final_width_normalized": 0.22030765985770887,
+            "reference_final_width_normalized": 0.288868715670544,
+            "max_width_normalized": 0.22030765985770887,
+            "max_absolute_mixedness": 0.08336407093622279,
+            "mean_width_normalized": 0.1206167147689026,
+            "mean_absolute_mixedness": 0.057169276433183286,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/e974a83d232ced6da26bb1694dd19a5dad1e3bd64bdb5e052943a360086dbe3c/43",
+            "raw_sha256": "50aaea7e705d415360041cea1f9da955229123ff9aa88eb523e75b2537f8d3e3"
+          }
+        ]
+      },
+      "classical_2026_0": {
+        "schedule": {
+          "kind": "custom",
+          "amplitude": 0.0,
+          "nodes": [
+            0.2618747188213766,
+            0.28535206110727607,
+            0.2017640589869583,
+            0.0,
+            0.18668765955796693
+          ]
+        },
+        "field_cost": 0.039999999999999994,
+        "peak": 0.28535206110727607,
+        "classical_score": 0.08890397878825233,
+        "topology_score": 0.038085937500000014,
+        "topology_aware_score": 0.12698991628825235,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.08934041348864546,
+            "topology_score": 0.007812500000000007,
+            "final_width_normalized": 0.23956410444479773,
+            "reference_final_width_normalized": 0.292576487387446,
+            "max_width_normalized": 0.23956410444479773,
+            "max_absolute_mixedness": 0.08529345905058915,
+            "mean_width_normalized": 0.12050096593912976,
+            "mean_absolute_mixedness": 0.05817986103816117,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/77a609cf11520cf1329e1335f5d482d643d86a1a210a7dbc93e9c2128273af73/42",
+            "raw_sha256": "b0f92f8164955e8a30af831ab66df4036ad3b270d9bb3aa12954c4eec940ccdc"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.0884675440878592,
+            "topology_score": 0.06835937500000003,
+            "final_width_normalized": 0.2382605675995977,
+            "reference_final_width_normalized": 0.288868715670544,
+            "max_width_normalized": 0.2382605675995977,
+            "max_absolute_mixedness": 0.08411296506751226,
+            "mean_width_normalized": 0.12057994730085944,
+            "mean_absolute_mixedness": 0.05635514087485895,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/77a609cf11520cf1329e1335f5d482d643d86a1a210a7dbc93e9c2128273af73/43",
+            "raw_sha256": "22c42f4285545894da86730b13cac1b8aefc9eb6d53b69071db2bb53232243b6"
+          }
+        ]
+      },
+      "topology_aware_2026_0": {
+        "schedule": {
+          "kind": "custom",
+          "amplitude": 0.0,
+          "nodes": [
+            0.24260278593608234,
+            0.19881536268487424,
+            0.30598005397067934,
+            0.005924376205090551,
+            0.2065619045049497
+          ]
+        },
+        "field_cost": 0.04,
+        "peak": 0.30598005397067934,
+        "classical_score": 0.08925769831844697,
+        "topology_score": 0.028971354166666675,
+        "topology_aware_score": 0.11822905248511364,
+        "feasible": true,
+        "violation": 0.0,
+        "cases": [
+          {
+            "seed": 42,
+            "classical_score": 0.08981002039507277,
+            "topology_score": 0.003906250000000003,
+            "final_width_normalized": 0.23286348543353344,
+            "reference_final_width_normalized": 0.292576487387446,
+            "max_width_normalized": 0.23286348543353344,
+            "max_absolute_mixedness": 0.08516262571063843,
+            "mean_width_normalized": 0.12082100704900699,
+            "mean_absolute_mixedness": 0.05879903374113854,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/be7a93e62dfab5ea759870770b1ea28a88792977806877a3f915a5d6f70e3a4d/42",
+            "raw_sha256": "0dc9c2d2b60ecefebe96547640bf88e7d802bee7d4cc6724a5f14522aed4d182"
+          },
+          {
+            "seed": 43,
+            "classical_score": 0.08870537624182118,
+            "topology_score": 0.05403645833333335,
+            "final_width_normalized": 0.2328823231778665,
+            "reference_final_width_normalized": 0.288868715670544,
+            "max_width_normalized": 0.2328823231778665,
+            "max_absolute_mixedness": 0.08370380489143958,
+            "mean_width_normalized": 0.12072268741812217,
+            "mean_absolute_mixedness": 0.05668806506552018,
+            "violations": {
+              "width_peak": 0.0,
+              "absolute_mixedness_peak": 0.0,
+              "final_width_low": 0.0,
+              "final_width_high": 0.0
+            },
+            "violation": 0.0,
+            "trajectory": "trajectories/be7a93e62dfab5ea759870770b1ea28a88792977806877a3f915a5d6f70e3a4d/43",
+            "raw_sha256": "f15bc1a590fb9ed0f688bc4433c81d3c720196976dcc507f352eb3daa5c98847"
+          }
+        ]
+      }
+    }
+  },
+  "grid_comparisons": {
+    "128_to_256": {
+      "no_field": [
+        {
+          "seed": 42,
+          "max_field_rms": 0.02415442195953423,
+          "field_rms_by_time": [
+            0.0,
+            0.00015592052181748637,
+            0.00021886475869732262,
+            0.00034868398886056176,
+            0.0005700275305157953,
+            0.0008700193814851269,
+            0.0012440539660154883,
+            0.0016932524437693972,
+            0.0022211261216065624,
+            0.0028330298016201426,
+            0.00353274131827093,
+            0.0043208700283580955,
+            0.005196247514670619,
+            0.006158535559257202,
+            0.007216608992324434,
+            0.008373554869784533,
+            0.00962703367272033,
+            0.010970877877723568,
+            0.012430688232036774,
+            0.014019519825803099,
+            0.015736645008336377,
+            0.017623104403741503,
+            0.019705373335888607,
+            0.02191381377822405,
+            0.02415442195953423
+          ],
+          "final_normalized_width_difference": 0.003299161164039832,
+          "topology_difference": 0.1162109375,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": false
+          }
+        },
+        {
+          "seed": 43,
+          "max_field_rms": 0.019495409113919535,
+          "field_rms_by_time": [
+            0.0,
+            8.221983022483446e-05,
+            0.00013059515947851536,
+            0.00022864848126241802,
+            0.0003883224376644426,
+            0.0006038420415125336,
+            0.0008746136069936735,
+            0.0012070885167181234,
+            0.001608687671971151,
+            0.0020879919008245547,
+            0.002644256393978014,
+            0.0032863946400207645,
+            0.0040306962549837505,
+            0.0048664509870642225,
+            0.00579727332300423,
+            0.0068354351470473395,
+            0.007962012046924411,
+            0.0091748129061886,
+            0.010460142652683671,
+            0.011814811016197769,
+            0.013227404690124313,
+            0.014692128967715656,
+            0.016217984168933913,
+            0.01781340371300266,
+            0.019495409113919535
+          ],
+          "final_normalized_width_difference": 0.0037926156479001216,
+          "topology_difference": 0.06673177083333348,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": false
+          }
+        }
+      ],
+      "static": [
+        {
+          "seed": 42,
+          "max_field_rms": 0.0029967590780818044,
+          "field_rms_by_time": [
+            0.0,
+            0.00015624633433097005,
+            0.00021694987363258706,
+            0.00032253654228911173,
+            0.000479568139682343,
+            0.0006620305796957192,
+            0.0008518554385336805,
+            0.0010377539786386777,
+            0.0012121593890310914,
+            0.0013700853822490526,
+            0.0015078080389232472,
+            0.0016215152954592207,
+            0.0017139454391086122,
+            0.0017902396749876698,
+            0.0018523121427026644,
+            0.0019104400408785586,
+            0.0019728880426195475,
+            0.002049519218169189,
+            0.0021492920578021694,
+            0.002272142618005189,
+            0.002415045226793243,
+            0.0025637253607906584,
+            0.0027175201786670744,
+            0.0028623727844841722,
+            0.0029967590780818044
+          ],
+          "final_normalized_width_difference": 0.0006322063288278779,
+          "topology_difference": 0.00781250000000001,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        },
+        {
+          "seed": 43,
+          "max_field_rms": 0.0029824613852437584,
+          "field_rms_by_time": [
+            0.0,
+            8.232448576191595e-05,
+            0.00012876597516496208,
+            0.00021161446702973148,
+            0.0003317543387804965,
+            0.00047334328137050674,
+            0.0006250666961464657,
+            0.0007807394756873308,
+            0.0009382120610385807,
+            0.0010943040713785074,
+            0.0012468331155564107,
+            0.0013976662835684696,
+            0.001545202737583516,
+            0.0016908832654405114,
+            0.0018318644347718482,
+            0.0019688513260577105,
+            0.002099868527246627,
+            0.002224257010016419,
+            0.0023423876399503054,
+            0.002453112933284474,
+            0.0025586967905211907,
+            0.002661551590805447,
+            0.0027638481758333264,
+            0.0028673780658690856,
+            0.0029824613852437584
+          ],
+          "final_normalized_width_difference": 0.0007216289472090909,
+          "topology_difference": 0.006510416666666671,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        }
+      ],
+      "delayed": [
+        {
+          "seed": 42,
+          "max_field_rms": 0.005624802884198917,
+          "field_rms_by_time": [
+            0.0,
+            0.00015597143299865898,
+            0.00021883466420684512,
+            0.0003486225241078231,
+            0.0005699671082162115,
+            0.0008699643676957281,
+            0.0012440028981338107,
+            0.0016932033001640341,
+            0.002221078335001583,
+            0.0028329822427162472,
+            0.0035309910358834284,
+            0.004253163757187508,
+            0.004883522001237028,
+            0.005343910921001713,
+            0.005595376940479058,
+            0.005624802884198917,
+            0.005456307730651037,
+            0.005132192350119975,
+            0.004708113774159836,
+            0.00423260861071686,
+            0.0037652587216679377,
+            0.003346070312232047,
+            0.002992721391536264,
+            0.0027244602974969136,
+            0.0025435457227600848
+          ],
+          "final_normalized_width_difference": 0.000694580884241236,
+          "topology_difference": 0.028645833333333343,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        },
+        {
+          "seed": 43,
+          "max_field_rms": 0.004660412237259115,
+          "field_rms_by_time": [
+            0.0,
+            8.221512022263561e-05,
+            0.00013054617880102633,
+            0.00022859133840324075,
+            0.00038827140063919227,
+            0.0006037946749799828,
+            0.0008745675691791828,
+            0.0012070410971482559,
+            0.0016086377111212632,
+            0.002087937978557343,
+            0.002642984954628695,
+            0.0032366415682412897,
+            0.003793850703670555,
+            0.0042386522638482495,
+            0.004529027418397748,
+            0.004660412237259115,
+            0.004635377839719737,
+            0.004477453671371496,
+            0.004224915479906535,
+            0.0039277262833389845,
+            0.0036416978421571237,
+            0.003400261276349822,
+            0.003207971638831824,
+            0.003056950122299219,
+            0.0029403153353609194
+          ],
+          "final_normalized_width_difference": 0.0007205447706372659,
+          "topology_difference": 0.005859374999999972,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        }
+      ],
+      "pulse": [
+        {
+          "seed": 42,
+          "max_field_rms": 0.003239613786143266,
+          "field_rms_by_time": [
+            0.0,
+            0.00015597275949686957,
+            0.0002188334559137927,
+            0.0003486200496927687,
+            0.0005699645786472119,
+            0.0008699619976919986,
+            0.0012440005416706045,
+            0.0016675450806944245,
+            0.002031397794625682,
+            0.002251781742199243,
+            0.0022994648367713503,
+            0.0021952791108008937,
+            0.001992869658506834,
+            0.0017460586245408255,
+            0.0015012509193357744,
+            0.0013186169658231548,
+            0.001245606431176333,
+            0.0013273659330494754,
+            0.0015222124271104351,
+            0.0017659856710473278,
+            0.0020283070390648967,
+            0.0023032548604964816,
+            0.0025938896424600186,
+            0.0029027374228403234,
+            0.003239613786143266
+          ],
+          "final_normalized_width_difference": 0.0006767474299310683,
+          "topology_difference": 0.0006510416666666661,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        },
+        {
+          "seed": 43,
+          "max_field_rms": 0.0029612803169033,
+          "field_rms_by_time": [
+            0.0,
+            8.22148684934473e-05,
+            0.00013054440568621549,
+            0.0002285891660305963,
+            0.00038826930320160126,
+            0.0006037927018329693,
+            0.000874565334524555,
+            0.0011904735016136738,
+            0.001482871727811677,
+            0.0016926616794658198,
+            0.0017897325647265139,
+            0.0017876586156462372,
+            0.0017217962030221011,
+            0.0016356464130796594,
+            0.0015642558933328039,
+            0.001519758818373711,
+            0.0014900595262075178,
+            0.001508461766372804,
+            0.0015860755163932352,
+            0.0017141057908159887,
+            0.0018875079347068773,
+            0.0021003869438560568,
+            0.0023508781531040024,
+            0.0026397180017019573,
+            0.0029612803169033
+          ],
+          "final_normalized_width_difference": 0.0007889597053328257,
+          "topology_difference": 0.006510416666666671,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        }
+      ],
+      "ramp_hold_decay": [
+        {
+          "seed": 42,
+          "max_field_rms": 0.002329506864739779,
+          "field_rms_by_time": [
+            0.0,
+            0.0001559736222379655,
+            0.00021876707579618785,
+            0.0003464789676491185,
+            0.0005564326903095132,
+            0.0008200666781178826,
+            0.0011059261145978663,
+            0.0013772407953283154,
+            0.0015939940190360185,
+            0.001737775633168687,
+            0.0018096044066885037,
+            0.0018186120130811243,
+            0.0017842204484353034,
+            0.0017264427842439574,
+            0.0016575982784204672,
+            0.0016045652854683715,
+            0.0015820032768376392,
+            0.001609786849163551,
+            0.0016810457857627257,
+            0.001784599372786543,
+            0.0019019111097005206,
+            0.002016455403439089,
+            0.002118591187736531,
+            0.002220839320159396,
+            0.002329506864739779
+          ],
+          "final_normalized_width_difference": 0.0005335156525004825,
+          "topology_difference": 1.734723475976807e-18,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        },
+        {
+          "seed": 43,
+          "max_field_rms": 0.0023085769185691406,
+          "field_rms_by_time": [
+            0.0,
+            8.221605278839476e-05,
+            0.00013048309016456335,
+            0.00022721650417645083,
+            0.00037993745130982963,
+            0.0005730225147259985,
+            0.00078773717179697,
+            0.0010033466681413554,
+            0.0011946780976960926,
+            0.0013462955481048945,
+            0.0014556950136833226,
+            0.0015321993673035551,
+            0.0015873915432192147,
+            0.0016340881813090061,
+            0.001680395477530424,
+            0.0017292676834746088,
+            0.0017764296021899877,
+            0.001811540579262191,
+            0.0018313793436410936,
+            0.0018505985697692751,
+            0.0018739810979699365,
+            0.001927236095985516,
+            0.00201481407991335,
+            0.0021425765444088884,
+            0.0023085769185691406
+          ],
+          "final_normalized_width_difference": 0.0005743922061667295,
+          "topology_difference": 0.0,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        }
+      ],
+      "classical_2026_0": [
+        {
+          "seed": 42,
+          "max_field_rms": 0.003578866948914279,
+          "field_rms_by_time": [
+            0.0,
+            0.00015644973863230475,
+            0.00021572701785813666,
+            0.0003056291361659543,
+            0.00042311065954407537,
+            0.0005400341942872699,
+            0.0006398386552607379,
+            0.0007163777192688609,
+            0.0007743773068274231,
+            0.0008224074688177162,
+            0.0008717612377224076,
+            0.0009347209497330188,
+            0.0010224751490010484,
+            0.001138514060031151,
+            0.0012782924181360875,
+            0.0014362907392351434,
+            0.0016088252971335132,
+            0.001795198074901154,
+            0.0019977984270449327,
+            0.0022184154610894657,
+            0.0024601743156164257,
+            0.002722661546690538,
+            0.002998449424281554,
+            0.003284548080721809,
+            0.003578866948914279
+          ],
+          "final_normalized_width_difference": 0.0008954428817805893,
+          "topology_difference": 0.0006510416666666678,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        },
+        {
+          "seed": 43,
+          "max_field_rms": 0.003563269862599515,
+          "field_rms_by_time": [
+            0.0,
+            8.240449606919267e-05,
+            0.00012756753757658165,
+            0.00020026312630013637,
+            0.000295306856931789,
+            0.00039432771054083345,
+            0.0004871437011777315,
+            0.0005736744514863138,
+            0.000661663324178696,
+            0.0007578005141258165,
+            0.0008638104467471544,
+            0.0009764888613024355,
+            0.001094001615342949,
+            0.0012136287588118716,
+            0.0013346900015553122,
+            0.0014602597950895133,
+            0.0015975839192951696,
+            0.001753527190197154,
+            0.0019354377036929762,
+            0.0021540486826082867,
+            0.0024061804990720675,
+            0.0026821721682073136,
+            0.0029717651933431487,
+            0.003266897159582642,
+            0.003563269862599515
+          ],
+          "final_normalized_width_difference": 0.0009437637640481722,
+          "topology_difference": 0.004557291666666671,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        }
+      ],
+      "topology_aware_2026_0": [
+        {
+          "seed": 42,
+          "max_field_rms": 0.003226787448747679,
+          "field_rms_by_time": [
+            0.0,
+            0.00015636663793686467,
+            0.00021631592796011401,
+            0.00031487123415231797,
+            0.0004572492715030976,
+            0.0006202371066089031,
+            0.0007898076570496188,
+            0.0009569703237365417,
+            0.0011078503489485945,
+            0.0012290048566110765,
+            0.0013112335203033694,
+            0.0013517111152481958,
+            0.0013594660275691116,
+            0.0013596205436087747,
+            0.0013789988592547559,
+            0.0014342532602290357,
+            0.0015325876122570512,
+            0.0016728496893777588,
+            0.0018494169559324408,
+            0.0020530361097456304,
+            0.0022754345254237317,
+            0.0025106049805069543,
+            0.00275131396338158,
+            0.0029910580025779157,
+            0.003226787448747679
+          ],
+          "final_normalized_width_difference": 0.0007402877584554712,
+          "topology_difference": 0.0,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        },
+        {
+          "seed": 43,
+          "max_field_rms": 0.003114363396388454,
+          "field_rms_by_time": [
+            0.0,
+            8.23710069855538e-05,
+            0.00012814863734858216,
+            0.0002065030524065214,
+            0.00031745663411313557,
+            0.0004464101573019154,
+            0.0005845415336037772,
+            0.0007273371748401988,
+            0.000868568951484992,
+            0.0010005879906175347,
+            0.0011175111584381398,
+            0.0012207658153702758,
+            0.0013104873727275076,
+            0.0013880026994702982,
+            0.00146170323546365,
+            0.0015378079903131065,
+            0.001616474609344526,
+            0.0017086720464381594,
+            0.0018252903154381299,
+            0.001983171286746737,
+            0.002178289110418307,
+            0.0024009186673475775,
+            0.002637422352902594,
+            0.0028772464751250153,
+            0.003114363396388454
+          ],
+          "final_normalized_width_difference": 0.0008171753853868646,
+          "topology_difference": 0.0026041666666666574,
+          "passed": {
+            "field": true,
+            "width": true,
+            "topology": true
+          }
+        }
+      ]
+    }
+  },
+  "contrasts": {
+    "classical_2026_0__vs__topology_aware_2026_0": [
+      {
+        "seed": 42,
+        "coarse_contrast": 0.004557291666666672,
+        "fine_contrast": 0.003906250000000004,
+        "comparator_grid_change": 0.0006510416666666678,
+        "candidate_grid_change": 0.0,
+        "observed_sensitivity_sum": 0.0006510416666666678,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": true,
+        "screen_passed": true
+      },
+      {
+        "seed": 43,
+        "coarse_contrast": 0.016276041666666692,
+        "fine_contrast": 0.014322916666666678,
+        "comparator_grid_change": 0.004557291666666671,
+        "candidate_grid_change": 0.0026041666666666574,
+        "observed_sensitivity_sum": 0.007161458333333329,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": true,
+        "screen_passed": true
+      }
+    ],
+    "static__vs__topology_aware_2026_0": [
+      {
+        "seed": 42,
+        "coarse_contrast": 0.01888020833333332,
+        "fine_contrast": 0.02669270833333333,
+        "comparator_grid_change": 0.00781250000000001,
+        "candidate_grid_change": 0.0,
+        "observed_sensitivity_sum": 0.00781250000000001,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": true,
+        "screen_passed": true
+      },
+      {
+        "seed": 43,
+        "coarse_contrast": 0.03059895833333335,
+        "fine_contrast": 0.026692708333333336,
+        "comparator_grid_change": 0.006510416666666671,
+        "candidate_grid_change": 0.0026041666666666574,
+        "observed_sensitivity_sum": 0.009114583333333329,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": true,
+        "screen_passed": true
+      }
+    ],
+    "delayed__vs__topology_aware_2026_0": [
+      {
+        "seed": 42,
+        "coarse_contrast": 0.16731770833333331,
+        "fine_contrast": 0.19596354166666666,
+        "comparator_grid_change": 0.028645833333333343,
+        "candidate_grid_change": 0.0,
+        "observed_sensitivity_sum": 0.028645833333333343,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": true,
+        "screen_passed": true
+      },
+      {
+        "seed": 43,
+        "coarse_contrast": 0.12304687500000003,
+        "fine_contrast": 0.13151041666666666,
+        "comparator_grid_change": 0.005859374999999972,
+        "candidate_grid_change": 0.0026041666666666574,
+        "observed_sensitivity_sum": 0.00846354166666663,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": true,
+        "screen_passed": true
+      }
+    ],
+    "pulse__vs__topology_aware_2026_0": [
+      {
+        "seed": 42,
+        "coarse_contrast": -0.0009765624999999996,
+        "fine_contrast": -0.0003255208333333335,
+        "comparator_grid_change": 0.0006510416666666661,
+        "candidate_grid_change": 0.0,
+        "observed_sensitivity_sum": 0.0006510416666666661,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": false,
+        "screen_passed": false
+      },
+      {
+        "seed": 43,
+        "coarse_contrast": -0.0032552083333333287,
+        "fine_contrast": 0.005859375,
+        "comparator_grid_change": 0.006510416666666671,
+        "candidate_grid_change": 0.0026041666666666574,
+        "observed_sensitivity_sum": 0.009114583333333329,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": false,
+        "screen_passed": false
+      }
+    ],
+    "ramp_hold_decay__vs__topology_aware_2026_0": [
+      {
+        "seed": 42,
+        "coarse_contrast": 0.003255208333333327,
+        "fine_contrast": 0.0032552083333333287,
+        "comparator_grid_change": 1.734723475976807e-18,
+        "candidate_grid_change": 0.0,
+        "observed_sensitivity_sum": 1.734723475976807e-18,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": true,
+        "screen_passed": true
+      },
+      {
+        "seed": 43,
+        "coarse_contrast": -0.01171875,
+        "fine_contrast": -0.009114583333333343,
+        "comparator_grid_change": 0.0,
+        "candidate_grid_change": 0.0026041666666666574,
+        "observed_sensitivity_sum": 0.0026041666666666574,
+        "topology_grid_screen": true,
+        "positive_contrast_exceeds_observed_sensitivity": false,
+        "screen_passed": false
+      }
+    ]
+  },
+  "sampling": {},
+  "seconds": null,
+  "recovery_note": "Both grids finished. Combined report serialization failed on NumPy bool; regenerated from authenticated completed grid records using bool cast. No simulations repeated or altered. Original execution manifest and failure log preserved.",
+  "postprocessing_source_sha256": "1d6c6af7483bf087d8f1fd238b9e1e21f7ae1ae02ff3e02b2dbb6e0c3bf9d007"
+}

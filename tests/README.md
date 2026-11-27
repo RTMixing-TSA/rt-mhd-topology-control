@@ -28,3 +28,5 @@ Phase 3: `test_periodic_topology.py` independently checks graph/complement count
 - `test_phase5b_verify.py`: matched physical nodes, width normalization, invalid-case rejection, no clipping or topology scoring of out-of-bounds fields, write-once output and authenticated raw inputs.
 - `test_phase5b_contrast.py`: conservative observed-refinement contrast screen, not a statistical or rigorous numerical error bound.
 - `test_phase5b_sampling.py`: flat resolved interface and invalid scalar field rejection for separate time/threshold/lattice/connectivity diagnostics.
+
+Phase 5C adds `test_scale_study.py` (fixed-budget paired search, seed lock, constraints, nested-grid and sampling diagnostics), `test_spectral_driven.py` (constant and variable-field analytical checks), and `test_phase5c_finalist.py` (dense-time feasibility and audited trajectory equivalence). These are development tests, not substitutes for the full fine-grid training and confirmation campaigns.
