@@ -30,3 +30,12 @@ python scripts/validate_topology.py --input path/to/extracted/archive --output v
 ```
 
 The script verifies raw checksums, field shape and concentration bounds, computes periodic/planar topology, checks translation invariance, and records thresholds, filtration sampling, phase topology and nested-grid comparisons. It does not regenerate legacy results or rerun the PDE. Use a separate output location to compare reproducibility without overwriting the archived diagnostic.
+
+## Phase 4 controlled design pilot (not publication results)
+
+```bash
+python scripts/run_controlled_pilot.py --output runs/phase4/pilot.json
+python scripts/recheck_controlled_pilot.py --pilot runs/phase4/pilot.json --output runs/phase4/recheck.json --grids 32 64
+```
+
+The pilot supports explicit grid, samples, threshold count, budget, peak cap, Atwood values, seed split, objective weight and mixing-envelope options (`--help`). It runs both training arms before holdout evaluation, records full-precision diagnostics, and will not overwrite existing or earlier validation outputs. Recheck uses frozen selected schedules and additional sampling; it is post-selection sensitivity analysis, not an independent confirmatory experiment. Source byte hashes may differ across CRLF/LF checkouts; use the locally generated pilot with its original source checkout. Do not use these scripts as a substitute for the unresolved nonlinear convergence and independent solver checks.

@@ -76,3 +76,7 @@ Next Step: Periodic topology and diagnostic corrections, then resolution/paramet
 ### Phase 3 — periodic digital topology verification (2026-11-26)
 
 Corrected x-periodic components and cycles, seam-aware filtering, interface proxy, and mixed-region versus phase-rich diagnostics. Renamed Betti activity entropy (not persistence entropy). Reanalyzed the 21 Phase 2 raw trajectories and archived separate diagnostics; no legacy result files or production solver changed. Threshold and grid dependence remain material. See `phase3_topology_review.md`; no optimization claims or production runs authorized yet.
+
+### Phase 4 — fixed-cost control design and pilot (2026-11-26)
+
+AI-assisted candidate implementation; team review pending. Added a separate controlled open-loop optimization module with exact squared-field cost, shared constraints, threshold/time-averaged periodic topology deviation, conventional-objective ablation, matched baselines, disjoint perturbation splits, and full-precision records. The low-resolution pilot is a diagnostic, not evidence of a topology-aware advantage. Neither solver nor legacy optimizer nor publication datasets were changed. See `phase4_optimization_review.md`. Production gate remains closed.
