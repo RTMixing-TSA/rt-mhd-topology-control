@@ -153,7 +153,7 @@ def run(base):
             lo=records[f'256--{label}']['metrics']; hi=records[f'512--{label}']['metrics']
             comparisons[label]={k:{'256':lo[k],'512':hi[k]} for k in ('final_energy_residual','max_abs_energy_residual','final_energy_residual_fraction','max_defect_over_peak_dynamic_energy','max_mass_residual','max_wall_strip_departure')}
         result={'identity':ident,'cases':records,'comparisons':comparisons,'resources':resources.report()}
-        c.req(runner_hash()==ident['runner'] and p['source']==a.normalized_source() and q['runner']==c.source() and prod.git('rev-parse','HEAD')==head and not prod.git('status','--porcelain'),'source changed during run')
+        c.req(runner_hash()==ident['runner'] and p['source']==a.normalized_source() and z['selection']['runner']==c.source() and prod.git('rev-parse','HEAD')==head and not prod.git('status','--porcelain'),'source changed during run')
         target=out/'result.json'
         if target.exists():
             previous=prod.read_checked(target)

@@ -62,3 +62,29 @@ def test_frozen_inputs():
     if root is None: pytest.skip('set RT_PHASE6E_INPUTS for production summary integration test')
     p,f,z,d,ss,t=e.load_inputs(Path(root))
     assert d.grid==512 and t['identity']['seed']==45 and len(e.LABELS)==3
+
+
+def test_end_to_end_collection(tmp_path,monkeypatch):
+    # Real small-grid integration and checkpoints; synthetic parent and host only.
+    from dataclasses import replace
+    d,s,fields,expected=small_case()
+    d=replace(d,grid=32)
+    ss={l:s for l in e.LABELS}; expected={**expected,'seed':45}
+    parent={'results':{l:{'cases':[None]*3+[expected]} for l in e.LABELS},
+            'manifests':[{'seed':45}], 'selection':{'runner':e.c.source()}}
+    p={'source':e.a.normalized_source()}
+    monkeypatch.setattr(e,'load_inputs',lambda base:(p,parent,parent,d,ss,{}))
+    monkeypatch.setattr(e.c,'host',lambda p:({'python':'test','numpy':'test','scipy':'test','thread_environment':{}},'test-head'))
+    monkeypatch.setattr(e.prod,'git',lambda *args:'test-head' if args[0]=='rev-parse' else '')
+    monkeypatch.setattr(e.prod.Resources,'check',lambda self:None)
+    original_integrate=e.integrate
+    r,raw=original_integrate(d,s,45,expected)
+    # Exercise actual collector with small fixtures in both grid slots, not full-grid physics.
+    monkeypatch.setattr(e,'integrate',lambda *args:(dict(r),raw))
+    actual_verify=e.verify_case
+    monkeypatch.setattr(e,'verify_case',lambda path,dd,*args:actual_verify(path,d,*args))
+    monkeypatch.setattr(e.a,'verified_fields',lambda *args:fields)
+    e.run(tmp_path)
+    result=e.prod.read_checked(tmp_path/'physical-512-v1'/'seed-45'/'result.json')
+    assert len(result['cases'])==6 and len(result['comparisons'])==3
+    assert result['identity']['confirmation_gate']=='closed'
